@@ -9,7 +9,7 @@
 **Website**: https://loci.garden
 **GitHub**: https://github.com/huximaxi/loci
 **Palace methodology version**: loci-core 1.2 stable (2.0-candidate in this release)
-**Kit release**: v2.0.0-rc.1 (d5c8392). The files below are copied from the kit repo at that release; the repo is the source of truth.
+**Kit release**: v2.0.0-rc.2 (211e29b). The files below are copied from the kit repo at that release; the repo is the source of truth.
 
 ---
 
@@ -41,7 +41,7 @@ AI reads and writes like a small local database. It ships as a kit of plain-text
 any file-aware AI can run. What you settle once stays settled, in files you can read, move
 or delete. Local-first. No cloud, no accounts, no lock-in.
 
-The CLI in this repo (v2.0.0-rc.1) is an optional door into the workfolder. You do not need it
+The CLI in this repo (v2.0.0-rc.2) is an optional door into the workfolder. You do not need it
 to start.
 
 ## Start in plain markdown (the door)
@@ -97,9 +97,9 @@ Two ways, and the door is the first. The workfolder is the same underneath both.
 | Run mode | What it is |
 |---|---|
 | **Plain markdown** | The door. Clone `templates/`, point any file-aware AI at `PALACE.md`. No build. |
-| **CLI** | [`loci-cli/`](loci-cli/) (v2.0.0-rc.1, optional). A small Rust binary that reads your workfolder from the terminal: `loci status`, `loci crystals`, `loci read`, `loci handover`, `loci tokens`, `loci rain`, `loci init`. Mostly reads (`new` and `init` write); it never starts an agent. No network. No inference. See [loci-cli/README.md](loci-cli/README.md). |
+| **CLI** | [`loci-cli/`](loci-cli/) (v2.0.0-rc.2, optional). A small Rust binary that reads your workfolder from the terminal: `loci status`, `loci crystals`, `loci read`, `loci handover`, `loci check`, `loci tokens`, `loci rain`, `loci recall` (experimental), `loci verify-cite` (experimental), `loci init`. Mostly reads (`new` and `init` write); it never starts an agent. No network. No inference. See [loci-cli/README.md](loci-cli/README.md). |
 
-One version line: the CLI, the templates kit and the methodology are all 2.0 (this release is `2.0.0-rc.1`; `loci --version` also prints the format it reads, loci format 2). The methodology version and full changelog: [PALACE-METHODOLOGY.md](PALACE-METHODOLOGY.md).
+One version line: the CLI, the templates kit and the methodology are all 2.0 (this release is `2.0.0-rc.2`; `loci --version` also prints the format it reads, loci format 2). The methodology version and full changelog: [PALACE-METHODOLOGY.md](PALACE-METHODOLOGY.md).
 
 ## Discoveries
 
@@ -391,13 +391,100 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Added
+- `loci check`: ask the workfolder whether it still agrees with itself. Read-only; findings come as
+  `path:line`, and every run says how many rules ran, how many crystals were read and which files it
+  could not read in full, so a quiet run is not read as a healthy one. Each finding is a `warn` or a
+  `fail`: exit `4` when there is a `fail`, exit `0` otherwise (a `warn` is printed, never fails the run). `--scope room|workfolder` and `--as-of <date>` (the date a rule compares
+  against; the clock only fills its default). The command and its `--json` output are frozen from
+  2.0. The rules land one at a time, each with a planted and a clean fixture and the `path:line` it
+  must point at, which CI holds it to.
+- `loci check` rule `valid_until.due` (`warn`): a live crystal whose `valid_until` is a real date
+  on or before `--as-of` (the day itself counts), pointed at the crystal's line. The same crystals
+  `loci recall` calls `due`; a label (`sprint-end`, `2026-Q3`, `2026-02-30`) is unscheduled and never
+  flagged, and retired or superseded crystals are left alone. A name or fact is quoted up to 80
+  characters.
+- `loci check` rule `legacy.bullet` (`warn`): a glyph-less bullet in the 1.x crystal shape
+  (`- **Name** = fact`) in a container file, pointed at its line. The format reads it as a note, so
+  nothing counts or checks it; the warning says how to make it a crystal, or to leave it. Bullets
+  inside a fence and tiered crystal lines are not flagged. `status --json`'s
+  `legacy_lines_not_counted` is the same set, counted.
+- `loci check` rule `supersession.same-name` (`warn`): two or more unresolved crystals (not retired
+  or struck, no `superseded_by`) with one name and different facts, compared after folding case and
+  whitespace. One finding per group, at every member's line. Per room by default (crystals outside
+  any room are one group); `--scope workfolder` compares across rooms. No date is an input, so a
+  date bump cannot clear it: marking the older one superseded, retiring, renaming, moving or
+  deleting one, or making the facts equal does. The message names the likely newest from
+  `occurred` or `mentioned` when a date tells them apart. Nameless crystals (`◈ : fact` included)
+  are not grouped.
+- `loci check` rule `anchor.stale` (`warn`): an anchor (a file with `type: anchor` in its
+  frontmatter) whose newest dated line is more than 7 days older than the latest handover. The
+  handover is dated by the date in its file name, never by when it was saved, and the anchor by
+  the newest date on a body line of at least three other words: frontmatter, fenced code, stamps
+  (`Last updated: 2026-11-30`), dates inside a link, path or file name and dates after `--as-of`
+  never count, so a touch or a stamp bump
+  cannot clear it. It also flags an anchor with no such line, and every anchor when no handover
+  has a date in its name. The convention is in `templates/format-2.md`.
+- `loci check --injection`: also scan every `.md` file in the workfolder, frontmatter and fenced
+  code included, for the shapes the quarantine skill tells you to look for, each a `warn` rule:
+  `injection.override` (an order to drop earlier instructions), `injection.role-shift` (a new role
+  for the reader), `injection.fake-boundary` (a fake end of a quote or a chat turn marker) and
+  `injection.agent-address` (text written to an AI reading the file). A finding quotes only the
+  words it matched, in lower case, never the rest of the line. A phrase standing alone in quotes or backticks is a
+  mention and is skipped, so a note that warns about a shape does not trip it. Phrases are matched
+  within one line and are beaten by a paraphrase: the scan asks for a read, it does not clear a file.
+- `loci recall <query>` (experimental): ask your files a question with no model and no network. BM25
+  over a workfolder or any folder of notes, each hit a `path:line` with its crystal state (current,
+  due, superseded, retired, or not a crystal). Reads one root, follows no symlink, skips hidden
+  directories, and counts the `.md` files and directories it could not read (too large, not UTF-8, unreadable). The JSON is not frozen until the mark is
+  dropped.
+- `loci verify-cite <answer-file>` (experimental): check an answer's `path:line "quoted text"`
+  citations against the files, with no model. Each cite must name a corpus file, a line range that
+  exists and a quote that is on those lines; it reports presence, not support, and says so. Anything
+  outside the root, or not a corpus file, is reported without being opened, so the command is not a
+  way to read or find files that are not notes. Exit 0 when every cite holds, 4 when one does not.
+- `templates/quarantine-fixtures.md` has its first recorded run: all six fixtures, each against a
+  fresh agent session on a scratch copy, passed (F4 on a second run; the first never reached the
+  protocol). The record names the model, the limits and what one run does not show. Status moves
+  from `draft` to `stable`.
+
 ### Fixed
+- Crystal names compare in one Unicode form (NFC) as well as folding case and whitespace, so
+  `Café` typed precomposed and `Café` with a combining accent (as macOS file names and pastes often
+  give it) are one name. This joins them in `loci recall` (`same_name_unresolved`, and a
+  `superseded_by` finding its target) and in `loci check`'s `supersession.same-name`. NFC, not NFKC:
+  text that only looks alike (`ﬁ` and `fi`) stays two names. New dependency `unicode-normalization`.
+- `loci recall` matches a word in either Unicode form: a query typed `Café` precomposed finds a note
+  that wrote it with a combining accent, and the other way round. The accent used to split the word
+  in two. Tokenizer `unicode-alnum-v2` (was `v1`), so `--json` says so; the existing test fixtures
+  rank exactly as before.
+- `loci handover` skips a file whose name says template. A freshly copied `handover-template.md`, or
+  any handover-named file under `templates/`, used to win on modification time. A directory named
+  `templates` (any case) is now not searched, and a file with the word `template` or `templates` in
+  its name (cut at `-`, `_`, `.` and spaces; not `contemplate` or `HandoverTemplate.md`) is not a
+  handover, so a real handover named that way is skipped too and an older one is printed. Files with
+  equal times resolve to the path that sorts last, compared directory by directory, so the answer
+  does not depend on directory order.
 - `loci rain` looks for `garden/` at the workfolder root, where the spec and the first-session
   ceremony put it. With the `rooms/` layout it looked inside `rooms/` and always found no plants.
   A garden inside the scan root (`_palace/garden/`) is still read when the root garden holds no
   `plants/` or `.rain/` and the older one does.
+- Reading a workfolder no longer hangs when a root file or a room's `CLAUDE.md` is a FIFO: the kind of
+  a file is checked before it is opened. A file that is there but cannot be read in full is now listed
+  by `loci check` instead of being skipped in silence.
 
 ### Changed
+- The version line moves to `2.0.0-rc.2` (the CLI and `package.json`); `loci --version` prints
+  `loci 2.0.0-rc.2 (loci format 2)`. The methodology anchor stays `2.0-candidate`.
+- `loci recall` and `loci verify-cite`: the object of read counts in `--json` (`files_read`,
+  `not_read`, `roots`, ...) is now `coverage`, and the text line that prints those counts starts
+  `coverage:`. `scope` keeps one meaning across the CLI: the string `room` or `workfolder` that
+  `loci check` takes and reports. Both commands are still experimental, so the rename lands before
+  their mark is dropped.
+- A new exit code, `4`: "ran, found problems". It is for a command that read your files and found
+  something that fails the run: `loci check` on a `fail` (a `warn` exits 0), `loci verify-cite` on any
+  cite that is not `ok` (`unclaimed` and `unreadable` included). `1` stays "could not run", `2` not
+  found, `3` bad input, so a script that treats any non-zero as failure is unaffected.
 - One version line. The CLI, the templates kit and the methodology are all 2.0: the CLI goes from
   0.7.0-beta to `2.0.0-rc.1`, the methodology anchor from 1.6-candidate to 2.0-candidate (`stable`
   stays 1.2; the field is still `loci-core version`), and `package.json` follows the line. The
@@ -429,6 +516,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   (a FIFO is never read), reads at most 64 KiB of a file crystal and 8 MiB of a `CLAUDE.md`,
   ignores a leading BOM, and follows symlinks the way room discovery does, reading a file reached
   by two paths once.
+- `templates/format-2.md` reserves two more key names, `author` and `promoted_from`, beside
+  `type: shard`, `address` and `signed_by`. A writer does not use them for anything else; a reader
+  still ignores them like any unknown key, so no reader changes. The two first-session crystals
+  in `AGENT-SETUP.md` and `templates/first-session-protocol.md` no longer write an `author:` line.
 
 ### Added
 - The workfolder has its own spellings, as aliases: `--workfolder` (the old `--palace` is the same
@@ -459,8 +550,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   signature must cover the sums, the sums must name exactly the artifacts in the folder, and
   every hash must match. Hidden files are skipped; subfolders and unsafe names are refused.
   `selftest` proves each failure, including the signature alone. The procedure is in
-  `docs/RELEASING.md` ("Release artifacts"). The public key is not published yet, so releases
-  stay unsigned until `docs/allowed_signers` lands.
+  `docs/RELEASING.md` ("Release artifacts"). The public key is published in
+  `docs/allowed_signers`.
 - `loci reads [--days N]`: does the agent read the palace at all? Counts, from local Claude Code
   transcripts, the turns a person typed that were followed by at least one read of a palace
   file before the next one. Harness entries (task notifications, reminders, interrupt markers,
@@ -1083,7 +1174,6 @@ Wait for a yes.
   type: crystal
   tier: "◈"
   created: [date]
-  author: [Name]
   ---
   # [four to six words from the more specific answer]
   [the specific answer]
@@ -1133,7 +1223,6 @@ Wait for a yes.
   type: crystal
   tier: "◈"
   created: [date]
-  author: [chosen name]
   role: greeter
   valid_until: growing
   ---
@@ -2892,7 +2981,6 @@ MOMENT 2. Ask: "What are you in the middle of right now?"
     type: crystal
     tier: "◈"
     created: [date]
-    author: [Name]
     ---
     # [four to six words from the more specific answer]
     [the specific answer]
@@ -2923,7 +3011,6 @@ YOUR OWN CRYSTAL. Write garden/[chosen-name]-origin.md:
     type: crystal
     tier: "◈"
     created: [date]
-    author: [chosen name]
     role: greeter
     valid_until: growing
     ---
@@ -3111,11 +3198,33 @@ Frontmatter keys and `type` values are matched without regard to case. Line keys
 
 Nothing legacy is rewritten for you. You can move a line to the current form whenever you touch it.
 
+## Anchors and handovers
+
+A **handover** is an `.md` file with `HANDOVER` in its name (any case), or one that sits directly in a `handovers/` directory. Its date is the newest real date in its **file name** (`HANDOVER-2026-11-30.md`), never the time the file was last saved: a copy, a checkout or a bulk edit moves that, and a handover's date should not move with it. A file with the word `template` in its name, or under a `templates/` directory, is not a handover, and a date in a name that is later than today (or `--as-of`) is not counted. Hidden files and the `node_modules`, `target` and `cron` directories are not read, for handovers or for anchors.
+
+An **anchor** is a file that keeps the current state of something (what is in focus, who owns what) and says so in its frontmatter:
+
+```
+---
+type: anchor
+---
+```
+
+An anchor is as fresh as the newest date on a line of its body that says something. These never count:
+
+- the frontmatter (a `last_updated:` there says when the file was saved, not what is true);
+- fenced code;
+- a stamp: a line with fewer than three words besides its dates, or one that opens with `Last updated`, `Last edited`, `Last reviewed`, `Updated:` or `As of` (`Last updated: 2026-11-30 by Ada` is a stamp, `- 2026-11-30: the router moved to the new box` counts);
+- a date after today (or `--as-of`): that is a plan, not a record;
+- a date that does not stand on its own: one inside a link target, a path or a file name (`HANDOVER-2026-11-30.md`, `/2026-11-30-release`) says where something is, not what is true.
+
+Old dated lines stay as they are; they are the history. To show an anchor is current, add a dated line about what is true now. `loci check` (rule `anchor.stale`) warns about an anchor whose newest such line is more than 7 days older than the latest handover, about an anchor with no such line, and about every anchor when no handover has a date in its name.
+
 ## Forward compatibility
 
 Readers ignore keys and `type` values they do not know.
 
-Reserved: `type: shard`, `address`, `signed_by`.
+Reserved: `type: shard`, `address`, `signed_by`, `author`, `promoted_from`.
 
 Reserved means these names are held for a later format. A writer does not use them for anything else today. A reader that meets one ignores it, as it would any unknown key.
 
