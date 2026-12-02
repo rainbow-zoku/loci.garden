@@ -10,7 +10,7 @@
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'site-dose'; b.id = 'btn-theme';
     slot.appendChild(b);
-    function current() { var t = root.getAttribute('data-theme'); if (t) return t; return matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; }
+    function current() { var t = root.getAttribute('data-theme'); return t === 'light' ? 'light' : 'dark'; }
     function label() { var n = current() === 'dark' ? 'light' : 'dark'; b.textContent = '◐ ' + n; b.setAttribute('aria-label', 'Switch to the ' + n + ' theme'); }
     b.addEventListener('click', function () {
       var n = current() === 'dark' ? 'light' : 'dark';
@@ -18,7 +18,6 @@
       try { localStorage.setItem('loci-theme', n); } catch (e) {}
       label();
     });
-    try { matchMedia('(prefers-color-scheme: light)').addEventListener('change', label); } catch (e) {}
     label();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();

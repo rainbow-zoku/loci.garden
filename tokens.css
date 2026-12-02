@@ -109,7 +109,8 @@
 
 /* ═══════════════════════════════════════════════════════════════════════════
    THEMES: dark is the default skin above. Light is the cream tier from the
-   loci canon. theme.js sets data-theme from the header switch.
+   loci canon, opt-in only: theme.js sets data-theme from the header switch.
+   It does not follow the OS light setting until every page is drawn for cream.
    ═══════════════════════════════════════════════════════════════════════════ */
 :root {
   /* Landing language, shared by every page: the serif display face, the
@@ -132,17 +133,3 @@
   --d1: #5a6b2e; --d2: #5e7834; --d3: #62873a; --d4: #63943f;
   color-scheme: light;
 }
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) {
-    --bg: #F2EFE3; --bg-2: #E8E2CF; --surface: #FBF9F0;
-    --border: rgba(90,107,46,.16); --border-2: rgba(90,107,46,.26);
-    --text: #232a14; --text-2: #545d2c; --text-3: #8a9462;
-    --accent: #5a6b2e; --accent-light: #87964f;
-    --btn-bg: #232a14; --btn-text: #F2EFE3; --btn-hover: #000000;
-    --nav-bg: rgba(242,239,227,.95); --tag-bg: rgba(90,107,46,.08); --tag-text: #545d2c;
-    --veil: rgba(242,239,227,.84);
-    --d1: #5a6b2e; --d2: #5e7834; --d3: #62873a; --d4: #63943f;
-    color-scheme: light;
-  }
-}
-

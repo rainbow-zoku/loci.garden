@@ -71,13 +71,13 @@ section.lap.in .body { opacity: 1; transform: none; }
 .tree { margin: 20px 0 18px; padding: 16px 18px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg);
   font: 13px/1.85 var(--font-mono); color: var(--text-2); overflow-x: auto; white-space: pre; }
 .tree b { color: var(--text); font-weight: 500; }
-.tree i { font-style: normal; color: var(--text-3); }
+.tree i { font-style: normal; color: var(--text-2); }
 .tree .t1 { color: var(--d1); } .tree .t2 { color: var(--d2); } .tree .t3 { color: var(--d3); }
 
 /* The walk: each step lights as the path reaches its seed on the shell. */
 ol.walk { list-style: none; margin: 20px 0 18px; padding: 16px 18px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg);
   font: 13px/1.6 var(--font-mono); }
-ol.walk li { display: grid; grid-template-columns: 2.4em 1fr; gap: 0 4px; padding-block: 5px; color: var(--text-3); transition: color .4s var(--arrive); }
+ol.walk li { display: grid; grid-template-columns: 2.4em 1fr; gap: 0 4px; padding-block: 5px; color: var(--text-2); transition: color .4s var(--arrive); }
 ol.walk li::before { content: "›"; color: inherit; }
 ol.walk li.on { color: var(--text); }
 ol.walk li.on span { color: var(--text-2); }

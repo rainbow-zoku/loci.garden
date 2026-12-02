@@ -82,7 +82,8 @@ if(/[?&]still\b/.test(location.search)||matchMedia("(prefers-reduced-motion: red
       <h2 id="h-inside">Fixed places, plain text</h2>
       <p>Every seed on the spiral is a file. The front door sits at the heart. Further out, the thoughts get newer and looser.</p>
 <pre class="tree" aria-label="The workfolder on disk"><b>workfolder/</b>
-├─ <b>CLAUDE.md</b>        <i>the front door, read first</i>
+├─ <b>PALACE.md</b>        <i>the front door, read first</i>
+├─ <b>CLAUDE.md</b>        <i>one line: read PALACE.md</i>
 ├─ <b>soul/</b>            <i>who you are, every session</i>
 ├─ <b>rooms/</b>
 │  ├─ <b>dev/</b>          <i>one room per mode of work</i>
@@ -98,7 +99,7 @@ if(/[?&]still\b/.test(location.search)||matchMedia("(prefers-reduced-motion: red
       <h2 id="h-walk">Any AI can walk it</h2>
       <p>Open the folder in Claude Code, Cursor or a local model. It reads the front door, steps into the room you are working in, and writes back what it learned.</p>
       <ol class="walk" id="walk-steps">
-        <li data-s="0">read CLAUDE.md<span>the front door</span></li>
+        <li data-s="0">read PALACE.md<span>the front door</span></li>
         <li data-s="1">read soul/SOUL.md<span>who it is working with</span></li>
         <li data-s="2">enter rooms/dev/<span>the mode you are in</span></li>
         <li data-s="3">recall ◈ "we use pnpm, not npm"<span>settled once, never asked again</span></li>
@@ -167,7 +168,7 @@ if(/[?&]still\b/.test(location.search)||matchMedia("(prefers-reduced-motion: red
   var b = document.createElement('button');
   b.type = 'button'; b.className = 'site-dose'; b.id = 'btn-theme';
   slot.appendChild(b);
-  function current() { var t = root.getAttribute('data-theme'); if (t) return t; return matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; }
+  function current() { var t = root.getAttribute('data-theme'); return t === 'light' ? 'light' : 'dark'; }
   function label() { var n = current() === 'dark' ? 'light' : 'dark'; b.textContent = '◐ ' + n; b.setAttribute('aria-label', 'Switch to the ' + n + ' theme'); }
   b.addEventListener('click', function () {
     var n = current() === 'dark' ? 'light' : 'dark';
@@ -175,7 +176,6 @@ if(/[?&]still\b/.test(location.search)||matchMedia("(prefers-reduced-motion: red
     try { localStorage.setItem('loci-theme', n); } catch (e) {}
     label();
   });
-  try { matchMedia('(prefers-color-scheme: light)').addEventListener('change', label); } catch (e) {}
   label();
 })();
 
@@ -220,7 +220,7 @@ if(/[?&]still\b/.test(location.search)||matchMedia("(prefers-reduced-motion: red
   }
   var HEART = { x: 0, y: 0, f: 0, g: -1, tier: 0, lift: 0, lit: 0 };
   var LABELS = [
-    { p: HEART, t: 'CLAUDE.md' },
+    { p: HEART, t: 'PALACE.md' },
     { p: pick(0, -2.4), t: 'soul/' },
     { p: pick(1, .5), t: 'rooms/' },
     { p: pick(2, 2.6), t: 'garden/' }
@@ -263,7 +263,6 @@ if(/[?&]still\b/.test(location.search)||matchMedia("(prefers-reduced-motion: red
   }
   readCol();
   new MutationObserver(function () { setTimeout(readCol, 0); }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
-  try { matchMedia('(prefers-color-scheme: light)').addEventListener('change', function () { setTimeout(readCol, 0); }); } catch (e) {}
 
   var W, H, dpr, S, CX, CY;
   function fit() { dpr = Math.min(2, window.devicePixelRatio || 1); W = innerWidth; H = innerHeight;
@@ -390,7 +389,7 @@ if(/[?&]still\b/.test(location.search)||matchMedia("(prefers-reduced-motion: red
       if (walking) {
         for (var v = 0; v <= Math.min(cur, WALK.length - 1); v++) { var vp = pos(WALK[v]); ring(vp[0], vp[1], 7 * Math.sqrt(zoom), .7); }
         ctx.beginPath(); ctx.arc(head[0], head[1], 3.4, 0, 6.283); ctx.fillStyle = col.text; ctx.globalAlpha = 1; ctx.fill();
-        var tags = ['CLAUDE.md', 'soul/SOUL.md', 'rooms/dev/', '◈ crystal', '+ garden/caching.md'];
+        var tags = ['PALACE.md', 'soul/SOUL.md', 'rooms/dev/', '◈ crystal', '+ garden/caching.md'];
         if (cur >= 0) { var tp = pos(WALK[Math.min(cur, 4)]); label(tags[Math.min(cur, 4)], tp[0] + 12, tp[1] - 12, 1); }
       }
     }
