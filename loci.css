@@ -825,7 +825,7 @@ nav.article-toc {
   color: var(--text);
   margin: 0 0 0.5rem;
   letter-spacing: -0.02em;
-  text-shadow: 0 0 40px #0d0d0e, 0 0 80px #0d0d0e, 0 2px 6px rgba(0,0,0,0.95);
+  text-shadow: 0 0 40px var(--bg), 0 0 80px var(--bg);
 }
 
 .start-wrap .lead {
@@ -834,7 +834,7 @@ nav.article-toc {
   color: var(--text-dim);
   margin: 0 0 2.5rem;
   line-height: 1.65;
-  text-shadow: 0 0 30px #0d0d0e, 0 2px 4px rgba(0,0,0,0.9);
+  text-shadow: 0 0 30px var(--bg);
 }
 
 .soul-note {
@@ -966,7 +966,7 @@ nav.article-toc {
 }
 
 .about-with-banner h1 {
-  text-shadow: 0 0 40px #0d0d0e, 0 0 80px #0d0d0e, 0 2px 6px rgba(0,0,0,0.95);
+  text-shadow: 0 0 40px var(--bg), 0 0 80px var(--bg);
 }
 
 .about-wrap h1 {
@@ -1693,3 +1693,25 @@ nav.article-toc {
 }
 .colophon a { color: inherit; }
 @media (max-width: 599px) { .colophon { padding-inline: var(--sp-4); } }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   DISPLAY TITLES: the landing's voice on every page.
+   One page title per page, set like the landing hero: serif, italic, regular
+   weight, tight. One display size (--fs-2xl), as on the landing. The :root
+   prefix outranks the page-level h1 rules in each page's <style> block.
+   ═══════════════════════════════════════════════════════════════════════════ */
+:root body main h1,
+:root body .page-content h1,
+:root body h1.guide-title,
+:root body h1.dl-title,
+:root body h1.title,
+:root body h1.homecoming-phrase,
+:root body .wizard-h1 {
+  font-family: var(--hero-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  font-size: var(--fs-2xl);
+  text-wrap: balance;
+}
