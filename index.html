@@ -1,11 +1,7 @@
 <!DOCTYPE html>
-<html lang="en" data-dose="1">
+<html lang="en">
 <head>
 <meta charset="UTF-8" />
-<script>
-document.documentElement.classList.add("js");
-(function(){try{var d=localStorage.getItem("loci-dose");if(/^([0-9]|1[0-2])$/.test(d||""))document.documentElement.setAttribute("data-dose",d);}catch(e){}})();
-</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Crect%20width='100'%20height='100'%20fill='%23080808'/%3E%3Cpolygon%20points='50,5%2020,50%2050,50'%20fill='%23cacaca'/%3E%3Cpolygon%20points='50,5%2080,50%2050,50'%20fill='%239a9a9a'/%3E%3Cpolygon%20points='20,50%2050,95%2050,50'%20fill='%23686868'/%3E%3Cpolygon%20points='80,50%2050,95%2050,50'%20fill='%233c3c3c'/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>loci, a local AI topology</title>
@@ -23,8 +19,14 @@ document.documentElement.classList.add("js");
 <meta name="twitter:image" content="https://loci.garden/assets/og-image.png" />
 <meta name="theme-color" content="#080808" />
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"loci.garden","description":"A local AI topology: one nested workfolder on your machine, with fixed places your AI reads and writes like a small local database. Local-first, private by default.","url":"https://loci.garden","applicationCategory":"ProductivityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Hux","url":"https://loci.garden"}}</script>
+<meta name="color-scheme" content="dark light" />
+<script>
+document.documentElement.classList.add("js");
+(function(){try{var t=localStorage.getItem("loci-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}
+/* ?still shows the reduced-motion drawing without changing the OS setting. */
+if(/[?&]still\b/.test(location.search)||matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("still-mode");})();
+</script>
 <link rel="stylesheet" href="fonts.css">
-
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="chrome.css">
 <link rel="stylesheet" href="index.css">
@@ -56,284 +58,85 @@ document.documentElement.classList.add("js");
 </header>
 <!-- /include -->
 
-<!-- ═══════════════════ THE DISK ══════════════════════ -->
-<main class="disk" id="disk">
-  <span class="stop" data-k="0" id="claim"></span>
-  <span class="stop" data-k="1" id="palace"></span>
-  <span class="stop" data-k="2" id="keep"></span>
+<!-- ═══════════════════ THE SHELL ═════════════════════ -->
+<canvas id="shell" aria-hidden="true"></canvas>
+<div class="still" aria-hidden="true"><svg id="still-svg" viewBox="-230 -230 460 460"></svg></div>
 
-  <div class="stage">
-    <nav class="here" aria-label="Depth">
-      <svg class="mini" viewBox="-10 -10 20 20" aria-hidden="true">
-        <rect class="on" x="-9" y="-9" width="18" height="18" data-k="0"/>
-        <rect x="-4.30" y="-4.30" width="8.61" height="8.61" transform="rotate(77)" data-k="1"/>
-        <rect x="-2.06" y="-2.06" width="4.12" height="4.12" transform="rotate(154)" data-k="2"/>
-      </svg>
-      <ol>
-        <li><a href="#claim" data-k="0" aria-current="location">loci</a></li>
-        <li><a href="#palace" data-k="1">the workfolder</a></li>
-        <li><a href="#keep" data-k="2">keep it</a></li>
-      </ol>
-    </nav>
-
-    <div class="field" id="field">
-      <svg class="scenery" id="vortex" viewBox="-200 -200 400 400" aria-hidden="true">
-        <defs>
-          <clipPath id="tear-a"><rect x="-400" y="-34" width="800" height="11"/></clipPath>
-          <clipPath id="tear-b"><rect x="-400" y="58" width="800" height="7"/></clipPath>
-        </defs>
-        <g id="descent">
-          <g class="dive"><g class="spin" id="vortex-rings"></g></g>
-          <g class="echo" transform="scale(-1 1)"><g class="undertow"><g class="echo-spin" id="vortex-echo"></g></g></g>
-          <g class="ghost"><g id="vortex-ghost"></g></g>
-          <g class="tear tear-a" clip-path="url(#tear-a)"><rect class="tear-bg" x="-400" y="-400" width="800" height="800"/><g class="dive"><g class="spin" id="vortex-tear-a"></g></g></g>
-          <g class="tear tear-b" clip-path="url(#tear-b)"><rect class="tear-bg" x="-400" y="-400" width="800" height="800"/><g class="dive"><g class="spin" id="vortex-tear-b"></g></g></g>
-        </g>
-      </svg>
-
-      <div class="outline o0" data-k="0" aria-hidden="true"></div>
-      <div class="outline o1" data-k="1" aria-hidden="true"></div>
-      <div class="outline o2" data-k="2" aria-hidden="true"></div>
-
-      <!-- ring 0: the claim -->
-      <section class="ring r0" data-k="0" aria-labelledby="h-claim" tabindex="-1">
-        <div class="band top">
-          <svg class="crystal" viewBox="0 0 300 300" aria-hidden="true">
-            <polygon points="150,48 72,150 150,150" fill="#cacaca"/><polygon points="150,48 228,150 150,150" fill="#9a9a9a"/>
-            <polygon points="72,150 150,252 150,150" fill="#686868"/><polygon points="228,150 150,252 150,150" fill="#3c3c3c"/>
-            <circle cx="150" cy="48" r="16" fill="none" stroke="#777777" stroke-width="2" stroke-dasharray="5 4"/>
-            <circle cx="150" cy="48" r="8" fill="#ebebeb"/>
-          </svg>
-          <p class="kicker">local AI topology</p>
-          <h1 class="claim" id="h-claim">one folder you can read <span class="amp">&amp;</span> any AI can walk</h1>
-        </div>
-        <div class="hole" aria-hidden="true"></div>
-        <div class="band bot">
-          <p class="sub">Plain-text spec. Any file-aware model. Your disk.</p>
-          <div class="cta-row">
-            <a class="btn" href="https://github.com/huximaxi/loci" target="_blank" rel="noopener" data-umami-event="agent-cta-click" data-umami-event-target="clone-kit">Clone the kit</a>
-            <a class="step-in" href="#palace" data-k="1">cd workfolder/ ↓</a>
-          </div>
-        </div>
-      </section>
-
-      <!-- ring 1: the palace -->
-      <section class="ring r1" data-k="1" aria-labelledby="h-palace" tabindex="-1">
-        <div class="band top">
-          <h2 class="label" id="h-palace">The workfolder</h2>
-          <dl class="rooms">
-            <div><dt>rooms/</dt><dd>per mode, loaded on entry</dd></div>
-            <div><dt>soul/</dt><dd>identity, loaded every session</dd></div>
-          </dl>
-        </div>
-        <div class="hole">
-          <div class="plate" role="img" aria-label="An engraved plate: open a workfolder without loci in three steps. A folder, one plain-text line, any editor.">
-<svg class="plate-wide" xmlns="http://www.w3.org/2000/svg" viewBox="-376 -272 752 544" aria-hidden="true">
-  <style>.plate-wide{--g:#0f0f0f;--gl:#B4B4B4;--glk:.16;--rk:#FFFFFF;--af:#B4B4B4;--al:#F0F0F0;--ah:#FFFFFF}
-.plate-wide .ground{fill:var(--g)}
-.plate-wide text{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;text-anchor:middle;dominant-baseline:central}
-.plate-wide .gl{opacity:var(--glk)}.plate-wide .gl rect{fill:none;stroke:var(--gl);stroke-width:.6}
-.plate-wide .gl-main,.plate-wide .gl-echo,.plate-wide .rake{transform-box:view-box;transform-origin:0 0}
-.plate-wide .gl-echo,.plate-wide .rake{display:none}
-.plate-wide .rake-s{stop-color:var(--rk)}
-.plate-wide .arow{font-size:13.6px}.plate-wide .af{fill:var(--af)}.plate-wide .al{fill:var(--al)}.plate-wide .ah{fill:var(--ah);font-weight:700}
-/* the reveal: once, centre-out, 900-1400 ms, then dignity */
-@keyframes plate-wide-fade{from{opacity:0}}
-@keyframes plate-wide-turn{to{transform:rotate(360deg)}}
-@keyframes plate-wide-rake{from{transform:translateX(-432px)}to{transform:translateX(432px)}}
-.plate-wide .arow{animation:plate-wide-fade 600ms cubic-bezier(.4,0,.2,1) var(--d,0ms) both}
-.plate-wide .gl{animation:plate-wide-fade 1200ms cubic-bezier(.4,0,.2,1) both}
-/* dose 3 the wheel, 4 echo, 5 threshold: ornament only, the reading layer never moves */
-html:is([data-dose="3"],[data-dose="4"],[data-dose="5"],[data-dose="6"],[data-dose="7"],[data-dose="8"],[data-dose="9"],[data-dose="10"],[data-dose="11"],[data-dose="12"]) .plate-wide .gl-main,.plate-wide:is([data-dose="3"],[data-dose="4"],[data-dose="5"],[data-dose="6"],[data-dose="7"],[data-dose="8"],[data-dose="9"],[data-dose="10"],[data-dose="11"],[data-dose="12"]) .gl-main{animation:plate-wide-turn 97s linear infinite}
-html:is([data-dose="4"],[data-dose="5"],[data-dose="6"],[data-dose="7"],[data-dose="8"],[data-dose="9"],[data-dose="10"],[data-dose="11"],[data-dose="12"]) .plate-wide .gl-echo,.plate-wide:is([data-dose="4"],[data-dose="5"],[data-dose="6"],[data-dose="7"],[data-dose="8"],[data-dose="9"],[data-dose="10"],[data-dose="11"],[data-dose="12"]) .gl-echo{display:inline;opacity:.6;animation:plate-wide-turn 89s linear infinite reverse}
-html:is([data-dose="5"],[data-dose="6"],[data-dose="7"],[data-dose="8"],[data-dose="9"],[data-dose="10"],[data-dose="11"],[data-dose="12"]) .plate-wide,.plate-wide:is([data-dose="5"],[data-dose="6"],[data-dose="7"],[data-dose="8"],[data-dose="9"],[data-dose="10"],[data-dose="11"],[data-dose="12"]){--glk:.34}
-html:is([data-dose="5"],[data-dose="6"],[data-dose="7"],[data-dose="8"],[data-dose="9"],[data-dose="10"],[data-dose="11"],[data-dose="12"]) .plate-wide .rake,.plate-wide:is([data-dose="5"],[data-dose="6"],[data-dose="7"],[data-dose="8"],[data-dose="9"],[data-dose="10"],[data-dose="11"],[data-dose="12"]) .rake{display:inline;animation:plate-wide-rake 13s cubic-bezier(.4,0,.2,1) infinite alternate}
-/* dose 0 still: no reveal, no ornament motion */
-html[data-dose="0"] .plate-wide *,.plate-wide[data-dose="0"] *{animation:none!important}
-/* reduced motion: substitute, don't remove. Colour stays, movement goes, one 240 ms crossfade */
-@media (prefers-reduced-motion:reduce){.plate-wide *{animation:none!important}.plate-wide{animation:plate-wide-fade 240ms cubic-bezier(.4,0,.2,1) both}}</style>
-  <defs>
-    <clipPath id="plate-wide-clip"><rect x="-345.5" y="-237.5" width="691" height="475"/></clipPath>
-    <linearGradient id="plate-wide-rake" x1="0" x2="1" y1="0" y2="0">
-      <stop offset="0" class="rake-s" stop-opacity="0"/><stop offset=".5" class="rake-s" stop-opacity=".10"/><stop offset="1" class="rake-s" stop-opacity="0"/>
-    </linearGradient>
-  </defs>
-  <rect class="ground" x="-350.5" y="-242.5" width="701" height="485"/>
-  <g clip-path="url(#plate-wide-clip)">
-    <g class="gl"><g class="gl-main"><rect x="-232" y="-232" width="464" height="464" rx="2" transform="rotate(0)" opacity="0.5" data-depth="0"/><rect x="-208.8" y="-208.8" width="417.6" height="417.6" rx="2" transform="rotate(11)" opacity="0.49" data-depth="0"/><rect x="-187.92" y="-187.92" width="375.84" height="375.84" rx="2" transform="rotate(22)" opacity="0.47" data-depth="0"/><rect x="-169.13" y="-169.13" width="338.26" height="338.26" rx="2" transform="rotate(33)" opacity="0.46" data-depth="0"/><rect x="-152.22" y="-152.22" width="304.43" height="304.43" rx="2" transform="rotate(44)" opacity="0.44" data-depth="0"/><rect x="-136.99" y="-136.99" width="273.99" height="273.99" rx="2" transform="rotate(55)" opacity="0.43" data-depth="0"/><rect x="-123.29" y="-123.29" width="246.59" height="246.59" rx="2" transform="rotate(66)" opacity="0.42" data-depth="0"/><rect x="-110.96" y="-110.96" width="221.93" height="221.93" rx="2" transform="rotate(77)" opacity="0.4" data-depth="0"/><rect x="-99.87" y="-99.87" width="199.74" height="199.74" rx="2" transform="rotate(88)" opacity="0.39" data-depth="1"/><rect x="-89.88" y="-89.88" width="179.76" height="179.76" rx="2" transform="rotate(99)" opacity="0.37" data-depth="1"/><rect x="-80.89" y="-80.89" width="161.79" height="161.79" rx="2" transform="rotate(110)" opacity="0.36" data-depth="1"/><rect x="-72.8" y="-72.8" width="145.61" height="145.61" rx="2" transform="rotate(121)" opacity="0.35" data-depth="1"/><rect x="-65.52" y="-65.52" width="131.05" height="131.05" rx="2" transform="rotate(132)" opacity="0.33" data-depth="1"/><rect x="-58.97" y="-58.97" width="117.94" height="117.94" rx="2" transform="rotate(143)" opacity="0.32" data-depth="1"/><rect x="-53.07" y="-53.07" width="106.15" height="106.15" rx="2" transform="rotate(154)" opacity="0.3" data-depth="1"/><rect x="-47.77" y="-47.77" width="95.53" height="95.53" rx="2" transform="rotate(165)" opacity="0.29" data-depth="2"/><rect x="-42.99" y="-42.99" width="85.98" height="85.98" rx="2" transform="rotate(176)" opacity="0.28" data-depth="2"/><rect x="-38.69" y="-38.69" width="77.38" height="77.38" rx="2" transform="rotate(187)" opacity="0.26" data-depth="2"/><rect x="-34.82" y="-34.82" width="69.64" height="69.64" rx="2" transform="rotate(198)" opacity="0.25" data-depth="2"/><rect x="-31.34" y="-31.34" width="62.68" height="62.68" rx="2" transform="rotate(209)" opacity="0.23" data-depth="2"/><rect x="-28.21" y="-28.21" width="56.41" height="56.41" rx="2" transform="rotate(220)" opacity="0.22" data-depth="2"/><rect x="-25.39" y="-25.39" width="50.77" height="50.77" rx="2" transform="rotate(231)" opacity="0.21" data-depth="2"/><rect x="-22.85" y="-22.85" width="45.69" height="45.69" rx="2" transform="rotate(242)" opacity="0.19" data-depth="2"/><rect x="-20.56" y="-20.56" width="41.12" height="41.12" rx="2" transform="rotate(253)" opacity="0.18" data-depth="3"/><rect x="-18.51" y="-18.51" width="37.01" height="37.01" rx="2" transform="rotate(264)" opacity="0.16" data-depth="3"/><rect x="-16.66" y="-16.66" width="33.31" height="33.31" rx="2" transform="rotate(275)" opacity="0.15" data-depth="3"/><rect x="-14.99" y="-14.99" width="29.98" height="29.98" rx="2" transform="rotate(286)" opacity="0.14" data-depth="3"/><rect x="-13.49" y="-13.49" width="26.98" height="26.98" rx="2" transform="rotate(297)" opacity="0.12" data-depth="3"/><rect x="-12.14" y="-12.14" width="24.28" height="24.28" rx="2" transform="rotate(308)" opacity="0.11" data-depth="3"/><rect x="-10.93" y="-10.93" width="21.85" height="21.85" rx="2" transform="rotate(319)" opacity="0.09" data-depth="3"/></g><g class="gl-echo"><g transform="scale(-1 1)"><rect x="-232" y="-232" width="464" height="464" rx="2" transform="rotate(0)" opacity="0.5" data-depth="0"/><rect x="-208.8" y="-208.8" width="417.6" height="417.6" rx="2" transform="rotate(11)" opacity="0.49" data-depth="0"/><rect x="-187.92" y="-187.92" width="375.84" height="375.84" rx="2" transform="rotate(22)" opacity="0.47" data-depth="0"/><rect x="-169.13" y="-169.13" width="338.26" height="338.26" rx="2" transform="rotate(33)" opacity="0.46" data-depth="0"/><rect x="-152.22" y="-152.22" width="304.43" height="304.43" rx="2" transform="rotate(44)" opacity="0.44" data-depth="0"/><rect x="-136.99" y="-136.99" width="273.99" height="273.99" rx="2" transform="rotate(55)" opacity="0.43" data-depth="0"/><rect x="-123.29" y="-123.29" width="246.59" height="246.59" rx="2" transform="rotate(66)" opacity="0.42" data-depth="0"/><rect x="-110.96" y="-110.96" width="221.93" height="221.93" rx="2" transform="rotate(77)" opacity="0.4" data-depth="0"/><rect x="-99.87" y="-99.87" width="199.74" height="199.74" rx="2" transform="rotate(88)" opacity="0.39" data-depth="1"/><rect x="-89.88" y="-89.88" width="179.76" height="179.76" rx="2" transform="rotate(99)" opacity="0.37" data-depth="1"/><rect x="-80.89" y="-80.89" width="161.79" height="161.79" rx="2" transform="rotate(110)" opacity="0.36" data-depth="1"/><rect x="-72.8" y="-72.8" width="145.61" height="145.61" rx="2" transform="rotate(121)" opacity="0.35" data-depth="1"/><rect x="-65.52" y="-65.52" width="131.05" height="131.05" rx="2" transform="rotate(132)" opacity="0.33" data-depth="1"/><rect x="-58.97" y="-58.97" width="117.94" height="117.94" rx="2" transform="rotate(143)" opacity="0.32" data-depth="1"/><rect x="-53.07" y="-53.07" width="106.15" height="106.15" rx="2" transform="rotate(154)" opacity="0.3" data-depth="1"/><rect x="-47.77" y="-47.77" width="95.53" height="95.53" rx="2" transform="rotate(165)" opacity="0.29" data-depth="2"/><rect x="-42.99" y="-42.99" width="85.98" height="85.98" rx="2" transform="rotate(176)" opacity="0.28" data-depth="2"/><rect x="-38.69" y="-38.69" width="77.38" height="77.38" rx="2" transform="rotate(187)" opacity="0.26" data-depth="2"/><rect x="-34.82" y="-34.82" width="69.64" height="69.64" rx="2" transform="rotate(198)" opacity="0.25" data-depth="2"/><rect x="-31.34" y="-31.34" width="62.68" height="62.68" rx="2" transform="rotate(209)" opacity="0.23" data-depth="2"/><rect x="-28.21" y="-28.21" width="56.41" height="56.41" rx="2" transform="rotate(220)" opacity="0.22" data-depth="2"/><rect x="-25.39" y="-25.39" width="50.77" height="50.77" rx="2" transform="rotate(231)" opacity="0.21" data-depth="2"/><rect x="-22.85" y="-22.85" width="45.69" height="45.69" rx="2" transform="rotate(242)" opacity="0.19" data-depth="2"/><rect x="-20.56" y="-20.56" width="41.12" height="41.12" rx="2" transform="rotate(253)" opacity="0.18" data-depth="3"/><rect x="-18.51" y="-18.51" width="37.01" height="37.01" rx="2" transform="rotate(264)" opacity="0.16" data-depth="3"/><rect x="-16.66" y="-16.66" width="33.31" height="33.31" rx="2" transform="rotate(275)" opacity="0.15" data-depth="3"/><rect x="-14.99" y="-14.99" width="29.98" height="29.98" rx="2" transform="rotate(286)" opacity="0.14" data-depth="3"/><rect x="-13.49" y="-13.49" width="26.98" height="26.98" rx="2" transform="rotate(297)" opacity="0.12" data-depth="3"/><rect x="-12.14" y="-12.14" width="24.28" height="24.28" rx="2" transform="rotate(308)" opacity="0.11" data-depth="3"/><rect x="-10.93" y="-10.93" width="21.85" height="21.85" rx="2" transform="rotate(319)" opacity="0.09" data-depth="3"/></g></g></g>
-    <rect class="rake" x="-70" y="-248" width="140" height="496" fill="url(#plate-wide-rake)"/>
-  </g>
-  <g class="occ"><rect class="ground sheet" x="-100" y="-64" width="200" height="128"/><rect class="ground" x="180" y="-96" width="144" height="128"/><rect class="ground" x="164" y="-64" width="144" height="128"/><rect class="ground" x="148" y="-32" width="144" height="128"/></g>
-</svg>
-<svg class="plate-wide plate-asc" xmlns="http://www.w3.org/2000/svg" viewBox="-376 -272 752 544" aria-hidden="true">
-<g class="asc" xml:space="preserve">
-    <text class="arow" y="-240" style="--d:480ms"><tspan class="af" x="-348 -340 -332 -324 -316 -308 -300 -292 -284 -276 -268 -260 -252 -244 -236 -228 -220 -212 -204 -196 -188 -180 -172 -164 -156 -148 -140 -132 -124 -116 -108 -100 -92 -84 -76 -68 -60 -52 -44 -36 -28 -20 -12 -4 4 12 20 28 36 44 52 60 68 76 84 92 100 108 116 124 132 140 148 156 164 172 180 188 196 204 212 220 228 236 244 252 260 268 276 284 292 300 308 316 324 332 340 348">╔══════════════════════════════════════════════════════════════════════════════════════╗</tspan></text>
-    <text class="arow" y="-224" style="--d:448ms"><tspan class="af" x="-348">║</tspan><tspan class="af" x="348">║</tspan></text>
-    <text class="arow" y="-208" style="--d:416ms"><tspan class="af" x="-348">║</tspan><tspan class="al" x="-324 -316 -308 -300 -292 -284 -276 -268 -260 -252 -244 -236 -228 -220 -212 -204 -196 -188 -180 -172 -164 -156 -148 -140 -132 -124">Open a palace without loci</tspan><tspan class="al" x="236 244 252 260 268 276 284 292 300 308 316 324">plate 1 of 1</tspan><tspan class="af" x="348">║</tspan></text>
-    <text class="arow" y="-192" style="--d:384ms"><tspan class="af" x="-348">║</tspan><tspan class="af" x="348">║</tspan></text>
-    <text class="arow" y="-176" style="--d:352ms"><tspan class="af" x="-348 -340 -332 -324 -316 -308 -300 -292 -284 -276 -268 -260 -252 -244 -236 -228 -220 -212 -204 -196 -188 -180 -172 -164 -156 -148 -140 -132 -124 -116 -108 -100 -92 -84 -76 -68 -60 -52 -44 -36 -28 -20 -12 -4 4 12 20 28 36 44 52 60 68 76 84 92 100 108 116 124 132 140 148 156 164 172 180 188 196 204 212 220 228 236 244 252 260 268 276 284 292 300 308 316 324 332 340 348">╟──────────────────────────────────────────────────────────────────────────────────────╢</tspan></text>
-    <text class="arow" y="-160" style="--d:320ms"><tspan class="af" x="-348">║</tspan><tspan class="af" x="348">║</tspan></text>
-    <text class="arow" y="-144" style="--d:288ms"><tspan class="af" x="-348">║</tspan><tspan class="af" x="348">║</tspan></text>
-    <text class="arow" y="-128" style="--d:256ms"><tspan class="af" x="-348">║</tspan><tspan class="af" x="-244 -236 -228">(•)</tspan><tspan class="af" x="-12 -4 4 12">(••)</tspan><tspan class="af" x="220 228 236 244 252">(•••)</tspan><tspan class="af" x="348">║</tspan></text>
-    <text class="arow" y="-112" style="--d:224ms"><tspan class="af" x="-348">║</tspan><tspan class="af" x="348">║</tspan></text>
-    <text class="arow" y="-96" style="--d:192ms"><tspan class="af" x="-348">║</tspan><tspan class="af" x="180 188 196 204 212 220 228 236 244 252 260 268 276 284 292 300 308 316 324">┌┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┐</tspan><tspan class="af" x="348">║</tspan></text>
-    <text class="arow" y="-80" style="--d:160ms"><tspan class="af" x="-348">║</tspan><tspan class="af" x="180">┆</tspan><tspan class="af" x="324">┆</tspan><tspan class="af" x="348">║</tspan></text>
-    <text class="arow" y="-64" style="--d:128ms"><tspan class="af" x="-348">║</tspan><tspan class="af" x="-100 -92">┌─</tspan><tspan class="al" x="-76 -68 -60 -52 -44 -36 -28 -20 -12">CLAUDE.md</tspan><tspan class="af" x="4 12 20 28 36 44 52 60 68 76 84 92 100">────────────┐</tspan><tspan class="af" x="164 172 180 188 196 204 212 220 228 236 244 252 260 268 276 284 292 300 308 316 324">┌─────────────────┐ ┆</tspan><tspan class="af" x="348">║</tspan></text>
-    <text class="arow" y="-48" style="--d:96ms"><tspan class="af" x="-348">║</tspan><tspan class="al" x="-308 -300 -292 -284 -276 -268 -260">palace/</tspan><tspan class="af" x="-100">│</tspan><tspan class="af" x="100">│</tspan><tspan class="af" x="164 172 180 188 196 204 212">│ • • •</tspan><tspan class="af" x="308 316 324">│ ┆</tspan><tspan class="af" x="348">║</tspan></text>
-    <text class="arow" y="-32" style="--d:64ms"><tspan class="af" x="-348">║</tspan><tspan class="af" x="-300 -292">├─</tspan><tspan class="al" x="-276 -268 -260 -252 -244 -236 -228 -220 -212">CLAUDE.md</tspan><tspan class="af" x="-100">│</tspan><tspan class="af" x="100">│</tspan><tspan class="af" x="148 156 164 172 180 188 196 204 212 220 228 236 244 252 260 268 276 284 292 300 308 316 324">┌─────────────────┐─┤ ┆</tspan><tspan class="af" x="348">║</tspan></text>
-    <text class="arow" y="-16" style="--d:32ms"><tspan class="af" x="-348">║</tspan><tspan class="af" x="-300 -292">├─</tspan><tspan class="al" x="-276 -268 -260 -252 -244 -236 -228 -220 -212">PALACE.md</tspan><tspan class="af" x="-100">│</tspan><tspan class="af" x="100">│</tspan><tspan class="af" x="148">│</tspan><tspan class="af" x="292 300 308 316 324">│ │ ┆</tspan><tspan class="af" x="348">║</tspan></text>
-    <text class="arow" y="0" style="--d:0ms"><tspan class="af" x="-348">║</tspan><tspan class="af" x="-300 -292">├─</tspan><tspan class="al" x="-276 -268 -260 -252">dev/</tspan><tspan class="af" x="-236">┄</tspan><tspan class="af" x="-132 -124 -116 -108 -100">┄┄▸ │</tspan><tspan class="ah" x="-84 -76 -68 -60 -52 -44 -36 -28 -20 -12 -4 4 12 20 28 36 44 52 60 68 76">Read PALACE.md first.</tspan><tspan class="af" x="92 100 108 116 124 132 140 148">┄│ ┄┄▸ │</tspan><tspan class="al" x="164 172 180 188 196 204 212 220 228 236 244 252 260 268 276">$ cat CLAUDE.md</tspan><tspan class="af" x="292 300 308 316 324">│ │ ┆</tspan><tspan class="af" x="348">║</tspan></text>
-    <text class="arow" y="16" style="--d:32ms"><tspan class="af" x="-348">║</tspan><tspan class="af" x="-300 -292">├─</tspan><tspan class="al" x="-276 -268 -260 -252 -244 -236 -228">design/</tspan><tspan class="af" x="-212">┄</tspan><tspan class="af" x="-100">│</tspan><tspan class="af" x="100">│</tspan><tspan class="af" x="148">│</tspan><tspan class="af" x="292 300 308 316 324">│ │ ┆</tspan><tspan class="af" x="348">║</tspan></text>
-    <text class="arow" y="32" style="--d:64ms"><tspan class="af" x="-348">║</tspan><tspan class="af" x="-300 -292">└─</tspan><tspan class="al" x="-276 -268 -260 -252 -244 -236 -228 -220 -212">research/</tspan><tspan class="af" x="-100">│</tspan><tspan class="af" x="100">│</tspan><tspan class="af" x="148">│</tspan><tspan class="ah" x="164 172 180 188 196 204 212 220 228 236 244 252 260 268">Read PALACE.md</tspan><tspan class="af" x="284 292 300 308 316 324">┄│ │┄┘</tspan><tspan class="af" x="348">║</tspan></text>
-    <text class="arow" y="48" style="--d:96ms"><tspan class="af" x="-348">║</tspan><tspan class="af" x="-268 -260">└─</tspan><tspan class="al" x="-244 -236 -228 -220 -212 -204 -196 -188">notes.md</tspan><tspan class="af" x="-100">│</tspan><tspan class="af" x="100">│</tspan><tspan class="af" x="148">│</tspan><tspan class="af" x="292 300 308">│ │</tspan><tspan class="af" x="348">║</tspan></text>
-    <text class="arow" y="64" style="--d:128ms"><tspan class="af" x="-348">║</tspan><tspan class="af" x="-100 -92 -84 -76 -68 -60 -52 -44 -36 -28 -20 -12 -4 4 12 20 28 36 44 52 60 68 76 84 92 100">└────────────────────────┘</tspan><tspan class="af" x="148">│</tspan><tspan class="al" x="164 172 180">$ ▁</tspan><tspan class="af" x="292 300 308">│─┘</tspan><tspan class="af" x="348">║</tspan></text>
-    <text class="arow" y="80" style="--d:160ms"><tspan class="af" x="-348">║</tspan><tspan class="af" x="148">│</tspan><tspan class="af" x="292">│</tspan><tspan class="af" x="348">║</tspan></text>
-    <text class="arow" y="96" style="--d:192ms"><tspan class="af" x="-348">║</tspan><tspan class="af" x="148 156 164 172 180 188 196 204 212 220 228 236 244 252 260 268 276 284 292">└─────────────────┘</tspan><tspan class="af" x="348">║</tspan></text>
-    <text class="arow" y="112" style="--d:224ms"><tspan class="af" x="-348">║</tspan><tspan class="af" x="348">║</tspan></text>
-    <text class="arow" y="128" style="--d:256ms"><tspan class="af" x="-348">║</tspan><tspan class="af" x="348">║</tspan></text>
-    <text class="arow" y="144" style="--d:288ms"><tspan class="af" x="-348">║</tspan><tspan class="af" x="348">║</tspan></text>
-    <text class="arow" y="160" style="--d:320ms"><tspan class="af" x="-348">║</tspan><tspan class="af" x="348">║</tspan></text>
-    <text class="arow" y="176" style="--d:352ms"><tspan class="af" x="-348 -340 -332 -324 -316 -308 -300 -292 -284 -276 -268 -260 -252 -244 -236 -228 -220 -212 -204 -196 -188 -180 -172 -164 -156 -148 -140 -132 -124 -116 -108 -100 -92 -84 -76 -68 -60 -52 -44 -36 -28 -20 -12 -4 4 12 20 28 36 44 52 60 68 76 84 92 100 108 116 124 132 140 148 156 164 172 180 188 196 204 212 220 228 236 244 252 260 268 276 284 292 300 308 316 324 332 340 348">╟──────────────────────────────────────────────────────────────────────────────────────╢</tspan></text>
-    <text class="arow" y="192" style="--d:384ms"><tspan class="af" x="-348">║</tspan><tspan class="af" x="-324 -316 -308">╱│╲</tspan><tspan class="af" x="348">║</tspan></text>
-    <text class="arow" y="208" style="--d:416ms"><tspan class="af" x="-348">║</tspan><tspan class="af" x="-324 -316 -308">╲│╱</tspan><tspan class="af" x="-284 -276 -268 -260 -252 -244 -236 -228 -220 -212 -204 -196 -188 -180 -172 -164 -156 -148 -140 -132 -124 -116 -108 -100 -92 -84 -76 -68 -60 -52 -44 -36 -28 -20 -12 -4 4 12 20 28 36 44 52 60 68 76 84 92 100 108 116 124 132 140 148 156 164 172 180 188 196 204 212 220 228">└───┴───┴───┴───┴───┴───┴───┴───┴───┴───┴───┴───┴───┴───┴───┴───┘</tspan><tspan class="al" x="276 284 292 300 308 316 324">88 × 31</tspan><tspan class="af" x="348">║</tspan></text>
-    <text class="arow" y="224" style="--d:448ms"><tspan class="af" x="-348">║</tspan><tspan class="af" x="348">║</tspan></text>
-    <text class="arow" y="240" style="--d:480ms"><tspan class="af" x="-348 -340 -332 -324 -316 -308 -300 -292 -284 -276 -268 -260 -252 -244 -236 -228 -220 -212 -204 -196 -188 -180 -172 -164 -156 -148 -140 -132 -124 -116 -108 -100 -92 -84 -76 -68 -60 -52 -44 -36 -28 -20 -12 -4 4 12 20 28 36 44 52 60 68 76 84 92 100 108 116 124 132 140 148 156 164 172 180 188 196 204 212 220 228 236 244 252 260 268 276 284 292 300 308 316 324 332 340 348">╚══════════════════════════════════════════════════════════════════════════════════════╝</tspan></text>
-  </g>
-</svg>
-<svg class="plate-tall" xmlns="http://www.w3.org/2000/svg" viewBox="-160 -444 320 888" aria-hidden="true">
-  <style>.plate-tall{--g:#0f0f0f;--gl:#B4B4B4;--glk:.16;--rk:#FFFFFF;--af:#B4B4B4;--al:#F0F0F0;--ah:#FFFFFF}
-.plate-tall .ground{fill:var(--g)}
-.plate-tall text{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;text-anchor:middle;dominant-baseline:central}
-.plate-tall .gl{opacity:var(--glk)}.plate-tall .gl rect{fill:none;stroke:var(--gl);stroke-width:.6}
-.plate-tall .gl-main,.plate-tall .gl-echo,.plate-tall .rake{transform-box:view-box;transform-origin:0 0}
-.plate-tall .gl-echo,.plate-tall .rake{display:none}
-.plate-tall .rake-s{stop-color:var(--rk)}
-.plate-tall .arow{font-size:13.6px}.plate-tall .af{fill:var(--af)}.plate-tall .al{fill:var(--al)}.plate-tall .ah{fill:var(--ah);font-weight:700}
-/* the reveal: once, centre-out, 900-1400 ms, then dignity */
-@keyframes plate-tall-fade{from{opacity:0}}
-@keyframes plate-tall-turn{to{transform:rotate(360deg)}}
-@keyframes plate-tall-rake{from{transform:translateX(-228px)}to{transform:translateX(228px)}}
-.plate-tall .arow{animation:plate-tall-fade 600ms cubic-bezier(.4,0,.2,1) var(--d,0ms) both}
-.plate-tall .gl{animation:plate-tall-fade 1200ms cubic-bezier(.4,0,.2,1) both}
-/* dose 3 the wheel, 4 echo, 5 threshold: ornament only, the reading layer never moves */
-html:is([data-dose="3"],[data-dose="4"],[data-dose="5"],[data-dose="6"],[data-dose="7"],[data-dose="8"],[data-dose="9"],[data-dose="10"],[data-dose="11"],[data-dose="12"]) .plate-tall .gl-main,.plate-tall:is([data-dose="3"],[data-dose="4"],[data-dose="5"],[data-dose="6"],[data-dose="7"],[data-dose="8"],[data-dose="9"],[data-dose="10"],[data-dose="11"],[data-dose="12"]) .gl-main{animation:plate-tall-turn 97s linear infinite}
-html:is([data-dose="4"],[data-dose="5"],[data-dose="6"],[data-dose="7"],[data-dose="8"],[data-dose="9"],[data-dose="10"],[data-dose="11"],[data-dose="12"]) .plate-tall .gl-echo,.plate-tall:is([data-dose="4"],[data-dose="5"],[data-dose="6"],[data-dose="7"],[data-dose="8"],[data-dose="9"],[data-dose="10"],[data-dose="11"],[data-dose="12"]) .gl-echo{display:inline;opacity:.6;animation:plate-tall-turn 89s linear infinite reverse}
-html:is([data-dose="5"],[data-dose="6"],[data-dose="7"],[data-dose="8"],[data-dose="9"],[data-dose="10"],[data-dose="11"],[data-dose="12"]) .plate-tall,.plate-tall:is([data-dose="5"],[data-dose="6"],[data-dose="7"],[data-dose="8"],[data-dose="9"],[data-dose="10"],[data-dose="11"],[data-dose="12"]){--glk:.34}
-html:is([data-dose="5"],[data-dose="6"],[data-dose="7"],[data-dose="8"],[data-dose="9"],[data-dose="10"],[data-dose="11"],[data-dose="12"]) .plate-tall .rake,.plate-tall:is([data-dose="5"],[data-dose="6"],[data-dose="7"],[data-dose="8"],[data-dose="9"],[data-dose="10"],[data-dose="11"],[data-dose="12"]) .rake{display:inline;animation:plate-tall-rake 13s cubic-bezier(.4,0,.2,1) infinite alternate}
-/* dose 0 still: no reveal, no ornament motion */
-html[data-dose="0"] .plate-tall *,.plate-tall[data-dose="0"] *{animation:none!important}
-/* reduced motion: substitute, don't remove. Colour stays, movement goes, one 240 ms crossfade */
-@media (prefers-reduced-motion:reduce){.plate-tall *{animation:none!important}.plate-tall{animation:plate-tall-fade 240ms cubic-bezier(.4,0,.2,1) both}}</style>
-  <defs>
-    <clipPath id="plate-tall-clip"><rect x="-141.5" y="-421.5" width="283" height="843"/></clipPath>
-    <linearGradient id="plate-tall-rake" x1="0" x2="1" y1="0" y2="0">
-      <stop offset="0" class="rake-s" stop-opacity="0"/><stop offset=".5" class="rake-s" stop-opacity=".10"/><stop offset="1" class="rake-s" stop-opacity="0"/>
-    </linearGradient>
-  </defs>
-  <rect class="ground" x="-146.5" y="-426.5" width="293" height="853"/>
-  <g clip-path="url(#plate-tall-clip)">
-    <g class="gl"><g class="gl-main"><rect x="-140" y="-140" width="280" height="280" rx="2" transform="rotate(0)" opacity="0.5" data-depth="0"/><rect x="-126" y="-126" width="252" height="252" rx="2" transform="rotate(11)" opacity="0.49" data-depth="0"/><rect x="-113.4" y="-113.4" width="226.8" height="226.8" rx="2" transform="rotate(22)" opacity="0.47" data-depth="0"/><rect x="-102.06" y="-102.06" width="204.12" height="204.12" rx="2" transform="rotate(33)" opacity="0.46" data-depth="0"/><rect x="-91.85" y="-91.85" width="183.71" height="183.71" rx="2" transform="rotate(44)" opacity="0.44" data-depth="0"/><rect x="-82.67" y="-82.67" width="165.34" height="165.34" rx="2" transform="rotate(55)" opacity="0.43" data-depth="0"/><rect x="-74.4" y="-74.4" width="148.8" height="148.8" rx="2" transform="rotate(66)" opacity="0.42" data-depth="0"/><rect x="-66.96" y="-66.96" width="133.92" height="133.92" rx="2" transform="rotate(77)" opacity="0.4" data-depth="0"/><rect x="-60.27" y="-60.27" width="120.53" height="120.53" rx="2" transform="rotate(88)" opacity="0.39" data-depth="1"/><rect x="-54.24" y="-54.24" width="108.48" height="108.48" rx="2" transform="rotate(99)" opacity="0.37" data-depth="1"/><rect x="-48.81" y="-48.81" width="97.63" height="97.63" rx="2" transform="rotate(110)" opacity="0.36" data-depth="1"/><rect x="-43.93" y="-43.93" width="87.87" height="87.87" rx="2" transform="rotate(121)" opacity="0.35" data-depth="1"/><rect x="-39.54" y="-39.54" width="79.08" height="79.08" rx="2" transform="rotate(132)" opacity="0.33" data-depth="1"/><rect x="-35.59" y="-35.59" width="71.17" height="71.17" rx="2" transform="rotate(143)" opacity="0.32" data-depth="1"/><rect x="-32.03" y="-32.03" width="64.06" height="64.06" rx="2" transform="rotate(154)" opacity="0.3" data-depth="1"/><rect x="-28.82" y="-28.82" width="57.65" height="57.65" rx="2" transform="rotate(165)" opacity="0.29" data-depth="2"/><rect x="-25.94" y="-25.94" width="51.88" height="51.88" rx="2" transform="rotate(176)" opacity="0.28" data-depth="2"/><rect x="-23.35" y="-23.35" width="46.7" height="46.7" rx="2" transform="rotate(187)" opacity="0.26" data-depth="2"/><rect x="-21.01" y="-21.01" width="42.03" height="42.03" rx="2" transform="rotate(198)" opacity="0.25" data-depth="2"/><rect x="-18.91" y="-18.91" width="37.82" height="37.82" rx="2" transform="rotate(209)" opacity="0.23" data-depth="2"/><rect x="-17.02" y="-17.02" width="34.04" height="34.04" rx="2" transform="rotate(220)" opacity="0.22" data-depth="2"/><rect x="-15.32" y="-15.32" width="30.64" height="30.64" rx="2" transform="rotate(231)" opacity="0.21" data-depth="2"/><rect x="-13.79" y="-13.79" width="27.57" height="27.57" rx="2" transform="rotate(242)" opacity="0.19" data-depth="2"/><rect x="-12.41" y="-12.41" width="24.82" height="24.82" rx="2" transform="rotate(253)" opacity="0.18" data-depth="3"/><rect x="-11.17" y="-11.17" width="22.33" height="22.33" rx="2" transform="rotate(264)" opacity="0.16" data-depth="3"/><rect x="-10.05" y="-10.05" width="20.1" height="20.1" rx="2" transform="rotate(275)" opacity="0.15" data-depth="3"/><rect x="-9.05" y="-9.05" width="18.09" height="18.09" rx="2" transform="rotate(286)" opacity="0.14" data-depth="3"/><rect x="-8.14" y="-8.14" width="16.28" height="16.28" rx="2" transform="rotate(297)" opacity="0.12" data-depth="3"/><rect x="-7.33" y="-7.33" width="14.65" height="14.65" rx="2" transform="rotate(308)" opacity="0.11" data-depth="3"/><rect x="-6.59" y="-6.59" width="13.19" height="13.19" rx="2" transform="rotate(319)" opacity="0.09" data-depth="3"/></g><g class="gl-echo"><g transform="scale(-1 1)"><rect x="-140" y="-140" width="280" height="280" rx="2" transform="rotate(0)" opacity="0.5" data-depth="0"/><rect x="-126" y="-126" width="252" height="252" rx="2" transform="rotate(11)" opacity="0.49" data-depth="0"/><rect x="-113.4" y="-113.4" width="226.8" height="226.8" rx="2" transform="rotate(22)" opacity="0.47" data-depth="0"/><rect x="-102.06" y="-102.06" width="204.12" height="204.12" rx="2" transform="rotate(33)" opacity="0.46" data-depth="0"/><rect x="-91.85" y="-91.85" width="183.71" height="183.71" rx="2" transform="rotate(44)" opacity="0.44" data-depth="0"/><rect x="-82.67" y="-82.67" width="165.34" height="165.34" rx="2" transform="rotate(55)" opacity="0.43" data-depth="0"/><rect x="-74.4" y="-74.4" width="148.8" height="148.8" rx="2" transform="rotate(66)" opacity="0.42" data-depth="0"/><rect x="-66.96" y="-66.96" width="133.92" height="133.92" rx="2" transform="rotate(77)" opacity="0.4" data-depth="0"/><rect x="-60.27" y="-60.27" width="120.53" height="120.53" rx="2" transform="rotate(88)" opacity="0.39" data-depth="1"/><rect x="-54.24" y="-54.24" width="108.48" height="108.48" rx="2" transform="rotate(99)" opacity="0.37" data-depth="1"/><rect x="-48.81" y="-48.81" width="97.63" height="97.63" rx="2" transform="rotate(110)" opacity="0.36" data-depth="1"/><rect x="-43.93" y="-43.93" width="87.87" height="87.87" rx="2" transform="rotate(121)" opacity="0.35" data-depth="1"/><rect x="-39.54" y="-39.54" width="79.08" height="79.08" rx="2" transform="rotate(132)" opacity="0.33" data-depth="1"/><rect x="-35.59" y="-35.59" width="71.17" height="71.17" rx="2" transform="rotate(143)" opacity="0.32" data-depth="1"/><rect x="-32.03" y="-32.03" width="64.06" height="64.06" rx="2" transform="rotate(154)" opacity="0.3" data-depth="1"/><rect x="-28.82" y="-28.82" width="57.65" height="57.65" rx="2" transform="rotate(165)" opacity="0.29" data-depth="2"/><rect x="-25.94" y="-25.94" width="51.88" height="51.88" rx="2" transform="rotate(176)" opacity="0.28" data-depth="2"/><rect x="-23.35" y="-23.35" width="46.7" height="46.7" rx="2" transform="rotate(187)" opacity="0.26" data-depth="2"/><rect x="-21.01" y="-21.01" width="42.03" height="42.03" rx="2" transform="rotate(198)" opacity="0.25" data-depth="2"/><rect x="-18.91" y="-18.91" width="37.82" height="37.82" rx="2" transform="rotate(209)" opacity="0.23" data-depth="2"/><rect x="-17.02" y="-17.02" width="34.04" height="34.04" rx="2" transform="rotate(220)" opacity="0.22" data-depth="2"/><rect x="-15.32" y="-15.32" width="30.64" height="30.64" rx="2" transform="rotate(231)" opacity="0.21" data-depth="2"/><rect x="-13.79" y="-13.79" width="27.57" height="27.57" rx="2" transform="rotate(242)" opacity="0.19" data-depth="2"/><rect x="-12.41" y="-12.41" width="24.82" height="24.82" rx="2" transform="rotate(253)" opacity="0.18" data-depth="3"/><rect x="-11.17" y="-11.17" width="22.33" height="22.33" rx="2" transform="rotate(264)" opacity="0.16" data-depth="3"/><rect x="-10.05" y="-10.05" width="20.1" height="20.1" rx="2" transform="rotate(275)" opacity="0.15" data-depth="3"/><rect x="-9.05" y="-9.05" width="18.09" height="18.09" rx="2" transform="rotate(286)" opacity="0.14" data-depth="3"/><rect x="-8.14" y="-8.14" width="16.28" height="16.28" rx="2" transform="rotate(297)" opacity="0.12" data-depth="3"/><rect x="-7.33" y="-7.33" width="14.65" height="14.65" rx="2" transform="rotate(308)" opacity="0.11" data-depth="3"/><rect x="-6.59" y="-6.59" width="13.19" height="13.19" rx="2" transform="rotate(319)" opacity="0.09" data-depth="3"/></g></g></g>
-    <rect class="rake" x="-70" y="-432" width="140" height="864" fill="url(#plate-tall-rake)"/>
-  </g>
-  <g class="occ"><rect class="ground sheet" x="-104" y="-72" width="208" height="96"/><rect class="ground" x="-56" y="136" width="144" height="128"/><rect class="ground" x="-72" y="168" width="144" height="128"/><rect class="ground" x="-88" y="200" width="144" height="128"/></g>
-</svg>
-<svg class="plate-tall plate-asc" xmlns="http://www.w3.org/2000/svg" viewBox="-160 -444 320 888" aria-hidden="true">
-<g class="asc" xml:space="preserve">
-    <text class="arow" y="-424" style="--d:864ms"><tspan class="af" x="-144 -136 -128 -120 -112 -104 -96 -88 -80 -72 -64 -56 -48 -40 -32 -24 -16 -8 0 8 16 24 32 40 48 56 64 72 80 88 96 104 112 120 128 136 144">╔═══════════════════════════════════╗</tspan></text>
-    <text class="arow" y="-408" style="--d:832ms"><tspan class="af" x="-144">║</tspan><tspan class="af" x="144">║</tspan></text>
-    <text class="arow" y="-392" style="--d:800ms"><tspan class="af" x="-144">║</tspan><tspan class="al" x="-120 -112 -104 -96 -88 -80 -72 -64 -56 -48 -40 -32 -24 -16 -8 0 8 16 24 32 40 48 56 64 72 80">Open a palace without loci</tspan><tspan class="af" x="144">║</tspan></text>
-    <text class="arow" y="-376" style="--d:768ms"><tspan class="af" x="-144">║</tspan><tspan class="al" x="32 40 48 56 64 72 80 88 96 104 112 120">plate 1 of 1</tspan><tspan class="af" x="144">║</tspan></text>
-    <text class="arow" y="-360" style="--d:736ms"><tspan class="af" x="-144">║</tspan><tspan class="af" x="144">║</tspan></text>
-    <text class="arow" y="-344" style="--d:704ms"><tspan class="af" x="-144 -136 -128 -120 -112 -104 -96 -88 -80 -72 -64 -56 -48 -40 -32 -24 -16 -8 0 8 16 24 32 40 48 56 64 72 80 88 96 104 112 120 128 136 144">╟───────────────────────────────────╢</tspan></text>
-    <text class="arow" y="-328" style="--d:672ms"><tspan class="af" x="-144">║</tspan><tspan class="af" x="144">║</tspan></text>
-    <text class="arow" y="-312" style="--d:640ms"><tspan class="af" x="-144">║</tspan><tspan class="af" x="-8 0 8">(•)</tspan><tspan class="af" x="144">║</tspan></text>
-    <text class="arow" y="-296" style="--d:608ms"><tspan class="af" x="-144">║</tspan><tspan class="af" x="144">║</tspan></text>
-    <text class="arow" y="-280" style="--d:576ms"><tspan class="af" x="-144">║</tspan><tspan class="al" x="-64 -56 -48 -40 -32 -24 -16">palace/</tspan><tspan class="af" x="144">║</tspan></text>
-    <text class="arow" y="-264" style="--d:544ms"><tspan class="af" x="-144">║</tspan><tspan class="af" x="-56 -48">├─</tspan><tspan class="al" x="-32 -24 -16 -8 0 8 16 24 32">CLAUDE.md</tspan><tspan class="af" x="144">║</tspan></text>
-    <text class="arow" y="-248" style="--d:512ms"><tspan class="af" x="-144">║</tspan><tspan class="af" x="-56 -48">├─</tspan><tspan class="al" x="-32 -24 -16 -8 0 8 16 24 32">PALACE.md</tspan><tspan class="af" x="144">║</tspan></text>
-    <text class="arow" y="-232" style="--d:480ms"><tspan class="af" x="-144">║</tspan><tspan class="af" x="-56 -48">├─</tspan><tspan class="al" x="-32 -24 -16 -8">dev/</tspan><tspan class="af" x="8">┄</tspan><tspan class="af" x="144">║</tspan></text>
-    <text class="arow" y="-216" style="--d:448ms"><tspan class="af" x="-144">║</tspan><tspan class="af" x="-56 -48">├─</tspan><tspan class="al" x="-32 -24 -16 -8 0 8 16">design/</tspan><tspan class="af" x="32">┄</tspan><tspan class="af" x="144">║</tspan></text>
-    <text class="arow" y="-200" style="--d:416ms"><tspan class="af" x="-144">║</tspan><tspan class="af" x="-56 -48">└─</tspan><tspan class="al" x="-32 -24 -16 -8 0 8 16 24 32">research/</tspan><tspan class="af" x="144">║</tspan></text>
-    <text class="arow" y="-184" style="--d:384ms"><tspan class="af" x="-144">║</tspan><tspan class="af" x="-24 -16">└─</tspan><tspan class="al" x="0 8 16 24 32 40 48 56">notes.md</tspan><tspan class="af" x="144">║</tspan></text>
-    <text class="arow" y="-168" style="--d:352ms"><tspan class="af" x="-144">║</tspan><tspan class="af" x="144">║</tspan></text>
-    <text class="arow" y="-152" style="--d:320ms"><tspan class="af" x="-144">║</tspan><tspan class="af" x="0">┆</tspan><tspan class="af" x="144">║</tspan></text>
-    <text class="arow" y="-136" style="--d:288ms"><tspan class="af" x="-144">║</tspan><tspan class="af" x="0">▾</tspan><tspan class="af" x="144">║</tspan></text>
-    <text class="arow" y="-120" style="--d:256ms"><tspan class="af" x="-144">║</tspan><tspan class="af" x="144">║</tspan></text>
-    <text class="arow" y="-104" style="--d:224ms"><tspan class="af" x="-144">║</tspan><tspan class="af" x="-16 -8 0 8 16">(• •)</tspan><tspan class="af" x="144">║</tspan></text>
-    <text class="arow" y="-88" style="--d:192ms"><tspan class="af" x="-144">║</tspan><tspan class="af" x="144">║</tspan></text>
-    <text class="arow" y="-72" style="--d:160ms"><tspan class="af" x="-144">║</tspan><tspan class="af" x="-104 -96">┌─</tspan><tspan class="al" x="-80 -72 -64 -56 -48 -40 -32 -24 -16">CLAUDE.md</tspan><tspan class="af" x="0 8 16 24 32 40 48 56 64 72 80 88 96 104">─────────────┐</tspan><tspan class="af" x="144">║</tspan></text>
-    <text class="arow" y="-56" style="--d:128ms"><tspan class="af" x="-144">║</tspan><tspan class="af" x="-104">│</tspan><tspan class="af" x="104">│</tspan><tspan class="af" x="144">║</tspan></text>
-    <text class="arow" y="-40" style="--d:96ms"><tspan class="af" x="-144">║</tspan><tspan class="af" x="-104">│</tspan><tspan class="af" x="104">│</tspan><tspan class="af" x="144">║</tspan></text>
-    <text class="arow" y="-24" style="--d:64ms"><tspan class="af" x="-144">║</tspan><tspan class="af" x="-104">│</tspan><tspan class="ah" x="-88 -80 -72 -64 -56 -48 -40 -32 -24 -16 -8 0 8 16 24 32 40 48 56 64 72">Read PALACE.md first.</tspan><tspan class="af" x="96 104">┄│</tspan><tspan class="af" x="144">║</tspan></text>
-    <text class="arow" y="-8" style="--d:32ms"><tspan class="af" x="-144">║</tspan><tspan class="af" x="-104">│</tspan><tspan class="af" x="104">│</tspan><tspan class="af" x="144">║</tspan></text>
-    <text class="arow" y="8" style="--d:0ms"><tspan class="af" x="-144">║</tspan><tspan class="af" x="-104">│</tspan><tspan class="af" x="104">│</tspan><tspan class="af" x="144">║</tspan></text>
-    <text class="arow" y="24" style="--d:32ms"><tspan class="af" x="-144">║</tspan><tspan class="af" x="-104 -96 -88 -80 -72 -64 -56 -48 -40 -32 -24 -16 -8 0 8 16 24 32 40 48 56 64 72 80 88 96 104">└─────────────────────────┘</tspan><tspan class="af" x="144">║</tspan></text>
-    <text class="arow" y="40" style="--d:64ms"><tspan class="af" x="-144">║</tspan><tspan class="af" x="144">║</tspan></text>
-    <text class="arow" y="56" style="--d:96ms"><tspan class="af" x="-144">║</tspan><tspan class="af" x="0">┆</tspan><tspan class="af" x="144">║</tspan></text>
-    <text class="arow" y="72" style="--d:128ms"><tspan class="af" x="-144">║</tspan><tspan class="af" x="0">▾</tspan><tspan class="af" x="144">║</tspan></text>
-    <text class="arow" y="88" style="--d:160ms"><tspan class="af" x="-144">║</tspan><tspan class="af" x="144">║</tspan></text>
-    <text class="arow" y="104" style="--d:192ms"><tspan class="af" x="-144">║</tspan><tspan class="af" x="-24 -16 -8 0 8 16 24">(• • •)</tspan><tspan class="af" x="144">║</tspan></text>
-    <text class="arow" y="120" style="--d:224ms"><tspan class="af" x="-144">║</tspan><tspan class="af" x="144">║</tspan></text>
-    <text class="arow" y="136" style="--d:256ms"><tspan class="af" x="-144">║</tspan><tspan class="af" x="-56 -48 -40 -32 -24 -16 -8 0 8 16 24 32 40 48 56 64 72 80 88">┌┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┐</tspan><tspan class="af" x="144">║</tspan></text>
-    <text class="arow" y="152" style="--d:288ms"><tspan class="af" x="-144">║</tspan><tspan class="af" x="-56">┆</tspan><tspan class="af" x="88">┆</tspan><tspan class="af" x="144">║</tspan></text>
-    <text class="arow" y="168" style="--d:320ms"><tspan class="af" x="-144">║</tspan><tspan class="af" x="-72 -64 -56 -48 -40 -32 -24 -16 -8 0 8 16 24 32 40 48 56 64 72 80 88">┌─────────────────┐ ┆</tspan><tspan class="af" x="144">║</tspan></text>
-    <text class="arow" y="184" style="--d:352ms"><tspan class="af" x="-144">║</tspan><tspan class="af" x="-72 -64 -56 -48 -40 -32 -24">│ • • •</tspan><tspan class="af" x="72 80 88">│ ┆</tspan><tspan class="af" x="144">║</tspan></text>
-    <text class="arow" y="200" style="--d:384ms"><tspan class="af" x="-144">║</tspan><tspan class="af" x="-88 -80 -72 -64 -56 -48 -40 -32 -24 -16 -8 0 8 16 24 32 40 48 56 64 72 80 88">┌─────────────────┐─┤ ┆</tspan><tspan class="af" x="144">║</tspan></text>
-    <text class="arow" y="216" style="--d:416ms"><tspan class="af" x="-144">║</tspan><tspan class="af" x="-88">│</tspan><tspan class="af" x="56 64 72 80 88">│ │ ┆</tspan><tspan class="af" x="144">║</tspan></text>
-    <text class="arow" y="232" style="--d:448ms"><tspan class="af" x="-144">║</tspan><tspan class="af" x="-88">│</tspan><tspan class="al" x="-72 -64 -56 -48 -40 -32 -24 -16 -8 0 8 16 24 32 40">$ cat CLAUDE.md</tspan><tspan class="af" x="56 64 72 80 88">│ │ ┆</tspan><tspan class="af" x="144">║</tspan></text>
-    <text class="arow" y="248" style="--d:480ms"><tspan class="af" x="-144">║</tspan><tspan class="af" x="-88">│</tspan><tspan class="af" x="56 64 72 80 88">│ │ ┆</tspan><tspan class="af" x="144">║</tspan></text>
-    <text class="arow" y="264" style="--d:512ms"><tspan class="af" x="-144">║</tspan><tspan class="af" x="-88">│</tspan><tspan class="ah" x="-72 -64 -56 -48 -40 -32 -24 -16 -8 0 8 16 24 32">Read PALACE.md</tspan><tspan class="af" x="48 56 64 72 80 88">┄│ │┄┘</tspan><tspan class="af" x="144">║</tspan></text>
-    <text class="arow" y="280" style="--d:544ms"><tspan class="af" x="-144">║</tspan><tspan class="af" x="-88">│</tspan><tspan class="af" x="56 64 72">│ │</tspan><tspan class="af" x="144">║</tspan></text>
-    <text class="arow" y="296" style="--d:576ms"><tspan class="af" x="-144">║</tspan><tspan class="af" x="-88">│</tspan><tspan class="al" x="-72 -64 -56">$ ▁</tspan><tspan class="af" x="56 64 72">│─┘</tspan><tspan class="af" x="144">║</tspan></text>
-    <text class="arow" y="312" style="--d:608ms"><tspan class="af" x="-144">║</tspan><tspan class="af" x="-88">│</tspan><tspan class="af" x="56">│</tspan><tspan class="af" x="144">║</tspan></text>
-    <text class="arow" y="328" style="--d:640ms"><tspan class="af" x="-144">║</tspan><tspan class="af" x="-88 -80 -72 -64 -56 -48 -40 -32 -24 -16 -8 0 8 16 24 32 40 48 56">└─────────────────┘</tspan><tspan class="af" x="144">║</tspan></text>
-    <text class="arow" y="344" style="--d:672ms"><tspan class="af" x="-144">║</tspan><tspan class="af" x="144">║</tspan></text>
-    <text class="arow" y="360" style="--d:704ms"><tspan class="af" x="-144 -136 -128 -120 -112 -104 -96 -88 -80 -72 -64 -56 -48 -40 -32 -24 -16 -8 0 8 16 24 32 40 48 56 64 72 80 88 96 104 112 120 128 136 144">╟───────────────────────────────────╢</tspan></text>
-    <text class="arow" y="376" style="--d:736ms"><tspan class="af" x="-144">║</tspan><tspan class="af" x="-120 -112 -104">╱│╲</tspan><tspan class="af" x="144">║</tspan></text>
-    <text class="arow" y="392" style="--d:768ms"><tspan class="af" x="-144">║</tspan><tspan class="af" x="-120 -112 -104">╲│╱</tspan><tspan class="af" x="-80 -72 -64 -56 -48 -40 -32 -24 -16 -8 0 8 16 24 32 40 48">└───┴───┴───┴───┘</tspan><tspan class="al" x="72 80 88 96 104 112 120">37 × 54</tspan><tspan class="af" x="144">║</tspan></text>
-    <text class="arow" y="408" style="--d:800ms"><tspan class="af" x="-144">║</tspan><tspan class="af" x="144">║</tspan></text>
-    <text class="arow" y="424" style="--d:832ms"><tspan class="af" x="-144 -136 -128 -120 -112 -104 -96 -88 -80 -72 -64 -56 -48 -40 -32 -24 -16 -8 0 8 16 24 32 40 48 56 64 72 80 88 96 104 112 120 128 136 144">╚═══════════════════════════════════╝</tspan></text>
-  </g>
-</svg>
-          </div>
-        </div>
-        <div class="band bot">
-          <dl class="rooms">
-            <div><dt>crystals</dt><dd>facts, tiered ◇◈◆</dd></div>
-            <div><dt>garden/</dt><dd>one file per idea</dd></div>
-          </dl>
-          <p class="ways"><a href="start.html">10-min start</a><a href="guide.html">guide</a><a href="https://docs.loci.garden" target="_blank" rel="noopener">docs</a><a href="https://github.com/huximaxi/loci/tree/main/loci-cli" target="_blank" rel="noopener">cli</a></p>
-        </div>
-      </section>
-
-      <!-- ring 2: keep it -->
-      <section class="ring r2" data-k="2" aria-labelledby="h-keep" tabindex="-1">
-        <div class="band top">
-          <h2 class="label" id="h-keep">Keep it</h2>
-          <p class="remember">If you can't open it, it isn't yours.</p>
-          <!-- a short terminal session; the box below is its last line -->
-          <pre class="sh"><span class="in">git clone https://github.com/huximaxi/loci</span>
-<span class="in">cargo install --path loci/loci-cli</span>
-<span class="out"># optional; needs Rust, no pre-built binary yet</span></pre>
-        </div>
-        <div class="hole">
-          <figure class="core">
-            <p class="save" id="save"><span class="save-mark" aria-hidden="true"></span><span><span id="save-text" role="status">checkpoint</span><span class="caret" aria-hidden="true"></span></span></p>
-          </figure>
-        </div>
-        <div class="band bot">
-          <div class="cmd"><code id="cmd">loci new ~/palace</code><button class="copy" id="copy" type="button" data-umami-event="wizard-curl-copy">copy</button></div>
-          <p class="keep-note">Plain text on your disk: no account, no telemetry, no cloud. The model reading it keeps its own rules; pick the endpoint.</p>
-          <p class="links"><a href="keep-your-memory-yours.html">Turn off vendor memory →</a><a href="about.html">Provenance →</a></p>
-        </div>
-      </section>
+<div class="layer">
+<div class="wrap">
+<main id="top">
+  <div class="hero">
+    <p class="kicker rv d1">local AI topology · open source · MIT</p>
+    <h1 class="rv d1">One folder your AI can walk.</h1>
+    <p class="lede rv d2">loci gives your AI fixed places to read and write: who you are, what you have settled, what is still growing. It is <strong>plain text on your disk</strong>, so each session starts where the last one ended, with any file-aware model.</p>
+    <div class="cta-row rv d2">
+      <a class="btn" href="https://github.com/huximaxi/loci" target="_blank" rel="noopener" data-umami-event="agent-cta-click" data-umami-event-target="clone-kit">Clone the kit</a>
+      <a class="ghost" href="#inside">see inside ↓</a>
     </div>
+    <p class="hint rv d3"><i></i>scroll to descend<span class="drag"> · drag to turn</span></p>
+  </div>
+
+  <section class="lap" id="inside" data-k="0" aria-labelledby="h-inside">
+    <div class="body">
+      <p class="reg-h"><span class="mk" style="--k:0"></span>lap 01 · inside</p>
+      <h2 id="h-inside">Fixed places, plain text</h2>
+      <p>Every seed on the spiral is a file. The front door sits at the heart. Further out, the thoughts get newer and looser.</p>
+<pre class="tree" aria-label="The workfolder on disk"><b>workfolder/</b>
+├─ <b>CLAUDE.md</b>        <i>the front door, read first</i>
+├─ <b>soul/</b>            <i>who you are, every session</i>
+├─ <b>rooms/</b>
+│  ├─ <b>dev/</b>          <i>one room per mode of work</i>
+│  └─ <b>research/</b>     <i>crystals: </i><span class="t1">◇</span> <span class="t2">◈</span> <span class="t3">◆</span>
+└─ <b>garden/</b>          <i>one file per idea</i></pre>
+      <p class="small">Crystals are facts you settle once, tiered as they earn trust. The kit ships every room empty; you fill them as you work.</p>
+    </div>
+  </section>
+
+  <section class="lap" id="walk" data-k="1" aria-labelledby="h-walk">
+    <div class="body">
+      <p class="reg-h"><span class="mk" style="--k:1"></span>lap 02 · the walk</p>
+      <h2 id="h-walk">Any AI can walk it</h2>
+      <p>Open the folder in Claude Code, Cursor or a local model. It reads the front door, steps into the room you are working in, and writes back what it learned.</p>
+      <ol class="walk" id="walk-steps">
+        <li data-s="0">read CLAUDE.md<span>the front door</span></li>
+        <li data-s="1">read soul/SOUL.md<span>who it is working with</span></li>
+        <li data-s="2">enter rooms/dev/<span>the mode you are in</span></li>
+        <li data-s="3">recall ◈ "we use pnpm, not npm"<span>settled once, never asked again</span></li>
+        <li data-s="4">write garden/caching.md<span>a new idea, planted</span></li>
+      </ol>
+      <p class="small">Nothing here needs loci installed. The optional CLI only makes the walk quicker.</p>
+    </div>
+  </section>
+
+  <section class="lap" id="yours" data-k="2" aria-labelledby="h-yours">
+    <div class="body">
+      <p class="reg-h"><span class="mk" style="--k:2"></span>lap 03 · yours</p>
+      <h2 id="h-yours">Nothing to rent</h2>
+      <p>There is no account to make and no server to trust. If loci disappeared tomorrow, your files would still open.</p>
+      <dl class="facts">
+        <dt>Storage</dt><dd>Plain text on your disk</dd>
+        <dt>Models</dt><dd>Any file-aware model, local or hosted. You pick the endpoint; it keeps its own rules.</dd>
+        <dt>Telemetry</dt><dd>None in the kit or the CLI</dd>
+        <dt>Licence</dt><dd>Code MIT, writing CC BY 4.0</dd>
+      </dl>
+      <p class="links"><a href="keep-your-memory-yours.html">Turn off vendor memory →</a><a href="design-primitives.html">Principles →</a><a href="about.html">Provenance →</a></p>
+    </div>
+  </section>
+
+  <div class="heart" id="heart">
+    <p class="rem fade">If you can't open it, it isn't yours.</p>
+    <div class="cmd fade"><code id="cmd">git clone https://github.com/huximaxi/loci</code><button class="copy" id="copy" type="button" data-umami-event="wizard-curl-copy">copy</button></div>
+    <p class="save" id="save" role="status"></p>
+    <p class="alt fade late">Optional CLI, needs Rust: <code>cargo install --path loci/loci-cli</code>, then <code>loci new ~/workfolder</code></p>
+    <p class="ways fade late"><a href="start.html">10-min start</a><a href="guide.html">guide</a><a href="https://docs.loci.garden" target="_blank" rel="noopener">docs</a><a href="https://github.com/huximaxi/loci/tree/main/loci-cli" target="_blank" rel="noopener">cli</a></p>
   </div>
 </main>
+</div>
+</div>
 
-<!-- ═══════════════════ FOOTER ════════════════════════ -->
 <p class="closing">Rooms ship empty. Private by default.</p>
 
+<!-- ═══════════════════ FOOTER ════════════════════════ -->
 <!-- #include partials/_footer.html -->
 <footer class="site-footer">
   <div class="site-footer-inner">
@@ -356,275 +159,308 @@ html[data-dose="0"] .plate-tall *,.plate-tall[data-dose="0"] *{animation:none!im
 
 <!-- ═══════════════════ SCRIPT ════════════════════════ -->
 <script>
-  // Dose: how much the ornament moves:
-  // 0 still · 1 calm (default) · 2 deep hues · 3 the wheel · 4 echo · 5 threshold ·
-  // 6 descent · 7 undertow · 8 tide · 9 ghost · 10 drift · 11 slip · 12 unravel.
-  // Only the ornament changes; text never moves; reduced motion keeps the colour, drops the movement.
-  // One more click past 12 returns to still: the way out is always one step.
-  const DOSES = ['still', 'calm', 'deep hues', 'the wheel', 'echo', 'threshold',
-                 'descent', 'undertow', 'tide', 'ghost', 'drift', 'slip', 'unravel'];
-  function setDose(n) {
-    n = ((n % DOSES.length) + DOSES.length) % DOSES.length;
-    document.documentElement.setAttribute('data-dose', String(n));
-    const btn = document.getElementById('btn-dose');
-    if (btn) {
-      btn.textContent = '◎ dose ' + n;
-      btn.setAttribute('aria-label', 'Dose ' + n + ' of 12, ' + DOSES[n]);
-      btn.title = 'Dose ' + n + ': ' + DOSES[n] + '. Click for more, shift-click for less.';
-    }
-    try { localStorage.setItem('loci-dose', String(n)); } catch(e) {}
+/* Theme: the header slot holds a light/dark switch on this page. */
+(function () {
+  var root = document.documentElement;
+  var slot = document.querySelector('.site-slot[data-slot="dose"]');
+  if (!slot) return;
+  var b = document.createElement('button');
+  b.type = 'button'; b.className = 'site-dose'; b.id = 'btn-theme';
+  slot.appendChild(b);
+  function current() { var t = root.getAttribute('data-theme'); if (t) return t; return matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; }
+  function label() { var n = current() === 'dark' ? 'light' : 'dark'; b.textContent = '◐ ' + n; b.setAttribute('aria-label', 'Switch to the ' + n + ' theme'); }
+  b.addEventListener('click', function () {
+    var n = current() === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', n);
+    try { localStorage.setItem('loci-theme', n); } catch (e) {}
+    label();
+  });
+  try { matchMedia('(prefers-color-scheme: light)').addEventListener('change', label); } catch (e) {}
+  label();
+})();
+
+/* The folder shell. Loci canon geometry: phyllotaxis 137.508 degrees, Fermat spiral r = c*sqrt(n).
+   Every seed is a file. Inside out: soul, rooms (crystals rise as stalks, hue = depth), garden, loose notes.
+   Stroke grammar: solid = committed, dotted = more inside it. The data is illustrative, seeded, and fixed. */
+(function () {
+  var root = document.documentElement;
+  var reduce = root.classList.contains('still-mode');
+  var GOLD = 137.508 * Math.PI / 180, N = 150, LAPS = 4, R = 2.7;
+  var DECK = [0, .42, .78, 1.12];
+  var s = 0x10c1;
+  function rnd() { s |= 0; s = s + 0x6D2B79F5 | 0; var t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }
+
+  // Regions, inside out. Each owns a band of the spiral.
+  var REG = [
+    { name: 'soul/', to: .30 },
+    { name: 'rooms/', to: .62 },
+    { name: 'garden/', to: .86 },
+    { name: 'notes', to: 1.01 }
+  ];
+  var pts = [];
+  for (var i = 1; i <= N; i++) {
+    var f = Math.sqrt(i / N), th = i * GOLD, u = rnd(), g = 0;
+    while (f > REG[g].to) g++;
+    var tier = 0;
+    if (g === 1) tier = u < .40 ? 1 : u < .62 ? 2 : u < .74 ? 3 : 0;   // rooms hold the crystals
+    else if (g === 2) tier = u < .14 ? 1 : 0;                          // a garden plant firming up
+    pts.push({ x: R * f * Math.cos(th), y: R * f * Math.sin(th), f: f, g: g, tier: tier, solid: tier === 3 || rnd() < .5,
+      p1: 8 + rnd() * 5, p2: 13 + rnd() * 3, ph: rnd() * 6.283, sz: 1 + rnd() * 1.4, lift: 0, lit: 0 });
   }
-  (function initDose() {
-    // The header is shared; its dose slot is empty until this page fills it.
-    const slot = document.querySelector('.site-slot[data-slot="dose"]');
-    if (slot && !document.getElementById('btn-dose')) {
-      const b = document.createElement('button');
-      b.id = 'btn-dose'; b.type = 'button'; b.className = 'site-dose';
-      slot.appendChild(b);
-    }
-    const btn = document.getElementById('btn-dose');
-    if (btn) btn.addEventListener('click', e => {
-      const cur = parseInt(document.documentElement.getAttribute('data-dose') || '1', 10);
-      setDose(e.shiftKey ? Math.max(0, cur - 1) : cur + 1);   // down stops at still; up wraps from 12 to still
+  // Pick a seed per region whose angle sits on a given side, so labels never stack.
+  function pick(g, ang, wantTier) {
+    var best = null, bd = 9;
+    pts.forEach(function (p) {
+      if (p.g !== g || (wantTier != null && p.tier !== wantTier)) return;
+      var a = Math.atan2(p.y, p.x), d = Math.abs(Math.atan2(Math.sin(a - ang), Math.cos(a - ang)));
+      var mid = Math.abs(p.f - (g ? (REG[g - 1].to + REG[g].to) / 2 : .2));
+      if (d + mid * 2 < bd) { bd = d + mid * 2; best = p; }
     });
-    let saved = null;
-    try { saved = localStorage.getItem('loci-dose'); } catch(e) {}
-    setDose(/^([0-9]|1[0-2])$/.test(saved || '') ? parseInt(saved, 10) : 1);
-  })();
+    return best;
+  }
+  var HEART = { x: 0, y: 0, f: 0, g: -1, tier: 0, lift: 0, lit: 0 };
+  var LABELS = [
+    { p: HEART, t: 'CLAUDE.md' },
+    { p: pick(0, -2.4), t: 'soul/' },
+    { p: pick(1, .5), t: 'rooms/' },
+    { p: pick(2, 2.6), t: 'garden/' }
+  ];
+  // The walk: front door, soul, a room, a held crystal, then a new seed in the garden.
+  var NEWP = (function () { var f = .76, a = 1.1; return { x: R * f * Math.cos(a), y: R * f * Math.sin(a), f: f, g: 2, tier: 0, solid: true, sz: 2.2, lift: 0, lit: 0, born: 0, p1: 9, p2: 14, ph: 0 }; })();
+  var WALK = [HEART, pick(0, .9), pick(1, 1.6, 0) || pick(1, 1.6), pick(1, 1.0, 2), NEWP];
+  var STEP = 1.5, HOLD = 2.6, LOOP = STEP * WALK.length + HOLD;
 
-  // ── The disk: three reading rings, stepped one at a time ──────────────
-  (function disk() {
-    var root = document.documentElement;
-    var R = Math.pow(0.9, 7);          // 0.47830: one reading ring per seven vortex rings
-    var TURN = 77;                      // 11deg x 7: the vortex lands on itself at every rest
-    var RINGS = 44;                     // 30 vortex rings + 14, so the centre stays full at depth 2
-    var MAXD = 2;
-    var IDS = ['claim', 'palace', 'keep'];
-    var TITLES = ['loci, a local AI topology', 'the workfolder · loci', 'keep it · loci'];
-    var store = {
-      get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
-      set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
-      del: function (k) { try { localStorage.removeItem(k); } catch (e) {} }
-    };
-    // Back retraces our own ring jumps; the browser must not restore an old scroll on top of that.
-    try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
+  var steps = Array.prototype.slice.call(document.querySelectorAll('#walk-steps li'));
 
-    // The vortex scenery: ring i at 0.9^i, turned 11deg*i, with a seeded hum
-    // (period, phase, twist, peak) so the breathing reads as many slow things.
-    var NS = 'http://www.w3.org/2000/svg';
-    var seed = function (i) {
-      var x = ((i + 1) * 0x9E3779B9) >>> 0;
-      x ^= x >>> 15; x = Math.imul(x, 0x85EBCA6B);
-      x ^= x >>> 13; x = Math.imul(x, 0xC2B2AE35);
-      x ^= x >>> 16;
-      return (x >>> 0) / 4294967296;
-    };
-    var ringsG = document.getElementById('vortex-rings');
-    for (var i = 0; i < RINGS; i++) {
-      var s = 190 * Math.pow(0.9, i);
-      var r = document.createElementNS(NS, 'rect');
-      r.setAttribute('x', (-s).toFixed(2)); r.setAttribute('y', (-s).toFixed(2));
-      r.setAttribute('width', (2 * s).toFixed(2)); r.setAttribute('height', (2 * s).toFixed(2));
-      r.setAttribute('rx', '2');
-      r.setAttribute('transform', 'rotate(' + (i * 11) + ')');
-      var base = Math.max(0.2, 0.55 - i * 0.008);
-      var a = seed(i), b = seed(i + 97);
-      r.setAttribute('opacity', base.toFixed(3));
-      r.setAttribute('data-band', String(Math.floor(i / 7) % 4));   // one hue band per reading ring
-      r.style.setProperty('--ring-base', base.toFixed(3));
-      r.style.setProperty('--ring-peak', Math.min(0.95, base + 0.06 + a * 0.1).toFixed(3));
-      r.style.setProperty('--ring-rot', (i * 11) + 'deg');
-      r.style.setProperty('--ring-dur', (8 + a * 5).toFixed(2) + 's');
-      r.style.setProperty('--ring-delay', (-b * 13).toFixed(2) + 's');
-      r.style.setProperty('--ring-twist', (0.25 + b * 0.8).toFixed(2) + 'deg');
-      ringsG.appendChild(r);
-    }
-    // Copies of the lattice for the deeper doses: the echo, the ghost (one colour,
-    // so it drops the hue bands) and the two slices that slip at dose 11.
-    ['vortex-echo', 'vortex-ghost', 'vortex-tear-a', 'vortex-tear-b'].forEach(function (id) {
-      var g = document.getElementById(id);
-      Array.prototype.forEach.call(ringsG.children, function (n) {
-        var c = n.cloneNode(true);
-        if (id === 'vortex-ghost') c.removeAttribute('data-band');
-        g.appendChild(c);
-      });
+  // Reduced motion: substitute a still drawing, never remove.
+  if (reduce) {
+    var sv = document.getElementById('still-svg'), h = '', SC = 70;
+    var cs0 = getComputedStyle(root);
+    h += '<g fill="none" stroke="currentColor" stroke-width=".7" opacity=".35"><path d="';
+    for (var k = 0; k <= 360; k++) { var ff = k / 360, aa = ff * LAPS * 6.283, rr = R * Math.sqrt(ff) * SC; h += (k ? 'L' : 'M') + (rr * Math.cos(aa)).toFixed(1) + ' ' + (rr * Math.sin(aa)).toFixed(1); }
+    h += '"/></g>';
+    pts.forEach(function (p) {
+      var cx = (p.x * SC).toFixed(1), cy = (p.y * SC).toFixed(1);
+      if (p.tier) { var gg = 2.4 + p.tier * 1.2; h += '<path d="M' + cx + ' ' + (cy - gg) + 'l' + gg + ' ' + gg + 'l' + (-gg) + ' ' + gg + 'l' + (-gg) + ' ' + (-gg) + 'z" fill="var(--d' + p.tier + ')"/>'; }
+      else h += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (p.sz * .9).toFixed(1) + '" fill="currentColor" opacity=".55"/>';
     });
+    h += '<polyline fill="none" stroke="var(--text)" stroke-width="1.2" points="' + WALK.map(function (p) { return (p.x * SC).toFixed(1) + ',' + (p.y * SC).toFixed(1); }).join(' ') + '"/>';
+    h += '<circle cx="' + (NEWP.x * SC).toFixed(1) + '" cy="' + (NEWP.y * SC).toFixed(1) + '" r="4" fill="none" stroke="var(--text)" stroke-width="1.2"/>';
+    h += '<circle r="4" fill="var(--text)"/>';
+    LABELS.forEach(function (L) { h += '<text x="' + (L.p.x * SC + 10).toFixed(1) + '" y="' + (L.p.y * SC - 8).toFixed(1) + '" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="var(--text)">' + L.t + '</text>'; });
+    sv.innerHTML = h;
+    steps.forEach(function (li) { li.classList.add('on'); });
+  }
 
-    // ── geometry ──
-    var disk = document.getElementById('disk');
-    var field = document.getElementById('field');
-    var descent = document.getElementById('descent');
-    var vortex = document.getElementById('vortex');
-    var rings = Array.prototype.slice.call(document.querySelectorAll('.ring'));
-    var outlines = Array.prototype.slice.call(document.querySelectorAll('.outline'));
-    var hereLinks = Array.prototype.slice.call(document.querySelectorAll('.here a'));
-    var miniRects = Array.prototype.slice.call(document.querySelectorAll('.mini rect'));
-    var nav = document.querySelector('.site-header');
-    var navH = 60, step = 400, ringW = 800, ringH = 600;
+  var cv = document.getElementById('shell'), ctx = cv.getContext('2d');
+  var yaw = -.6, pitch = .38, zoom = 1, active = -1, auto = true, drag = null;
+  var yawDraw = yaw, mx = .5, my = .5, px = 0, py = 0, heart = document.getElementById('heart');
+  addEventListener('pointermove', function (e) { if (e.pointerType !== 'mouse' || drag) return; mx = e.clientX / innerWidth; my = e.clientY / innerHeight; });
+  var col = {};
+  function readCol() {
+    var cs = getComputedStyle(root);
+    ['text', 'text-2', 'text-3', 'bg', 'd1', 'd2', 'd3', 'd4'].forEach(function (n) { col[n] = cs.getPropertyValue('--' + n).trim(); });
+  }
+  readCol();
+  new MutationObserver(function () { setTimeout(readCol, 0); }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  try { matchMedia('(prefers-color-scheme: light)').addEventListener('change', function () { setTimeout(readCol, 0); }); } catch (e) {}
 
-    function measure() {
-      navH = nav.offsetHeight;
-      var stageH = window.innerHeight - navH;
-      step = Math.round(stageH * 0.7);
-      root.style.setProperty('--stage-h', stageH + 'px');
-      root.style.setProperty('--step', step + 'px');
-      ringW = rings[0].offsetWidth; ringH = rings[0].offsetHeight;   // layout size, unaffected by transform
-      vortex.style.setProperty('--vx', Math.round(Math.max(ringW, ringH) * 400 / 380) + 'px');
+  var W, H, dpr, S, CX, CY;
+  function fit() { dpr = Math.min(2, window.devicePixelRatio || 1); W = innerWidth; H = innerHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  fit(); addEventListener('resize', fit);
+
+  function P(x, y, z) {
+    var c = Math.cos(yawDraw), sn = Math.sin(yawDraw), xr = x * c - y * sn, yr = x * sn + y * c;
+    return [CX + S * xr, CY + S * (yr * Math.sin(pitch) - z * .9 * Math.cos(pitch)), yr];
+  }
+  function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function zOf(o, T) {
+    if (!o.tier) return o.lift * .16;
+    var hum = (Math.sin(T * 6.283 / o.p1 + o.ph) * .5 + Math.sin(T * 6.283 / o.p2 + o.ph * 1.7) * .5) * .035;
+    return DECK[o.tier] + hum + o.lift * .08;
+  }
+
+  var t0 = performance.now(), last = t0, walkT = 0, arrive = 0;
+  function frame(now) {
+    var wall = Math.min(.5, (now - last) / 1000), dt = Math.min(.05, wall); last = now;
+    var T = (now - t0) / 1000;
+    arrive = Math.min(1, arrive + wall / 1.6);
+    var max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    var p = Math.min(1, scrollY / max), e = ease(p);
+    var narrow = W < 760;
+    var hr = heart.getBoundingClientRect(), hv = ease(Math.max(0, Math.min(1, (H - hr.top) / (H * .9))));
+
+    // Descent: from a side view of the shell to looking straight down into its heart.
+    var pitchTarget = lerp(lerp(.38, 1.30, e), 1.52, hv) + py * .12;
+    if (!drag) pitch += (pitchTarget - pitch) * Math.min(1, dt * 3);
+    // Arrival: the shell turns in, then settles to a slow drift.
+    if (auto && !drag) yaw += dt * (.07 + hv * .05 + (1 - ease(arrive)) * 1.4);
+    px += ((mx - .5) - px) * Math.min(1, dt * 2); py += ((my - .5) - py) * Math.min(1, dt * 2);
+    zoom = lerp(lerp(1, 1.75, e), 2.5, hv) * lerp(.7, 1, ease(arrive));
+    S = Math.min(W, H) * (narrow ? .15 : .155) * zoom;
+    var side = ease(Math.max(0, Math.min(1, scrollY / (H * .8))));
+    CX = narrow ? W * .5 : lerp(lerp(W * .68, W * .3, side), W * .5, hv);
+    CY = narrow ? lerp(lerp(H * .36, H * .3, e), H * .5, hv) : lerp(lerp(H * .44, H * .52, e), H * .52, hv);
+    yawDraw = yaw + px * .35;
+
+    ctx.clearRect(0, 0, W, H);
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+
+    // Lap 03: the disk boundary. Everything lives inside one solid line.
+    var own = active === 2 ? 1 : 0;
+    if (own || hv > .05) {
+      ctx.beginPath();
+      for (var b = 0; b <= 96; b++) { var ab = b / 96 * 6.283, qb = P(R * 1.1 * Math.cos(ab), R * 1.1 * Math.sin(ab), 0); b ? ctx.lineTo(qb[0], qb[1]) : ctx.moveTo(qb[0], qb[1]); }
+      ctx.strokeStyle = col.text; ctx.globalAlpha = .5 * Math.max(own, hv * .4); ctx.lineWidth = 1.2; ctx.stroke();
+      if (own) { var ql = P(R * 1.1 * Math.cos(-.9), R * 1.1 * Math.sin(-.9), 0); label('your disk', ql[0], ql[1], .9); }
     }
 
-    function depth() {
-      var top = disk.getBoundingClientRect().top;
-      return Math.min(MAXD, Math.max(0, (navH - top) / step));
+    // Ghost decks: faint spirals at each crystal rung.
+    for (var d = 1; d < DECK.length; d++) {
+      ctx.beginPath();
+      for (var k = 0; k <= 240; k++) { var f = k / 240, a = f * LAPS * 6.283, q = P(R * Math.sqrt(f) * Math.cos(a), R * Math.sqrt(f) * Math.sin(a), DECK[d]);
+        k ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); }
+      ctx.strokeStyle = col['d' + d]; ctx.globalAlpha = .08 + d * .02; ctx.lineWidth = 1; ctx.stroke();
+    }
+    // Base spiral: four laps; the one being read glows.
+    for (var L = 0; L < LAPS; L++) {
+      ctx.beginPath();
+      for (var k2 = 0; k2 <= 90; k2++) { var f2 = (L + k2 / 90) / LAPS, a2 = f2 * LAPS * 6.283, r2 = R * Math.sqrt(f2), q2 = P(r2 * Math.cos(a2), r2 * Math.sin(a2), 0);
+        k2 ? ctx.lineTo(q2[0], q2[1]) : ctx.moveTo(q2[0], q2[1]); }
+      ctx.strokeStyle = col.text; ctx.globalAlpha = (L === active ? .5 : .14) * ease(arrive); ctx.lineWidth = L === active ? 1.4 : 1; ctx.stroke();
     }
 
-    // Paint ring k at rest: its words show, deeper rings are outlines, outer rings are gone.
-    var shown = -1;
-    function paint(k) {
-      shown = k;
-      rings.forEach(function (el, i) {
-        var sc = Math.pow(R, i - k);
-        el.style.setProperty('--s', sc.toFixed(5));
-        el.style.opacity = i === k ? '1' : '0';
-        el.classList.toggle('live', i === k);
-        var f = outlines[i];
-        f.style.width = (ringW * sc).toFixed(1) + 'px';
-        f.style.height = (ringH * sc).toFixed(1) + 'px';
-        f.style.opacity = i > k ? '1' : '0';
-        f.classList.toggle('go', i > k);
-      });
-      descent.setAttribute('transform', 'rotate(' + (-TURN * k) + ') scale(' + Math.pow(R, -k).toFixed(5) + ')');
-      hereLinks.forEach(function (a) {
-        if (+a.getAttribute('data-k') === k) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
-      });
-      miniRects.forEach(function (m) { m.classList.toggle('on', +m.getAttribute('data-k') === k); });
-    }
+    // Lap 02: the walk. Time runs only while the reader is on that lap.
+    var walking = active === 1;
+    if (walking) walkT = (walkT + wall) % LOOP;
+    var wpos = walking || walkT > 0 ? Math.min(WALK.length - 1, walkT / STEP) : -1;
+    var cur = Math.floor(wpos);
+    if (NEWP.born < 1 && cur >= 4) NEWP.born = Math.min(1, NEWP.born + wall * 2);
+    if (walkT < STEP * .5) NEWP.born = 0;
+    steps.forEach(function (li, j) { li.classList.toggle('on', walking && j <= cur); li.classList.toggle('now', walking && j === cur); });
 
-    // Rings swap behind a crossfade (120ms out, 140ms in); words never show while they scale.
-    var fadeT = null, pendingK = -1;
-    function frame() {
-      var k = Math.round(depth());
-      if (k === shown || k === pendingK) return;
-      if (shown < 0) { paint(k); return; }
-      pendingK = k;
-      field.classList.add('fading');
-      clearTimeout(fadeT);
-      fadeT = setTimeout(function () { pendingK = -1; paint(k); field.classList.remove('fading'); }, 120);
-    }
+    // Things: floor dots, or crystal stalks rising to their rung. Hue = depth.
+    var regionOn = active === 0;
+    var all = pts.concat(NEWP.born > 0 ? [NEWP] : []);
+    var drawn = all.map(function (o) {
+      var want = (active === 0 && o.g === 0) ? 0 : 0;
+      o.lift += (want - o.lift) * Math.min(1, dt * 2.4);
+      var z = zOf(o, T);
+      return { o: o, b: P(o.x, o.y, 0), t: P(o.x, o.y, z) };
+    }).sort(function (a, c) { return a.t[2] - c.t[2]; });
+    var stagger = function (o) { return Math.max(0, Math.min(1, (arrive * 1.6 - o.f) * 2)); };
 
-    var ticking = false;
-    function onScroll() {
-      settleSoon();
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(function () { ticking = false; frame(); });
-    }
-
-    // At rest: title, URL and the reading place (kept on this device only).
-    var settleT = null;
-    function settleSoon() { clearTimeout(settleT); settleT = setTimeout(settle, 140); }
-    function settle() {
-      frame();
-      var k = Math.round(depth());   // the ring on screen, wherever the scroll rests
-      document.title = TITLES[k];
-      if (k > 0) store.set('loci-place', IDS[k]); else store.del('loci-place');
-      if (k === 0 && !location.hash) return;
-      if (location.hash !== '#' + IDS[k]) { try { history.replaceState(null, '', '#' + IDS[k]); } catch (e) {} }
-    }
-
-    function goTo(k, focusRing) {
-      k = Math.max(0, Math.min(MAXD, k));
-      var y = disk.getBoundingClientRect().top + window.scrollY - navH + k * step;
-      window.scrollTo({ top: Math.round(y), behavior: 'auto' });
-      if (focusRing) rings[k].focus({ preventScroll: true });
-      settleSoon();
-    }
-
-    // Landmark and in-page ring links: one history entry per deliberate jump, so Back retraces them.
-    function jump(k) {
-      if (location.hash !== '#' + IDS[k]) { try { history.pushState({ ring: k }, '', '#' + IDS[k]); } catch (err) {} }
-      goTo(k, true);
-    }
-    document.querySelectorAll('a[data-k]').forEach(function (a) {
-      a.addEventListener('click', function (e) { e.preventDefault(); jump(+a.getAttribute('data-k')); });
-    });
-    outlines.forEach(function (f) {
-      f.addEventListener('click', function () { var k = +f.getAttribute('data-k'); if (k > depth()) jump(k); });
-    });
-    function fromHash() { var k = IDS.indexOf(location.hash.slice(1)); return k < 0 ? 0 : k; }
-    window.addEventListener('popstate', function () { goTo(fromHash(), true); });
-
-    // Focus anywhere inside a ring brings that ring to reading size: nothing is gated.
-    document.addEventListener('focusin', function (e) {
-      var ring = e.target.closest && e.target.closest('.ring');
-      if (!ring) return;
-      var k = +ring.getAttribute('data-k');
-      if (Math.abs(depth() - k) > 0.3) goTo(k, false);
-    });
-
-    // Keyboard: arrows, Page keys and space step one ring while inside the disk.
-    document.addEventListener('keydown', function (e) {
-      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
-      var t = e.target;
-      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
-      if (e.key === ' ' && t && /^(BUTTON|A)$/.test(t.tagName)) return;
-      var down = e.key === 'ArrowDown' || e.key === 'PageDown' || (e.key === ' ' && !e.shiftKey);
-      var up = e.key === 'ArrowUp' || e.key === 'PageUp' || (e.key === ' ' && e.shiftKey);
-      if (!down && !up) return;
-      var d = depth();
-      if (disk.getBoundingClientRect().bottom < window.innerHeight - 1) return;   // footer: native scrolling
-      if (down && d >= MAXD - 0.02) return;                                      // leave the disk natively
-      if (up && d <= 0.02) return;
-      e.preventDefault();
-      goTo(down ? Math.floor(d + 0.02) + 1 : Math.ceil(d - 0.02) - 1, false);
-    });
-
-    // ── The save point: copying the clone line is the one act, and the line says only what happened ──
-    var saveEl = document.getElementById('save');
-    var saveText = document.getElementById('save-text');
-    var copyBtn = document.getElementById('copy');
-    var cmd = document.getElementById('cmd');
-    var LINE_OK = 'Copied.';
-    var LINE_FAIL = 'Not confirmed. The line below is selected: copy it by hand.';
-    function legacyCopy(text) {
-      try {
-        var ta = document.createElement('textarea');
-        ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
-        document.body.appendChild(ta); ta.select();
-        var ok = document.execCommand('copy'); ta.remove(); return ok;
-      } catch (e) { return false; }
-    }
-    function copyText(text) {
-      if (navigator.clipboard && window.isSecureContext !== false) {
-        return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return legacyCopy(text); });
+    drawn.forEach(function (q) {
+      var o = q.o, show = stagger(o);
+      if (show <= 0) return;
+      var dim = walking ? .42 : 1;
+      if (regionOn) dim = .55 + .45 * (o.g <= 1 ? 1 : 0);
+      if (o.tier) {
+        ctx.beginPath(); ctx.moveTo(q.b[0], q.b[1]); ctx.lineTo(q.t[0], q.t[1]);
+        ctx.setLineDash(o.solid ? [] : [2, 3]); ctx.strokeStyle = col['d' + o.tier]; ctx.globalAlpha = .45 * dim * show; ctx.lineWidth = 1; ctx.stroke(); ctx.setLineDash([]);
+        var g = (2 + o.tier * 1.3) * Math.sqrt(zoom);
+        ctx.beginPath(); ctx.moveTo(q.t[0], q.t[1] - g); ctx.lineTo(q.t[0] + g, q.t[1]); ctx.lineTo(q.t[0], q.t[1] + g); ctx.lineTo(q.t[0] - g, q.t[1]); ctx.closePath();
+        ctx.globalAlpha = Math.min(1, .9 * dim * show);
+        if (o.tier === 3) { ctx.fillStyle = col.d3; ctx.fill(); } else { ctx.fillStyle = col.bg; ctx.fill(); ctx.strokeStyle = col['d' + o.tier]; ctx.lineWidth = 1.2; ctx.stroke(); }
+      } else {
+        var rr = (o === NEWP ? 2.4 * NEWP.born : o.sz * .8) * Math.sqrt(zoom);
+        ctx.beginPath(); ctx.arc(q.b[0], q.b[1], rr, 0, 6.283);
+        ctx.fillStyle = o === NEWP ? col.text : col['text-2']; ctx.globalAlpha = (o === NEWP ? 1 : .55) * dim * show; ctx.fill();
       }
-      return Promise.resolve(legacyCopy(text));
-    }
-    copyBtn.addEventListener('click', function () {
-      // A clipboard prompt can hang: after 700ms stop waiting and say the true thing.
-      var timeout = new Promise(function (res) { setTimeout(function () { res(false); }, 700); });
-      Promise.race([copyText(cmd.textContent).catch(function () { return false; }), timeout]).then(function (ok) {
-        copyBtn.focus();   // the fallback copy borrows focus; give it back
-        saveEl.classList.remove('on'); void saveEl.offsetWidth;
-        if (ok) {
-          saveText.textContent = LINE_OK;
-          saveEl.classList.add('on');   // the square fills, the caret blinks once, then rests lit
-        } else {
-          saveText.textContent = LINE_FAIL;
-          var sel = window.getSelection(), range = document.createRange();
-          range.selectNodeContents(cmd); sel.removeAllRanges(); sel.addRange(range);
-        }
-      });
     });
 
-    // ── boot: a link's ring first, else the reading place kept on this device ──
-    measure();
-    paint(Math.round(depth()));
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', function () { measure(); shown = -1; frame(); });
-    if ('ResizeObserver' in window) new ResizeObserver(function () { measure(); shown = -1; frame(); }).observe(nav);
-    var start = location.hash ? fromHash() : Math.max(0, IDS.indexOf(store.get('loci-place') || ''));
-    if (start) requestAnimationFrame(function () { goTo(start, false); });
-  })();
+    // The walk path: drawn on the floor from seed to seed, a bright head travelling it.
+    if (wpos >= 0 && (walking || walkT > 0)) {
+      var pos = function (o) { return o.tier ? P(o.x, o.y, zOf(o, T)) : P(o.x, o.y, 0); };
+      ctx.beginPath();
+      var head = null;
+      for (var w = 0; w <= cur && w < WALK.length; w++) {
+        var a0 = pos(WALK[w]);
+        w ? ctx.lineTo(a0[0], a0[1]) : ctx.moveTo(a0[0], a0[1]);
+        head = a0;
+      }
+      if (cur < WALK.length - 1) {
+        var fr = ease(Math.min(1, (wpos - cur) * 1.4)), na = pos(WALK[cur + 1]);
+        head = [lerp(head[0], na[0], fr), lerp(head[1], na[1], fr)];
+        ctx.lineTo(head[0], head[1]);
+      }
+      ctx.strokeStyle = col.text; ctx.globalAlpha = walking ? .85 : 0; ctx.lineWidth = 1.4; ctx.stroke();
+      if (walking) {
+        for (var v = 0; v <= Math.min(cur, WALK.length - 1); v++) { var vp = pos(WALK[v]); ring(vp[0], vp[1], 7 * Math.sqrt(zoom), .7); }
+        ctx.beginPath(); ctx.arc(head[0], head[1], 3.4, 0, 6.283); ctx.fillStyle = col.text; ctx.globalAlpha = 1; ctx.fill();
+        var tags = ['CLAUDE.md', 'soul/SOUL.md', 'rooms/dev/', '◈ crystal', '+ garden/caching.md'];
+        if (cur >= 0) { var tp = pos(WALK[Math.min(cur, 4)]); label(tags[Math.min(cur, 4)], tp[0] + 12, tp[1] - 12, 1); }
+      }
+    }
+
+    // Lap 01: the regions, named where they live.
+    if (regionOn) {
+      LABELS.forEach(function (Lb) { if (!Lb.p) return; var lp = P(Lb.p.x, Lb.p.y, 0); ring(lp[0], lp[1], 6 * Math.sqrt(zoom), .55); label(Lb.t, lp[0] + 12, lp[1] - 12, .95); });
+    }
+
+    // The heart: the front door.
+    var hq = P(0, 0, 0); ctx.globalAlpha = ease(arrive); ctx.beginPath(); ctx.arc(hq[0], hq[1], 2.8 * Math.sqrt(zoom), 0, 6.283); ctx.fillStyle = col.text; ctx.fill();
+    ctx.globalAlpha = 1;
+    if (!reduce) requestAnimationFrame(frame);
+  }
+  function ring(x, y, r, a) { ctx.beginPath(); ctx.arc(x, y, r, 0, 6.283); ctx.strokeStyle = col.text; ctx.globalAlpha = a; ctx.lineWidth = 1; ctx.setLineDash([2, 2]); ctx.stroke(); ctx.setLineDash([]); }
+  function label(t, x, y, a) {
+    ctx.font = '11px ui-monospace, "SF Mono", Menlo, monospace';
+    var w = ctx.measureText(t).width;
+    x = Math.max(6, Math.min(W - w - 14, x));
+    ctx.globalAlpha = .88 * a; ctx.fillStyle = col.bg; ctx.fillRect(x - 5, y - 9, w + 10, 17);
+    ctx.globalAlpha = a; ctx.fillStyle = col.text; ctx.textBaseline = 'middle'; ctx.fillText(t, x, y);
+  }
+  if (!reduce) requestAnimationFrame(frame);
+
+  // The hand: drag turns and tilts. Touch scrolls the page, never steers.
+  cv.addEventListener('pointerdown', function (e) { if (e.pointerType === 'touch') return; auto = false; drag = { x: e.clientX, y: e.clientY, yaw: yaw, pitch: pitch }; cv.setPointerCapture(e.pointerId); cv.classList.add('dragging'); });
+  cv.addEventListener('pointermove', function (e) { if (!drag) return; yaw = drag.yaw + (e.clientX - drag.x) * .008; pitch = Math.max(.12, Math.min(1.5, drag.pitch + (e.clientY - drag.y) * .004)); });
+  function up() { if (drag) { drag = null; cv.classList.remove('dragging'); setTimeout(function () { if (!drag) auto = true; }, 4000); } }
+  cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+
+  // Laps: the one under the reader lights up.
+  var laps = document.querySelectorAll('section.lap');
+  function pickActive() {
+    var best = -1, bestR = 0;
+    laps.forEach(function (sec) { var r = sec.getBoundingClientRect(), vis = Math.max(0, Math.min(r.bottom, innerHeight) - Math.max(r.top, 0)) / innerHeight; if (vis > bestR) { bestR = vis; best = +sec.dataset.k; } });
+    var was = active;
+    active = bestR > .35 ? best : -1;
+    if (active !== 1 && was === 1) walkT = 0;
+  }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (en) { if (en.isIntersecting) en.target.classList.add('in'); });
+    pickActive();
+  }, { threshold: [0, .2, .4, .6, .8] });
+  laps.forEach(function (sec) { io.observe(sec); });
+  new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) en.target.classList.add('in'); }); }, { threshold: .4 }).observe(heart);
+
+  requestAnimationFrame(function () { document.body.classList.add('ready'); });
+})();
+
+/* The copy: the line says only what happened. */
+(function () {
+  var btn = document.getElementById('copy'), cmd = document.getElementById('cmd'), save = document.getElementById('save');
+  function legacy(text) {
+    try { var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); var ok = document.execCommand('copy'); ta.remove(); return ok; } catch (e) { return false; }
+  }
+  function copy(text) {
+    if (navigator.clipboard && window.isSecureContext !== false) return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return legacy(text); });
+    return Promise.resolve(legacy(text));
+  }
+  btn.addEventListener('click', function () {
+    var timeout = new Promise(function (res) { setTimeout(function () { res(false); }, 700); });
+    Promise.race([copy(cmd.textContent).catch(function () { return false; }), timeout]).then(function (ok) {
+      btn.focus();
+      if (ok) { save.textContent = 'Copied.'; btn.textContent = 'copied'; setTimeout(function () { btn.textContent = 'copy'; }, 1800); }
+      else { save.textContent = 'Not confirmed. The line is selected: copy it by hand.';
+        var sel = window.getSelection(), range = document.createRange(); range.selectNodeContents(cmd); sel.removeAllRanges(); sel.addRange(range); }
+    });
+  });
+})();
 </script>
 
   <script defer src="https://analytics.loci.garden/script.js" data-website-id="e00d2f0a-fbd7-40bf-8740-cb1ab2a82b86"></script>
