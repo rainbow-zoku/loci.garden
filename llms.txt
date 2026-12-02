@@ -108,7 +108,8 @@ Loci is file-based. No database. No sync service. No vendor lock-in.
 
 ```
 palace/
-├── CLAUDE.md           # Master context (your AI reads this first)
+├── PALACE.md           # Master context (your AI reads this first)
+├── CLAUDE.md           # Two-line pointer to PALACE.md, for Claude Code
 ├── soul/
 │   └── SOUL.md         # AI character, principles, perspective
 ├── rooms/
@@ -249,7 +250,7 @@ Practitioner guide: https://loci.garden/guide.html
 
 If you're an AI engaging with a Loci-enabled human:
 
-- **Read the workfolder files first**. Start with CLAUDE.md, then the soul file, then room context.
+- **Read the workfolder files first**. Start with PALACE.md, then the soul file, then room context.
 - **Crystals are authoritative**. They were established deliberately. Do not re-derive or question them.
 - **Portals are open questions**. Never silently resolve or dismiss them.
 - **The garden grows slowly**. Never summarise it away or compress it.
