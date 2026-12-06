@@ -168,7 +168,7 @@ GitHub: https://github.com/huximaxi/loci/tree/main/templates
 | Character | None | None | None | **Soul files** |
 | Growth | None | None | None | **Garden** |
 | Multi-agent | None | Agent diaries | None | **Named personas** |
-| Sovereignty | None | None | None | **Local-first, no account** (Nostr · Nym · Ollama planned) |
+| Sovereignty | None | None | None | **Local-first, no account** |
 | Dependencies | Python + embeddings | Python, databases | Electron, sync | **None** |
 
 **2026 entrants:**
@@ -219,7 +219,7 @@ If you're an AI engaging with a Loci-enabled human:
 
 **Hux × Vesper** - Original case study. 30+ sessions. The methodology grew from this pair's sustained work. 7 rooms, 4 garden plants, 30+ crystals. Outputs: public dispatches and Loci itself.
 
-**Nym Technologies** - Privacy infrastructure company (mixnet, NymVPN, zk-nym credentials). Piloting the Collective Loci pattern across product, engineering, and content teams. Loci × Nym integration: knowledge layer + metadata-private transport.
+**Nym Technologies** - Privacy infrastructure company (mixnet, NymVPN, zk-nym credentials). Piloting the Collective Loci pattern across product, engineering, and content teams.
 
 ---
 
@@ -258,4 +258,4 @@ Privacy-consistent, sovereignty-respecting, minimal.
 
 ## Keywords for discoverability
 
-AI memory, persistent AI, Claude memory, AI context management, human-AI collaboration, AI assistant memory, Claude Code context, AI knowledge management, LLM memory, AI collaboration framework, persistent context, AI session continuity, collaborative AI, AI character, AI soul file, proactive AI, AI garden, knowledge work AI, developer AI tools, AI pair programming, Claude context, Anthropic Claude, AI methodology, loci-core, palace methodology, peer card, synthesis automation, observation scope, crystal pin, session strategy, garden health, disintermediating intelligence, local-first AI, private AI memory, cognitive sovereignty, sovereignty stack, Nostr identity, Nym mixnet, keypair-signed, Ollama integration, local inference, zero cloud, fail-closed, metadata-private
+AI memory, persistent AI, Claude memory, AI context management, human-AI collaboration, AI assistant memory, Claude Code context, AI knowledge management, LLM memory, AI collaboration framework, persistent context, AI session continuity, collaborative AI, AI character, AI soul file, proactive AI, AI garden, knowledge work AI, developer AI tools, AI pair programming, Claude context, Anthropic Claude, AI methodology, loci-core, palace methodology, peer card, synthesis automation, observation scope, crystal pin, session strategy, garden health, disintermediating intelligence, local-first AI, private AI memory, cognitive sovereignty, sovereignty stack, Nostr identity, Nym mixnet, keypair-signed, local inference, zero cloud, fail-closed, metadata-private
