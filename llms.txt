@@ -127,52 +127,7 @@ Storage: plain markdown in a folder you choose. Local-first by architecture.
 
 ---
 
-## Planned integrations (direction, not shipped)
-
-Loci is building the knowledge layer that the sovereignty stack has been missing. Every integration listed here represents a community that has already answered the question Loci is answering. We are building the bridge between them and the knowledge layer.
-
-**Q3 2026 — shipping:**
-
-**1A: Ollama Local Inference** · Status: in progress
-Loci uses any open-weight model (Llama, Mistral, Gemma) as its AI engine. `nomic-embed-text` for local semantic indexing. Zero API keys, zero cloud, zero telemetry. If Ollama goes offline, Loci fails closed; it never silently calls external APIs.
-Integration surface: Ollama REST API (localhost:11434).
-Today: the CLI's `init` writes an Ollama config; the CLI does not run inference yet. The desktop app that carried the earlier backend and settings UI was removed (archived).
-
-**1B: MCP Server** · Status: archived
-Archived. The workfolder is plain text, so file-aware agents (Goose, Continue.dev, Claude Code) read it directly. A standalone server may return, behind a threat model.
-
-**1C: Nostr Keypair Identity (NIP-07)** · Status: not started
-Loci's first auth model. Sign in with Nostr keypair via NIP-07 browser extension (Alby, nos2x). Private key never touches Loci's code. Auth is a feature, not a gate; the garden works without it. Planned: an nsec, if used, stays in the OS keychain.
-Identity type surfaces: `pubkey` (npub), `did` (did:nostr:), `display_name`.
-
-**1D: Nym Partnership Announcement** · Status: not started
-Loci × Nym: the content layer (Loci) + the transport layer (Nym mixnet). Announces Loci as a Nym ecosystem project. Metadata-private sync commitment for Q4.
-
-**Q4 2026 — building toward:**
-
-**2A — Continue.dev MCP Context Provider**
-Loci as a knowledge source in Continue.dev's IDE AI assistant. `.continue/config.json` MCP integration.
-
-**2B — Nostr Zaps (NIP-57)**
-Publish Locus nodes to Nostr relays. Receive Lightning zaps on published thought. Value flows back to the thinker.
-
-**2C — AT Protocol / Bluesky Identity**
-AT Protocol DID as second identity model alongside Nostr. `garden.loci.note` lexicon. Cross-platform portability.
-
-**2D — Nym Private Sync**
-Metadata-invisible sync via Nym mixnet. Even the pattern of sync is hidden from network observers. Fail-closed invariant: if Nym routing fails, sync pauses — never falls back to cleartext.
-
-**2E — IPFS Export**
-Content-addressed export of the full knowledge garden. Accessible without Loci's servers. CAR serialisation, Kubo API.
-
-**2F — AnythingLLM Integration**
-Loci as a knowledge base for AnythingLLM's self-hosted workspace. MCP connection guide.
-
-**2G — Kagi Search Integration**
-Private web search inside Loci. Trust tier: managed privacy (Kagi) or self-hosted (SearXNG). Both supported. Neither is the default — you decide. SearchBackend trait in Rust.
-
-**2H — Tailscale Local Brain**
-loci running on a persistent Tailscale node (home server or VPS). Browser extension on any device connects to the same brain over Tailscale mesh. Foundation for autonomous workfolder instances. Resolves native-messaging vs local-HTTP: local HTTP over Tailscale. LOCI_HOST config makes the brain node address configurable.
+## Design primitives
 
 **Design primitives (non-negotiable; status 2026-11-01, full list at /design-primitives.html):**
 - Works today: plain text, local first (the CLI makes no network calls of its own, no telemetry), yours to carry (MIT), free to own. Sovereignty is never paywalled; auth is a feature, not a gate.
