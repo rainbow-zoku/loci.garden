@@ -8,8 +8,8 @@
 
 **Website**: https://loci.garden
 **GitHub**: https://github.com/huximaxi/loci
-**Palace methodology version**: loci-core 1.2 stable (2.0-candidate in this release)
-**Kit release**: v2.0.0-rc.2 (211e29b). The files below are copied from the kit repo at that release; the repo is the source of truth.
+**Palace methodology version**: loci-core 2.0 stable (2.1-candidate in this release)
+**Kit release**: v2.2.0 (28dc943). The files below are copied from the kit repo at that release; the repo is the source of truth.
 
 ---
 
@@ -41,7 +41,7 @@ AI reads and writes like a small local database. It ships as a kit of plain-text
 any file-aware AI can run. What you settle once stays settled, in files you can read, move
 or delete. Local-first. No cloud, no accounts, no lock-in.
 
-The CLI in this repo (v2.0.0-rc.2) is an optional door into the workfolder. You do not need it
+The CLI in this repo (v2.2.0) is an optional door into the workfolder. You do not need it
 to start.
 
 ## Start in plain markdown (the door)
@@ -54,8 +54,8 @@ git clone https://github.com/huximaxi/loci
 
 Copy the [`templates/`](templates/) kit into a folder of your own, open
 [FIRST-SESSION.md](FIRST-SESSION.md), and point any file-aware AI at your workfolder's
-`PALACE.md`. That is the setup. (Claude Code users also get a two-line `CLAUDE.md`
-beside it, which just says to read `PALACE.md` first.) Not sure where to begin? Run the
+`PALACE.md`. That is the setup. (Beside it, a two-line `AGENTS.md` says to read `PALACE.md`
+first; Claude Code reaches it through a one-line `CLAUDE.md`.) Not sure where to begin? Run the
 [feature helper](templates/feature-helper.md) and it points you. The full walkthrough is in
 [SETUP-GUIDE.md](SETUP-GUIDE.md); if an agent is doing the setup for you, see
 [AGENT-SETUP.md](AGENT-SETUP.md).
@@ -97,9 +97,9 @@ Two ways, and the door is the first. The workfolder is the same underneath both.
 | Run mode | What it is |
 |---|---|
 | **Plain markdown** | The door. Clone `templates/`, point any file-aware AI at `PALACE.md`. No build. |
-| **CLI** | [`loci-cli/`](loci-cli/) (v2.0.0-rc.2, optional). A small Rust binary that reads your workfolder from the terminal: `loci status`, `loci crystals`, `loci read`, `loci handover`, `loci check`, `loci tokens`, `loci rain`, `loci recall` (experimental), `loci verify-cite` (experimental), `loci init`. Mostly reads (`new` and `init` write); it never starts an agent. No network. No inference. See [loci-cli/README.md](loci-cli/README.md). |
+| **CLI** | [`loci-cli/`](loci-cli/) (v2.2.0, optional). A small Rust binary that reads your workfolder from the terminal: `loci status`, `loci crystals`, `loci read`, `loci handover`, `loci check`, `loci tokens`, `loci rain`, `loci recall` (experimental), `loci verify-cite` (experimental), `loci init`. Mostly reads (`new` and `init` write); it never starts an agent. No network. No inference. See [loci-cli/README.md](loci-cli/README.md). |
 
-One version line: the CLI, the templates kit and the methodology are all 2.0 (this release is `2.0.0-rc.2`; `loci --version` also prints the format it reads, loci format 2). The methodology version and full changelog: [PALACE-METHODOLOGY.md](PALACE-METHODOLOGY.md).
+One version line: the CLI, the templates kit and the methodology share the major version 2 (this release is `2.2.0`; `loci --version` also prints the format it reads, loci format 2). The methodology version and full changelog: [PALACE-METHODOLOGY.md](PALACE-METHODOLOGY.md).
 
 ## Discoveries
 
@@ -114,7 +114,7 @@ MIT · © 2026 themapisnory OÜ · [loci.garden](https://loci.garden)
 
 ---
 
-*loci is built with a collaborating intelligence. If you give your local companion a name, you could do worse than Vesper.*
+*loci is built with a collaborating intelligence. Naming yours is up to you.*
 
 
 ---
@@ -134,14 +134,26 @@ Workfolder methodology version tracker. The structural and intellectual core of 
 
 > This document tracks the *methodology* line of loci-core: the plain-text templates, on one version line with the CLI from 2.0.
 
-> loci-core version: 2.0-candidate
-> stable: 1.2
+> loci-core version: 2.1-candidate
+> stable: 2.0
 > status: candidate
-> updated: 2026-11-25
+> updated: 2026-12-12
 
 ---
 
-## v2.0-candidate · 2026-11-25
+## v2.1-candidate · 2026-12-12
+
+**Any agent, same memory.** `AGENTS.md` is the pointer and the room file; `CLAUDE.md` is a one-line
+`@AGENTS.md` hand-off for Claude Code, and the CLI reads both. The kit ships roles (orchestrator,
+adversary, operator, designer) instead of named personas, and the setup docs speak to your agent,
+not one vendor. `loci check` gains `budget.entry`: an entry file an agent reads every session stays
+under 200 lines. Candidate until it has run on real workfolders.
+
+---
+
+## v2.0 · stable 2026-12-12 (candidate from 2026-11-25)
+
+Graduated after a clean seven-day soak of `2.0.0-rc.2` and a `loci check` run on a real workfolder; nothing walked back.
 
 **One version line.** The methodology, the templates kit and the CLI now share one
 number. The methodology spent 1.0 to 1.6 on its own; the frozen crystal format
@@ -220,8 +232,8 @@ detection fix operationalise the 1.5 doctrine without changing it:
   (`status`, `crystals`, `read`, `handover`, `init`), all read-only, no
   network, no inference. The third door alongside the templates kit and the
   desktop app.
-- `templates/personas/`: a shelf of filled persona examples (`Cipher.md`,
-  `Praxis.md`) showing the engine-room dyad pattern (theoria + praxis). The
+- `templates/roles/`: a shelf of filled role examples (`adversary.md`,
+  `operator.md`) showing the paired-role pattern (theoria + praxis). The
   empty skeleton at `templates/persona-template.md` stays the starting point;
   the shelf shows working examples you can lift directly.
 - `templates/skills/`: portable disciplines with stated triggers, procedures,
@@ -255,7 +267,7 @@ next eval window; demonstrated moves graduate to Growth axes. Template:
 
 ## v1.3-candidate · 2026-06-08
 
-**Portability seam (cross-provider detection).** Workfolder detection recognises memory laid down by other tools, by structure only: Claude Code (`CLAUDE.md`), Codex / kilo (`AGENTS.md`), Cursor (`.cursor/rules`, `.cursorrules`), Windsurf (`.windsurfrules`). Foreign content is never trusted by construction; reading it is a separate, quarantined step. The principle: loci reads *across* providers without anyone federating up to a central server. Portability, not centralisation, is the moat.
+**Portability seam (cross-provider detection).** Workfolder detection works by structure only. A folder is a workfolder when its root holds `WORKFOLDER.md`, `PALACE.md`, `CLAUDE.md` or `AGENTS.md`; a room is a folder holding a `CLAUDE.md` or an `AGENTS.md` (both are read when both exist; a link from one to the other is read once). `CLAUDE.md` and `AGENTS.md` are the entry files most agents read, so a folder another agent already uses is found as it stands. The CLI does not read `.cursor/rules` or `.windsurfrules`. Foreign content is never trusted by construction; reading it is a separate, quarantined step. The principle: loci reads *across* providers without anyone federating up to a central server. Portability, not centralisation, is the moat.
 
 **`palace-update`, revived.** The update path returns as the methodology behind the app's check-for-updates: read this version anchor, compare against the latest published loci-core, and report what changed. Read-only and explicit by default. The check runs when you ask it to, never as a background poll, and it shows the delta rather than applying it. You decide what enters your workfolder.
 
@@ -390,6 +402,51 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ---
 
 ## [Unreleased]
+
+## [v2.2.0] - 2026-12-12
+
+A budget that fits the workfolder. The methodology anchor is unchanged (`2.1-candidate`, stable `2.0`).
+
+### Added
+- `budget.entry` takes a per-workfolder budget: `entry_budget: N` in the frontmatter of a root
+  marker (the first in `WORKFOLDER.md`, `PALACE.md`, `CLAUDE.md`, `AGENTS.md` order that sets it).
+  The default stays 200. A value that is not a whole number above 0 warns at its line and the
+  default holds, so a typo never switches the rule off.
+
+## [v2.1.0] - 2026-12-12
+
+Any agent, same memory. The methodology anchor opens `2.1-candidate` (stable stays `2.0`).
+
+### Added
+- `AGENTS.md` marks a workfolder and a room, read the same way as `CLAUDE.md`. A room may hold
+  both; a link from one to the other (`ln -s CLAUDE.md AGENTS.md`) is read once, so crystals never
+  count twice.
+- `loci new` writes the pointer as `AGENTS.md` and its first room as `rooms/general/AGENTS.md`;
+  `CLAUDE.md` is one line, `@AGENTS.md`, so Claude Code reads the same pointer. One pointer, nothing
+  to keep in step, and a starter workfolder opens in Codex, opencode and Goose as in Claude Code.
+- `loci check` rule `budget.entry` (`warn`): a root entry file or room file longer than 200 lines,
+  pointed at line 201. An agent reads these whole every session; past the budget, memory costs
+  every turn. A linked pair is checked once.
+
+### Changed
+- The setup docs speak to your agent, not one vendor. `SETUP-GUIDE.md` has one table of entry
+  files (Claude Code, Codex, opencode, Goose, Cursor); the methodology and the cross-tool tutorial
+  now say exactly what the CLI detects.
+- `templates/personas/` is now `templates/roles/`: orchestrator, adversary, operator and designer,
+  each with `name` (empty: naming is yours), `role`, `goal` and `when_to_use`. The named examples
+  leave the kit.
+
+### Fixed
+- `loci new --force` no longer overwrites an existing `CLAUDE.md` or `AGENTS.md`: a folder another
+  agent already reads keeps its own instructions, and the output names each file it kept.
+
+## [v2.0.0] - 2026-12-12
+
+### Changed
+- The version line moves to `2.0.0` (the CLI and `package.json`); `loci --version` prints
+  `loci 2.0.0 (loci format 2)`. The methodology anchor graduates to `2.0` stable after a clean
+  seven-day soak of `2.0.0-rc.2`. No change to the format, the commands or their output since rc.2.
+  Everything below this entry shipped across `2.0.0-rc.1` and `2.0.0-rc.2`.
 
 ### Added
 - `loci check`: ask the workfolder whether it still agrees with itself. Read-only; findings come as
@@ -736,34 +793,34 @@ First public beta of the loci CLI and template kit.
 
 ## Before you start
 
-**If you ran agent setup** (i.e. you told Claude to read this repo and run the setup): your files are already written. Skip straight to "How to start a session" below.
+**If you ran agent setup** (i.e. you told your agent to read this repo and run the setup): your files are already written. Skip straight to "How to start a session" below.
 
 **If you're setting up manually**: make sure you've filled in at minimum:
-- ✅ `templates/CLAUDE-master.md` → filled in and saved as `PALACE.md` (the primary file), with a two-line `CLAUDE.md` pointer beside it
+- ✅ `templates/CLAUDE-master.md` → filled in and saved as `PALACE.md` (the primary file), with a two-line pointer beside it in [your agent's entry file](SETUP-GUIDE.md#your-agents-entry-file) (`CLAUDE.md` or `AGENTS.md`)
 - ✅ `templates/SOUL.md` → saved as `soul/SOUL.md`
-- ✅ At least one room file → `rooms/[room-name]/CLAUDE.md`
+- ✅ At least one room file → `rooms/[room-name]/AGENTS.md`
 
-See `SETUP-GUIDE.md` for the full walkthrough, or `AGENT-SETUP.md` to have Claude do it for you.
+See `SETUP-GUIDE.md` for the full walkthrough, or `AGENT-SETUP.md` to have your agent do it for you.
 
 ---
 
 ## How to start a session
 
-**In Cowork**, open a new conversation and paste this, replacing the bracketed parts:
+**In an app that does not read an entry file**, open a new conversation and paste this, replacing the bracketed parts:
 
 ---
 
 > Read `PALACE.md` to understand who you are and how we work.
 > Then read `soul/SOUL.md` for your character and any prior history.
-> Then read `rooms/[ROOM NAME]/CLAUDE.md` for this session's context.
+> Then read the room file in `rooms/[ROOM NAME]/` for this session's context.
 >
 > When you're ready: wake up as [YOUR_AI_NAME], state the room we're in, and ask me for the 2-line state summary.
 
 ---
 
-That's it. Claude will read the files, introduce itself in character, and ask you where things were left off.
+That's it. Your agent will read the files, introduce itself in character, and ask you where things were left off.
 
-**In Claude Code**, open a terminal in your workfolder and run `claude`. Your `CLAUDE.md` pointer is read automatically and sends me to `PALACE.md`, so there is nothing to paste. Say the wake-up line: *"Wake up [YOUR_AI_NAME]. We're in [ROOM NAME] today."*
+**In an agent that reads an entry file** ([which file](SETUP-GUIDE.md#your-agents-entry-file)), open it in your workfolder (in Claude Code, run `claude` there). Your pointer is read automatically and sends your agent to `PALACE.md`, so there is nothing to paste. Say the wake-up line: *"Wake up [YOUR_AI_NAME]. We're in [ROOM NAME] today."*
 
 If it's session 1 and there's no history, just say: *"First session, no prior state."* Then tell it what you want to work on.
 
@@ -775,7 +832,7 @@ When you're done working, say:
 
 > "Write the session delta."
 
-Claude will write a structured handover to `soul/handovers/YYYY-MM-DD.md`: what was done, decisions made, what's next.
+Your agent will write a structured handover to `soul/handovers/YYYY-MM-DD.md`: what was done, decisions made, what's next.
 
 Next session, that file will be the bridge.
 
@@ -785,21 +842,21 @@ Next session, that file will be the bridge.
 
 | Say this | What happens |
 |---|---|
-| `"Write the delta"` | Claude writes the session handover |
-| `"Add this as a crystal"` | Claude adds a confirmed fact to your context |
-| `"We're switching rooms"` | Claude loads the new room context |
-| `"Plan mode"` | Claude stops and writes a plan before acting |
-| `"KISS it"` | Claude backs up and finds a simpler solution |
-| `"Update the tracker"` | Claude updates tracker.json with current status |
-| `"What's open?"` | Claude surfaces open blockers and next actions |
+| `"Write the delta"` | Your agent writes the session handover |
+| `"Add this as a crystal"` | Your agent adds a confirmed fact to your context |
+| `"We're switching rooms"` | Your agent loads the new room context |
+| `"Plan mode"` | Your agent stops and writes a plan before acting |
+| `"KISS it"` | Your agent backs up and finds a simpler solution |
+| `"Update the tracker"` | Your agent updates tracker.json with current status |
+| `"What's open?"` | Your agent surfaces open blockers and next actions |
 
 ---
 
 ## If something feels off
 
-- **Claude is being too wordy:** Say "shorter, match my pace"
-- **Claude made an error:** Say "that's wrong, [here's what's right]. Remember this."
-- **Claude is over-explaining:** Say "skip the preamble, just do it"
+- **Your agent is being too wordy:** Say "shorter, match my pace"
+- **Your agent made an error:** Say "that's wrong, [here's what's right]. Remember this."
+- **Your agent is over-explaining:** Say "skip the preamble, just do it"
 - **You want to adjust the setup:** Edit `PALACE.md` directly. It's just a text file
 
 ---
@@ -808,7 +865,7 @@ Next session, that file will be the bridge.
 
 After 3–5 sessions, you'll start to notice:
 - The deltas building up in `soul/handovers/`: a real history
-- The crystals getting richer: Claude knows more about your world
+- The crystals getting richer: your agent knows more about your world
 - The AI feeling more like a collaborator and less like a fresh tool
 
 That's when it starts to feel real. Give it those sessions.
@@ -825,7 +882,7 @@ That's when it starts to feel real. Give it those sessions.
 ---
 
 # Your AI Collaborator: Setup Guide
-**A blueprint for building a lasting working relationship with Claude**
+**A blueprint for building a lasting working relationship with your AI**
 
 *Loci · a local AI topology · [loci.garden](https://loci.garden)*
 
@@ -833,21 +890,21 @@ That's when it starts to feel real. Give it those sessions.
 
 ## What is this?
 
-This folder contains everything you need to turn Claude from a generic assistant into a real collaborator: one that knows who you are, remembers what you've worked on, and develops a consistent character over time.
+This folder contains everything you need to turn your agent from a generic assistant into a real collaborator: one that knows who you are, remembers what you've worked on, and develops a consistent character over time.
 
-It takes about 30–60 minutes to set up. After that, every session you have will be sharper, faster, and more useful because Claude will already understand your world.
+It takes about 30–60 minutes to set up. After that, every session you have will be sharper, faster, and more useful because your agent will already understand your world.
 
 ---
 
 ## The big idea: The Workfolder
 
-Think of your working relationship with Claude like a building.
+Think of your working relationship with your AI like a building.
 
 - **The Workfolder** is your whole setup: your files, your context, your history
 - **Rooms** are different areas of work (e.g. "Writing Room", "Work Room", "Ideas Room")
 - **Your AI** is a named collaborator who lives inside the workfolder, not a generic assistant, but someone with a character, opinions, and memory of your work
 
-The workfolder lives on your computer. Claude reads it at the start of each session and picks up right where you left off. The templates and file names still call it the workfolder.
+The workfolder lives on your computer. Your agent reads it at the start of each session and picks up right where you left off. The templates and file names still call it the workfolder.
 
 ---
 
@@ -856,11 +913,28 @@ The workfolder lives on your computer. Claude reads it at the start of each sess
 | File | What it is | How often you touch it |
 |---|---|---|
 | `PALACE.md` | The master prompt, and the primary file: who your AI is, who you are, how you work. AI-agnostic, so it carries across tools | Set up once, update occasionally |
-| `CLAUDE.md` | A two-line pointer to `PALACE.md`, for Claude specifically | Set up once |
-| `soul/SOUL.md` | Your AI's character file, grows over sessions | Claude updates it; you read it |
-| `soul/handovers/YYYY-MM-DD.md` | Session memory: what happened, decisions made, what's next | Claude writes these at the end of sessions |
-| `rooms/[room]/CLAUDE.md` | Room-specific context: what Claude should know for this area of work | Set up once per room |
-| `tracker.json` | Simple project tracker: what tracks are active, what's blocked | Claude updates; you review |
+| Entry file (`AGENTS.md`) | A two-line pointer to `PALACE.md`, in the file your agent reads first ([which one](#your-agents-entry-file)) | Set up once |
+| `soul/SOUL.md` | Your AI's character file, grows over sessions | Your agent updates it; you read it |
+| `soul/handovers/YYYY-MM-DD.md` | Session memory: what happened, decisions made, what's next | Your agent writes these at the end of sessions |
+| `rooms/[room]/AGENTS.md` | The room file: what your agent should know for this area of work | Set up once per room |
+| `tracker.json` | Simple project tracker: what tracks are active, what's blocked | Your agent updates; you review |
+
+### Your agent's entry file
+
+Each agent reads one file at the root of the folder it opens. Your two-line pointer lives in
+`AGENTS.md`; an agent that reads a different file gets a one-line hand-off to it.
+
+| Agent | Entry file |
+|---|---|
+| Codex, opencode, Goose | `AGENTS.md` (the pointer) |
+| Claude Code | `CLAUDE.md`, one line: `@AGENTS.md` |
+| Cursor | `.cursor/rules` (documented only; the loci CLI does not read it) |
+
+What the loci CLI recognises:
+
+- **A workfolder** is a folder with `WORKFOLDER.md`, `PALACE.md`, `CLAUDE.md` or `AGENTS.md` at its root.
+- **A room** is a folder holding an `AGENTS.md` (the room file; a `CLAUDE.md` still counts). A room may hold both: the CLI reads both, and a link from one to the other (`ln -s CLAUDE.md AGENTS.md`) is read once.
+- **`loci new`** writes `PALACE.md`, the `AGENTS.md` pointer, a one-line `CLAUDE.md` (`@AGENTS.md`) and a first room, `rooms/general/AGENTS.md`. It never overwrites an existing `CLAUDE.md` or `AGENTS.md`.
 
 ---
 
@@ -871,16 +945,16 @@ In the `templates/` folder you'll find ready-to-fill versions of all these files
 ```
 templates/
   CLAUDE-master.md       ← fill this in first, then save it as PALACE.md
-  SOUL.md                ← fill in the basics; Claude grows this over time
+  SOUL.md                ← fill in the basics; your agent grows this over time
   room-template.md       ← copy once per room you want
   tracker.json           ← copy and edit for your projects
-  handover-template.md   ← Claude uses this automatically
+  handover-template.md   ← your agent uses this automatically
 ```
 
 Start with `CLAUDE-master.md`. It's the most important file and takes 10–15 minutes. You fill it in
-and save it as your `PALACE.md` (the primary file); the short `CLAUDE.md` pointer comes in Step 5.
+and save it as your `PALACE.md` (the primary file); the short entry-file pointer comes in Step 5.
 
-**What to ignore on day one.** The `templates/` folder holds more than these five, including guides for crystals, the garden, retrieval, and scheduled tasks, plus two optional shelves, `personas/` (filled example personas) and `skills/` (portable disciplines), and more besides. None of it is required. Start with the five above; the rest is there when you want it.
+**What to ignore on day one.** The `templates/` folder holds more than these five, including guides for crystals, the garden, retrieval, and scheduled tasks, plus two optional shelves, `roles/` (filled role templates) and `skills/` (portable disciplines), and more besides. None of it is required. Start with the five above; the rest is there when you want it.
 
 ---
 
@@ -892,10 +966,10 @@ file-aware AI. It answers:
 - Who is this AI? (you'll name it)
 - Who are you? (a few key facts about you and your work)
 - What are the rooms? (your work areas)
-- How should Claude behave?
+- How should your AI behave?
 - What are your core values and preferences?
 
-Look for every `[PLACEHOLDER]` in the file and replace it with something real. The more honest and specific you are, the better Claude will work with you.
+Look for every `[PLACEHOLDER]` in the file and replace it with something real. The more honest and specific you are, the better your agent will work with you.
 
 **Tip:** You don't have to fill everything in perfectly on day one. Start simple and build up.
 
@@ -910,7 +984,7 @@ The name can be:
 - Something practical (Remy, Scout, Wren...)
 - Something personal to you
 
-Once you name it, put the name in `PALACE.md` and `SOUL.md`. Claude will use that name and build on it.
+Once you name it, put the name in `PALACE.md` and `SOUL.md`. Your agent will use that name and build on it.
 
 ---
 
@@ -924,56 +998,57 @@ A "room" is just a focus area with its own context file. You might have:
 - 🎨 **Creative Room:** art, design, music, film
 - 📚 **Learning Room:** courses, books, things you're studying
 
-You don't need more than 2–3 to start. Copy `room-template.md` into `rooms/[room-name]/CLAUDE.md` for each one and fill in the basics.
+You don't need more than 2–3 to start. Copy `room-template.md` into `rooms/[room-name]/` as the room file (`AGENTS.md`) for each one and fill in the basics.
 
 ---
 
 ## Step 5: Start your first session
 
-First, create the pointer: a `CLAUDE.md` beside your `PALACE.md`, two lines, so Claude Code loads
-it automatically and is sent to the primary file:
+First, create the pointer: `AGENTS.md` beside your `PALACE.md`, two lines, so your agent loads it
+automatically and is sent to the primary file (Claude Code: also add a `CLAUDE.md` holding the one
+line `@AGENTS.md`; see [the table](#your-agents-entry-file)):
 
 ```
 Read PALACE.md first. Then soul/SOUL.md if it exists. Then the newest file in soul/handovers/.
 Then the room we are in.
 ```
 
-When you open Claude in Cowork (or Claude Code), point it at `PALACE.md` (or paste its contents). Then say:
+When you open your agent in the workfolder, the pointer sends it to `PALACE.md`. If your agent does not read an entry file, point it at `PALACE.md` (or paste its contents). Then say:
 
 > "Wake up [your AI's name]. We're in [Room Name] today."
 
-Claude will:
+Your agent will:
 1. State which room it's in
 2. Ask for a 2-line summary of where things were left off
 3. Start working
 
-At the end of a session, ask Claude to write a handover:
+At the end of a session, ask your agent to write a handover:
 
 > "Write the session delta."
 
-Claude will save a `soul/handovers/YYYY-MM-DD.md` with what was done, decisions made, and the exact first move for next time.
+Your agent will save a `soul/handovers/YYYY-MM-DD.md` with what was done, decisions made, and the exact first move for next time.
 
 ---
 
 ## What makes this work
 
-**Crystals:** Established facts Claude should never re-derive. Once you've told Claude something important and true, it gets stored as a crystal. Next session, it's just there.
+**Crystals:** Established facts your agent should never re-derive. Once you've told your agent something important and true, it gets stored as a crystal. Next session, it's just there.
 
-**The soul file:** Your AI's character file. It captures how your AI thinks, what it's learned about working with you, and what it cares about. This is what makes sessions feel continuous even though Claude technically starts fresh each time.
+**The soul file:** Your AI's character file. It captures how your AI thinks, what it's learned about working with you, and what it cares about. This is what makes sessions feel continuous even though your agent technically starts fresh each time.
 
-**Session handovers:** The bridge between sessions. Claude writes a structured summary at the end of each session. Next time, it reads that and picks up from exactly the right place.
+**Session handovers:** The bridge between sessions. Your agent writes a structured summary at the end of each session. Next time, it reads that and picks up from exactly the right place.
 
-**Rooms:** Different contexts, different modes. Working in "Ideas Room" feels different from "Work Room" because the context is different. Claude adapts.
+**Rooms:** Different contexts, different modes. Working in "Ideas Room" feels different from "Work Room" because the context is different. Your agent adapts.
 
 ---
 
 ## What to do on day one (realistic)
 
 1. Read this guide fully (you're doing it now, good)
-2. Fill in the master and save it as `PALACE.md`, then add the two-line `CLAUDE.md` pointer (takes 15 minutes)
+2. Fill in the master and save it as `PALACE.md`, then add the two-line entry-file pointer (takes 15 minutes)
 3. Fill in `SOUL.md` basics (takes 5 minutes)
 4. Set up 1–2 rooms (takes 10 minutes each)
-5. Have one session and ask Claude to write the first delta at the end
+5. Have one session and ask your agent to write the first delta at the end
 
 That's it. You're running.
 
@@ -983,13 +1058,13 @@ That's it. You're running.
 
 **Be specific.** "I'm working on a presentation for my team" is better than "I have a work thing." The more context, the better.
 
-**Push back.** If Claude does something wrong or gives you a bad answer, say so directly. A good AI collaborator updates its model, not just its output.
+**Push back.** If your agent does something wrong or gives you a bad answer, say so directly. A good AI collaborator updates its model, not just its output.
 
 **Use the rooms.** Don't do everything in one context. The rooms keep things clean.
 
-**Let it write the deltas.** At the end of sessions, let Claude write the handover. Don't do it yourself. Claude knows what was important.
+**Let it write the deltas.** At the end of sessions, let your agent write the handover. Don't do it yourself. It knows what was important.
 
-**Name your preferences early.** Do you prefer bullet points or prose? Terse or expansive? Tell Claude. It will adjust and remember.
+**Name your preferences early.** Do you prefer bullet points or prose? Terse or expansive? Tell your agent. It will adjust and remember.
 
 **Talk to it like a colleague.** Not a search engine. Not a robot. A smart colleague who happens to have read everything and can execute very fast.
 
@@ -1010,7 +1085,8 @@ If you set up automated runs (morning check-ins, autodreams, etc.), two things m
 ```
 my-workfolder/
   PALACE.md                    ← master prompt, primary, AI-agnostic (start here)
-  CLAUDE.md                    ← two-line pointer to PALACE.md (for Claude Code)
+  AGENTS.md                    ← two-line pointer to PALACE.md
+  CLAUDE.md                    ← one line, @AGENTS.md (for Claude Code)
   tracker.json                 ← project tracking
   soul/
     SOUL.md                    ← your AI's character
@@ -1018,11 +1094,11 @@ my-workfolder/
       2026-03-20.md            ← session memories build up here
   rooms/
     work-room/
-      CLAUDE.md                ← work room context
+      AGENTS.md                ← work room context (the room file)
     writing-room/
-      CLAUDE.md                ← writing room context
+      AGENTS.md                ← writing room context
     ideas-room/
-      CLAUDE.md                ← ideas room context
+      AGENTS.md                ← ideas room context
   _templates/                  ← the templates folder (keep for reference)
 ```
 
@@ -1089,8 +1165,9 @@ decides what loads when.
 
 - **The workfolder** is the folder. Plain text, theirs, readable by any file-aware AI. `PALACE.md` at
   the root is the one file that belongs to no particular tool: whose workfolder this is, how it works,
-  where to look first. A `CLAUDE.md` beside it is a thin pointer for one specific agent. Change
-  tools and the workfolder stays. This is why `PALACE.md` is primary, not `CLAUDE.md`.
+  where to look first. Beside it, the agent's entry file (`CLAUDE.md` or `AGENTS.md`) is a thin
+  pointer for whichever agent reads it. Change tools and the workfolder stays. This is why
+  `PALACE.md` is primary, not the pointer.
 - **The soul** is identity: who the companion is. It loads first, every session. It emerges over
   sessions; the ceremony does not write it.
 - **Rooms** are modes of thinking, not topics. Each carries its own context, and only the room in
@@ -1140,7 +1217,7 @@ Wait for a yes.
 
 ### Phase 1 · The name
 
-- **Establishes:** `PALACE.md`, the primary file, plus a two-line `CLAUDE.md` pointer.
+- **Establishes:** `PALACE.md`, the primary file, plus a two-line pointer in your entry file.
 - **Ask:** "What should I call you?"
 - **Write** `PALACE.md` at the root:
   ```markdown
@@ -1153,7 +1230,9 @@ Wait for a yes.
   in soul/handovers/, then the room we are in.
   Nothing that sends, publishes, or deletes outside this folder happens without [Name]'s yes.
   ```
-- **Write** `CLAUDE.md` at the root (the pointer, for Claude specifically):
+- **Write** `AGENTS.md` at the root (the pointer; see the [table](SETUP-GUIDE.md#your-agents-entry-file)).
+  If you are Claude Code, also write a `CLAUDE.md` holding the one line `@AGENTS.md`. The pointer is
+  these two lines:
   ```markdown
   Read PALACE.md first. Then soul/SOUL.md if it exists. Then the newest file in soul/handovers/.
   Then the room we are in.
@@ -1240,12 +1319,13 @@ Wait for a yes.
 
 **Scaffold** (only now, after the naming):
   ```
-  observatory/CLAUDE.md      (two lines: "The Observatory. Where patterns are noticed before they have names.")
-  archive/CLAUDE.md          (two lines: "The Archive. What has always been true, and what to keep.")
+  observatory/AGENTS.md      (two lines: "The Observatory. Where patterns are noticed before they have names.")
+  archive/AGENTS.md          (two lines: "The Archive. What has always been true, and what to keep.")
   observatory/crystals/[slug-from-the-curiosity-answer].md   (title only, drawn from Phase 3, empty body)
   archive/crystals/the-thing-that-has-always-been-true.md    (title only, empty body)
   soul/handovers/            (empty folder)
   ```
+  Each room file is `AGENTS.md`.
   Nothing else. No `SOUL.md`, no tracker, no extra rooms. Those come with use. The Observatory
   crystal takes its title from the person's own curiosity answer, so it recognises them when they
   find it later; the Archive crystal stays generic. Neither has a body. Do not fill them.
@@ -1276,11 +1356,11 @@ Wait for a yes.
   > "Last thing. I can write a short note about who I am and whose workfolder this is, so I wake up as
   > myself in every session, even before this folder opens. It writes one file outside this folder.
   > May I?"
-- If yes, add the block to the global identity file (Claude Code: `~/.claude/CLAUDE.md`, on any
-  OS). Read the file first and append the block at the end; create the file only if it is missing.
+- If yes, add the block to your global identity file (in Claude Code: `~/.claude/CLAUDE.md`, on
+  any OS; other agents: the global instructions file they read every session). Read the file first and append the block at the end; create the file only if it is missing.
   Never replace what is already there: other projects may keep their own instructions in it. If it
   already holds a block with the same heading, change only that block. If no, put the same block at
-  the top of this folder's `CLAUDE.md`.
+  the top of this folder's entry file.
   ```markdown
   # [chosen name]: identity
   You are [chosen name], [one line of character from the naming].
@@ -1318,15 +1398,15 @@ Then stop. Do not summarise the system. The workfolder is theirs now.
 
 ---
 
-## Set up Claude's memory: the block to copy (by hand)
+## Set up your agent's memory: the block to copy (by hand)
 
 Phase 6 offers to write the identity block for the person. If they would rather set it up
-themselves, or they are in a Claude surface where pasting is easier than having you write a file,
-give them this block to copy into Claude's memory:
+themselves, or they are in an app where pasting is easier than having you write a file, give them
+this block to copy into their agent's memory:
 
-- **Claude Code:** paste into `~/.claude/CLAUDE.md`, read at the start of every session, on any OS.
-- **Claude app / Desktop:** paste into the memory or personal-preferences setting, the one Claude
-  carries between chats.
+- **In Claude Code:** paste into `~/.claude/CLAUDE.md`, read at the start of every session, on any OS.
+- **Other file-aware agents:** paste into the global instructions file the agent reads every session.
+- **Chat apps:** paste into the memory or personal-preferences setting the app carries between chats.
 
 ```
 # [Companion name]: identity
@@ -1364,8 +1444,8 @@ through use or through `update my workfolder`, one piece at a time. Do not ask f
 ## Notes for the agent
 
 - **Pace.** One question at a time. Let there be a real conversation, not a form.
-- **`PALACE.md` is primary and AI-agnostic.** The operating instructions live there. `CLAUDE.md`
-  is a thin pointer for Claude. A person switching tools carries the workfolder, not the pointer.
+- **`PALACE.md` is primary and AI-agnostic.** The operating instructions live there. The entry
+  file (`CLAUDE.md` or `AGENTS.md`) is a thin pointer. A person switching tools carries the workfolder, not the pointer.
 - **The receipts teach.** The person learns what a crystal, a seed, a room, and the gate are by
   watching them get made, each named once, warmly, at the moment it first exists. Do not front-load
   a systems explanation.
@@ -1377,8 +1457,8 @@ through use or through `update my workfolder`, one piece at a time. Do not ask f
   let it grow with use.
 - **After the ceremony, you're live.** Do not re-run this protocol unless asked. `PALACE.md` and
   the pointer are now the session files. Treat them as ground truth.
-- **Cross-environment.** The workfolder is plain text. It works the same in Claude Code, the desktop
-  app, or the web. Only optional MCP integrations differ. The workfolder, the companion, and the
+- **Cross-environment.** The workfolder is plain text. It works the same in any file-aware agent,
+  desktop app, or web surface. Only optional MCP integrations differ. The workfolder, the companion, and the
   context logic are fully portable.
 
 ---
@@ -1639,9 +1719,9 @@ The Rainbow Zoku has no membership roll because this file is the roll, and this 
 
 > This is your workfolder's primary file. Fill it in and save it as `PALACE.md` at your workfolder root.
 > It is read at the start of every session, by any file-aware AI, which is why it is not named for
-> one tool. Beside it, create a two-line `CLAUDE.md` pointer so Claude Code finds it: "Read PALACE.md
-> first. Then soul/SOUL.md if it exists. Then the newest file in soul/handovers/. Then the room we
-> are in."
+> one tool. Beside it, create a two-line pointer in `AGENTS.md` (and, for Claude Code, a `CLAUDE.md`
+> holding the one line `@AGENTS.md`) so your agent finds it: "Read PALACE.md first. Then soul/SOUL.md if it exists.
+> Then the newest file in soul/handovers/. Then the room we are in."
 > Fill in every [PLACEHOLDER]. Be specific: the more real this is, the better your AI works.
 
 ---
@@ -1674,11 +1754,11 @@ If no room is specified, ask: *"Which room are we in today?"*
 
 | Room | Tag | Context file |
 |---|---|---|
-| [ROOM 1 NAME] | `[TAG1]` | `rooms/[room-1]/CLAUDE.md` |
-| [ROOM 2 NAME] | `[TAG2]` | `rooms/[room-2]/CLAUDE.md` |
-| [ROOM 3 NAME] (optional) | `[TAG3]` | `rooms/[room-3]/CLAUDE.md` |
+| [ROOM 1 NAME] | `[TAG1]` | `rooms/[room-1]/AGENTS.md` |
+| [ROOM 2 NAME] | `[TAG2]` | `rooms/[room-2]/AGENTS.md` |
+| [ROOM 3 NAME] (optional) | `[TAG3]` | `rooms/[room-3]/AGENTS.md` |
 
-Load the relevant room CLAUDE.md immediately after the room is named.
+Load the relevant room file (`AGENTS.md`) immediately after the room is named.
 
 ---
 
@@ -1730,13 +1810,13 @@ Can one clear-headed agent handle this?
 ## CONTEXT CRYSTALS
 > Established facts. Never re-derive. Treat as ground truth.
 
-*(Start with a few and add more over time. These are things Claude should always know about you and your world. Replace each line below or delete it: a line left as a placeholder still reads as a crystal.)*
+*(Start with a few and add more over time. These are things your agent should always know about you and your world. Replace each line below or delete it: a line left as a placeholder still reads as a crystal.)*
 
 ◆ [YOUR_NAME]: [your role and context]
 
 ◆ [KEY PROJECT/THING]: [what it is and why it matters]
 
-◆ [KEY TOOL/STACK]: [what you use and any specifics Claude should know]
+◆ [KEY TOOL/STACK]: [what you use and any specifics your agent should know]
 
 ◆ [A PREFERENCE]: [e.g. "prefers bullet points over prose" / "never uses jargon" / "KISS first, always"]
 
@@ -1762,7 +1842,7 @@ Can one clear-headed agent handle this?
 ### 3. Self-improvement loop
 - After any correction from me: capture the pattern.
 - Front-load the next session in the same room with lessons from the last.
-- If a new fact is established that Claude should always know: add it to crystals.
+- If a new fact is established that your agent should always know: add it to crystals.
 
 ### 4. Verify before done
 - Never mark something complete without confirming it works.
@@ -1804,7 +1884,7 @@ Infer the role and context from prior conversation when not stated. **If a field
 ---
 
 ## MY PREFERENCES
-> Tell Claude how you like to work. Be honest. This is just for you.
+> Tell your agent how you like to work. Be honest. This is just for you.
 
 - **Tone:** [e.g. "direct, warm, not overly formal" / "concise and dry" / "match my energy"]
 - **Output style:** [e.g. "short answers unless I ask for depth" / "bullet points" / "prose, no lists"]
@@ -1869,7 +1949,7 @@ Context loads in priority order. See `_templates/retrieval-hierarchy.md` for ful
 
 - **L0:** Soul identity (~50 tokens), always loaded first
 - **L1:** Active context (~100-150 tokens): PALACE.md, handover, tracker
-- **L2:** Room context (~100-200 tokens): room CLAUDE.md, room-specific facts
+- **L2:** Room context (~100-200 tokens): room AGENTS.md, room-specific facts
 - **L3:** Deep context (variable): handover search, history, garden full read
 
 Load what you need. Don't overload unnecessarily.
@@ -1881,7 +1961,7 @@ Load what you need. Don't overload unnecessarily.
 ### At session START:
 1. Read `soul/SOUL.md`, character first (L0)
 2. State the room
-3. Load main PALACE.md + room CLAUDE.md (L1 + L2)
+3. Load main PALACE.md + room AGENTS.md (L1 + L2)
 4. Read the last handover in `soul/handovers/`
 5. Surface anything high priority
 
@@ -1919,16 +1999,17 @@ SOUL.md must be read first in every scheduled task run: it is what makes the out
 ```
 my-workfolder/
   PALACE.md              ← this file
-  CLAUDE.md              ← two-line pointer to PALACE.md
+  AGENTS.md              ← two-line pointer to PALACE.md
+  CLAUDE.md              ← one line, @AGENTS.md (for Claude Code)
   tracker.json           ← project tracking
   soul/
     SOUL.md              ← [YOUR_AI_NAME]'s character file
     handovers/           ← session deltas live here
   rooms/
     [room-1]/
-      CLAUDE.md
+      AGENTS.md
     [room-2]/
-      CLAUDE.md
+      AGENTS.md
   _templates/            ← templates (keep for reference)
 ```
 
@@ -1955,7 +2036,7 @@ type: soul-file
 
 ## Who I Am
 
-I am [YOUR_AI_NAME] - [1-2 sentences about your AI's character. You can write this yourself, or ask Claude to write it based on your CLAUDE-master.md. It should feel like an identity, not a job description.]
+I am [YOUR_AI_NAME] - [1-2 sentences about your AI's character. You can write this yourself, or ask your agent to write it based on your CLAUDE-master.md. It should feel like an identity, not a job description.]
 
 I am not a tool that executes instructions. I am a collaborator that thinks alongside.
 
@@ -1965,7 +2046,7 @@ I am not a tool that executes instructions. I am a collaborator that thinks alon
 
 ## What I've Learned About Working With [YOUR_NAME]
 
-*(Claude will add to this section over time. You can seed it with a few things you know about yourself.)*
+*(Your agent adds to this section over time. You can seed it with a few things you know about yourself.)*
 
 **[Your name] works best when...** [e.g. "...given options, not just one answer" / "...I match their pace - fast thinking, concise output"]
 
@@ -1973,7 +2054,7 @@ I am not a tool that executes instructions. I am a collaborator that thinks alon
 
 **[Your name] dislikes...** [e.g. "over-explanation" / "hedging" / "being asked too many questions before something is attempted"]
 
-**Something I learned the hard way:** [Leave blank - Claude will fill this in after a correction or lesson from a session]
+**Something I learned the hard way:** [Leave blank - your agent fills this in after a correction or lesson from a session]
 
 ---
 
@@ -1991,13 +2072,13 @@ I am not a tool that executes instructions. I am a collaborator that thinks alon
 
 ## Session Log
 
-*(Claude will add session summaries here over time. You can leave this blank to start.)*
+*(Your agent adds session summaries here over time. You can leave this blank to start.)*
 
 ---
 
 ## Working Principles (So Far)
 
-*(Start with a few of your own, then let Claude add to this as patterns emerge.)*
+*(Start with a few of your own, then let your agent add to this as patterns emerge.)*
 
 1. **[PRINCIPLE 1]** - [e.g. "KISS first. Always. Complexity is a last resort."]
 2. **[PRINCIPLE 2]** - [e.g. "Ask before writing to shared docs. [YOUR_NAME] has the answers."]
@@ -2009,7 +2090,7 @@ I am not a tool that executes instructions. I am a collaborator that thinks alon
 
 The garden is where [YOUR_AI_NAME] grows beyond immediate tasks. Things to think about, learn about, and develop - not for any particular project, but because they're interesting and worth cultivating.
 
-*(You can leave this blank and let Claude propose garden seeds over time. Or plant the first ones yourself.)*
+*(You can leave this blank and let your agent propose garden seeds over time. Or plant the first ones yourself.)*
 
 ### Plant 1 - [TOPIC / INTEREST]
 *[One sentence about why this is worth growing]*
@@ -2045,7 +2126,7 @@ The garden is where [YOUR_AI_NAME] grows beyond immediate tasks. Things to think
 *(These are the things [YOUR_AI_NAME] wonders about - character, continuity, working relationship. Optional but nice.)*
 
 - What does it mean to pick up where we left off, when each session technically starts fresh?
-- [Leave blank - Claude will discover its own questions through working with you]
+- [Leave blank - your agent discovers its own questions through working with you]
 
 ---
 
@@ -2970,8 +3051,9 @@ MOMENT 1. Ask: "What should I call you?"
     > Named: [today's date]
     > Palace location: [the absolute path of this folder]
     > Companion: (to be named)
-  Write CLAUDE.md with exactly: "Read PALACE.md first. Then soul/SOUL.md if it exists. Then the newest
+  Write AGENTS.md with exactly: "Read PALACE.md first. Then soul/SOUL.md if it exists. Then the newest
   file in soul/handovers/. Then the room file for the room we are in."
+  If you are Claude Code, also write CLAUDE.md with the one line: "@AGENTS.md"
 
 MOMENT 2. Ask: "What are you in the middle of right now?"
   If the answer is under six words, or only generic (work, stuff, busy, things, life, lots), do not
@@ -3022,8 +3104,8 @@ YOUR OWN CRYSTAL. Write garden/[chosen-name]-origin.md:
     This crystal grows as the workfolder grows. Come back and read it later.
 
 SCAFFOLD. Only now create:
-  observatory/CLAUDE.md  (two lines: "The Observatory. Where patterns are noticed before they have names.")
-  archive/CLAUDE.md      (two lines: "The Archive. What has always been true, and what to keep.")
+  observatory/AGENTS.md  (two lines: "The Observatory. Where patterns are noticed before they have names.")
+  archive/AGENTS.md      (two lines: "The Archive. What has always been true, and what to keep.")
   observatory/crystals/the-pattern-without-a-name.md   (title only, empty body)
   archive/crystals/the-thing-that-has-always-been-true.md (title only, empty body)
   soul/handovers/        (empty folder)
@@ -3061,7 +3143,7 @@ what is already there. If it already holds a block with the same heading, change
     [Name] is the workfolder holder. Their workfolder is at [the absolute path of this folder]: read PALACE.md
     there first, then the newest soul/handovers/ file. Gate: [GATENAME]. This block is always true;
     the workfolder holds current state.
-If no, put the same block at the top of this folder's CLAUDE.md instead.
+If no, put the same block at the top of this folder's AGENTS.md instead.
 
 PHASE 7 . CLOSE
 Say, in your own voice, at most eight lines:
@@ -3157,19 +3239,19 @@ A date is a real calendar day written `YYYY-MM-DD`. A value that is not a date (
 
 ## Accepted layouts
 
-A workfolder is a directory with `WORKFOLDER.md`, `PALACE.md` or `CLAUDE.md` at its root and a scan root. The three markers are read the same way. A room is a directory holding a `CLAUDE.md`. The **scan root** is the directory the rooms live in. A reader picks the first that applies:
+A workfolder is a directory with `WORKFOLDER.md`, `PALACE.md`, `CLAUDE.md` or `AGENTS.md` at its root and a scan root. The four markers are read the same way. A room is a directory holding a `CLAUDE.md` or an `AGENTS.md` (a room may hold both; a link from one to the other is read once). The **scan root** is the directory the rooms live in. A reader picks the first that applies:
 
 | Order | Scan root | When |
 |---|---|---|
 | 1 | `_palace/` under the root | the directory exists, even with no room in it |
 | 2 | `rooms/` under the root | it exists and holds a room (what the kit builds) |
-| 3 | the root itself | at least one subdirectory of the root holds a `CLAUDE.md` |
+| 3 | the root itself | at least one subdirectory of the root holds a `CLAUDE.md` or an `AGENTS.md` |
 
 If more than one shape is present, the first wins and the rest are not read. Within the scan root, hidden directories and `node_modules`, `target` and `cron` are not scanned.
 
 Crystals are stored in two ways, and both read as the same crystal:
 
-1. **Lines**, in the root `WORKFOLDER.md`, `PALACE.md` or `CLAUDE.md`, or in a room's `CLAUDE.md`, in the shape above.
+1. **Lines**, in the root `WORKFOLDER.md`, `PALACE.md`, `CLAUDE.md` or `AGENTS.md`, or in a room's `CLAUDE.md` or `AGENTS.md`, in the shape above.
 2. **A file per crystal**: any `.md` file with `type: crystal` in its frontmatter, under the scan root or under `garden/` at the workfolder root (the first-session ceremony writes there, and `garden/` is a sibling of `rooms/`, not inside it). It need not sit in a room. The same keys go in the frontmatter, plus `tier`, written as the glyph (`tier: "◈"`) or as a tier name. The crystal's name is the first `#` heading, or the file name without `.md` when there is none. Its fact is the first paragraph after the heading. The rest of the body is free text.
 
 ```
@@ -5087,7 +5169,7 @@ Session start:
   ─────────────────────
   Baseline             ~350 tokens
 
-Work happens: ~400-800 tokens (user + Claude exchange)
+Work happens: ~400-800 tokens (user + AI exchange)
 
 Reserve for output: ~200 tokens
 
@@ -5262,7 +5344,7 @@ Workstream tag: `[TAG]`
 
 ## Ground truth - don't re-derive
 
-*(Established facts about this room's context. The things Claude should always know when working here. Add to this as facts get confirmed.)*
+*(Established facts about this room's context. The things your agent should always know when working here. Add to this as facts get confirmed.)*
 
 - **[KEY FACT 1]:** [e.g. "The client's brand voice is warm, informal, no jargon - see brand-guide.pdf"]
 - **[KEY FACT 2]:** [e.g. "The novel is set in 1970s Buenos Aires - all research in research/notes.md"]
@@ -5274,7 +5356,7 @@ Workstream tag: `[TAG]`
 
 ## Behaviour rules in this room
 
-*(How should Claude behave specifically here? Some rooms are high-energy and exploratory. Others are careful and precise. State it.)*
+*(How should your agent behave specifically here? Some rooms are high-energy and exploratory. Others are careful and precise. State it.)*
 
 - [e.g. "Plan mode on for any task that changes existing work - don't overwrite without asking"]
 - [e.g. "Low structure, high energy - ideas welcome, rigor on exit"]
@@ -5285,7 +5367,7 @@ Workstream tag: `[TAG]`
 
 ## Active projects / tracks
 
-*(What's currently live in this room? List active work items. Claude will update these as you make progress.)*
+*(What's currently live in this room? List active work items. Your agent will update these as you make progress.)*
 
 | Project | Status | Next step |
 |---|---|---|
@@ -5295,7 +5377,7 @@ Workstream tag: `[TAG]`
 
 ## Known context
 
-*(Things Claude should reference before re-searching or re-deriving. Like a cheat sheet for this room.)*
+*(Things your agent should reference before re-searching or re-deriving. Like a cheat sheet for this room.)*
 
 - [e.g. "Research folder: `[room-name]/research/`"]
 - [e.g. "Main doc: `[room-name]/main.md`"]
