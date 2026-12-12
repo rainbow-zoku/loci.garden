@@ -76,7 +76,7 @@ The result: your AI feels like a colleague after a dozen sessions, not a strange
 
 WORKFOLDER - The whole setup: one nested folder of fixed places (rooms, soul, garden, protocols). Belongs to a human–AI pair. The templates and file names call it the palace.
 
-ROOM - A named context space. Has a CLAUDE.md (memory file), crystals, and purpose. "Dev Room" feels different from "Research Room."
+ROOM - A named context space. Has an AGENTS.md (its room file; CLAUDE.md also counts), crystals, and purpose. "Dev Room" feels different from "Research Room."
 
 CRYSTAL - A fact established once, never re-derived. Ground truth. Load-bearing context unit. Tiered: confirmed (◆), contextual (◈), exploratory (◇). Written as one line: `◈ Name: the fact`, with optional keys such as `valid_until: 2027-06-30` on the next line.
 
@@ -109,19 +109,20 @@ Loci is file-based. No database. No sync service. No vendor lock-in.
 ```
 palace/
 ├── PALACE.md           # Master context (your AI reads this first)
-├── CLAUDE.md           # Two-line pointer to PALACE.md, for Claude Code
+├── AGENTS.md           # Pointer to PALACE.md, read by Codex, opencode, Goose
+├── CLAUDE.md           # One line, @AGENTS.md, so Claude Code reads the same pointer
 ├── soul/
 │   └── SOUL.md         # AI character, principles, perspective
 ├── rooms/
-│   ├── dev/CLAUDE.md   # Dev room context + crystals
-│   └── research/CLAUDE.md
+│   ├── dev/AGENTS.md   # Dev room context + crystals
+│   └── research/AGENTS.md
 ├── garden/
 │   └── plants/         # Named inquiries growing over time
 ├── handovers/          # Session-end documents
 └── protocols/          # Recurring patterns (check-in, autodream)
 ```
 
-Works with: Claude Code, Claude web, Cursor, any AI that can read files. Agent-native. No dependencies.
+Works with: Claude Code, Codex, opencode, Goose, Cursor, any AI that can read files. Agent-native. No dependencies.
 
 Storage: plain markdown in a folder you choose. Local-first by architecture.
 
@@ -149,10 +150,10 @@ The file-based workfolder remains the core and always works without any app.
 - Wizard - clone the kit, open FIRST-SESSION.md, your AI walks the ritual with you
 - LLMAGE - templates, primitives and CLI source, read and run from the terminal
 
-**Palace methodology (loci-core 1.2 stable, 2.0-candidate in the kit)**
-Plain-text templates your AI reads: CLAUDE.md memory, soul files, garden, session handovers.
+**Palace methodology (loci-core 2.0 stable, 2.1-candidate in the kit)**
+Plain-text templates your AI reads: AGENTS.md room files, soul files, garden, session handovers.
 loci-core v1.0 added: garden health process, crystal pin (pinned: true / pinned_until: DATE), session strategy as room attribute (always-load / on-demand / per-session), observation scope in soul files, synthesis automation (auto_apply: false - proposes, human confirms), peer cards (_USER.md - human-authored, not auto-extracted).
-Version tracker (1.2 stable, 2.0-candidate, and what each release added): https://github.com/huximaxi/loci/blob/main/PALACE-METHODOLOGY.md
+Version tracker (2.0 stable, 2.1-candidate, and what each release added): https://github.com/huximaxi/loci/blob/main/PALACE-METHODOLOGY.md
 GitHub: https://github.com/huximaxi/loci/tree/main/templates
 
 **Monorepo:** https://github.com/huximaxi/loci
@@ -167,7 +168,7 @@ GitHub: https://github.com/huximaxi/loci/tree/main/templates
 | Storage | Flat markdown | ChromaDB + cloud | SQLite + sync | **Markdown** |
 | Character | None | None | None | **Soul files** |
 | Growth | None | None | None | **Garden** |
-| Multi-agent | None | Agent diaries | None | **Named personas** |
+| Multi-agent | None | Agent diaries | None | **Role templates** |
 | Sovereignty | None | None | None | **Local-first, no account** |
 | Dependencies | Python + embeddings | Python, databases | Electron, sync | **None** |
 
