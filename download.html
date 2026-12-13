@@ -350,19 +350,20 @@
         <div class="dl-crystal-tagline">Reads your workfolder · no network calls · no inference</div>
       </div>
 
-      <div class="dl-version">v0.6.0-beta · MIT &nbsp;<span style="display:inline-block;font-family:var(--mono);font-size:0.58rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);background:rgba(200,124,44,0.1);border:1px solid rgba(200,124,44,0.3);padding:0.1rem 0.4rem;vertical-align:middle;">public beta</span></div>
+      <div class="dl-version">v2.2.0 · MIT &nbsp;<span style="display:inline-block;font-family:var(--mono);font-size:0.58rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);background:rgba(200,124,44,0.1);border:1px solid rgba(200,124,44,0.3);padding:0.1rem 0.4rem;vertical-align:middle;">stable</span></div>
 
       <div class="dl-install-block">
         <div class="dl-install-label">Build from source</div>
-        <pre class="dl-install-cmd">git clone https://github.com/huximaxi/loci
+        <pre class="dl-install-cmd">git clone --branch v2.2.0 https://github.com/huximaxi/loci
 cd loci
 cargo install --path loci-cli</pre>
-        <div class="dl-install-note">Requires Rust (rustup.rs). No prebuilt binary yet.</div>
+        <div class="dl-install-note">Requires Rust (rustup.rs). No prebuilt binary yet. <code>v2.2.0</code> is a signed tag.</div>
       </div>
 
       <div class="dl-source-row">
         <a href="https://github.com/huximaxi/loci" class="dl-source-link" data-umami-event="dl-source-click" data-umami-event-target="llmage-source">Source (huximaxi/loci)</a>
-        <a href="https://github.com/huximaxi/loci/tree/main/loci-cli" class="dl-source-link" data-umami-event="dl-source-click" data-umami-event-target="llmage-tag">loci-cli source</a>
+        <a href="https://github.com/huximaxi/loci/archive/refs/tags/v2.2.0.zip" class="dl-source-link" data-umami-event="dl-source-click" data-umami-event-target="loci-zip">v2.2.0 source (zip)</a>
+        <a href="https://github.com/huximaxi/loci/tree/v2.2.0/loci-cli" class="dl-source-link" data-umami-event="dl-source-click" data-umami-event-target="llmage-tag">loci-cli source</a>
         <a href="https://github.com/huximaxi/loci/blob/main/README.md" class="dl-source-link" data-umami-event="dl-source-click" data-umami-event-target="llmage-readme">README</a>
       </div>
 
@@ -371,7 +372,7 @@ cargo install --path loci-cli</pre>
         <div class="dl-what-grid">
           <div class="dl-what-item">
             <div class="dl-what-verb">loci status</div>
-            <div class="dl-what-desc">Palace path, layout, room and crystal counts.</div>
+            <div class="dl-what-desc">Workfolder path, layout, room and crystal counts.</div>
           </div>
           <div class="dl-what-item">
             <div class="dl-what-verb">loci crystals</div>
@@ -384,6 +385,10 @@ cargo install --path loci-cli</pre>
           <div class="dl-what-item">
             <div class="dl-what-verb">loci read &lt;slug&gt;</div>
             <div class="dl-what-desc">Full crystal content by slug. Disambiguate with <code>--room</code>.</div>
+          </div>
+          <div class="dl-what-item">
+            <div class="dl-what-verb">loci check</div>
+            <div class="dl-what-desc">Ask the workfolder whether it still agrees with itself. Read-only; findings as <code>path:line</code>.</div>
           </div>
           <div class="dl-what-item">
             <div class="dl-what-verb">loci init</div>
