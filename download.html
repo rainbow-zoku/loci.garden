@@ -317,6 +317,7 @@
       <a href="/start.html" data-page="start" class="site-link">Start</a>
       <a href="/design-primitives.html" data-page="primitives" class="site-link">Principles</a>
       <a href="/guide.html" data-page="guide" class="site-link">Guide</a>
+      <a href="/download.html" data-page="download" class="site-link active">Download</a>
       <a href="/seed/" data-page="essays" class="site-link">Essays</a>
     </nav>
     <div class="site-tools">
@@ -380,6 +381,10 @@ cargo install --path loci-cli</pre>
         <div class="dl-what-label">▸ Core commands</div>
         <div class="dl-what-grid">
           <div class="dl-what-item">
+            <div class="dl-what-verb">loci new &lt;path&gt;</div>
+            <div class="dl-what-desc">Scaffold a starter workfolder: <code>PALACE.md</code>, a pointer <code>AGENTS.md</code>, a one-line <code>CLAUDE.md</code>, one room, <code>.staged/</code>.</div>
+          </div>
+          <div class="dl-what-item">
             <div class="dl-what-verb">loci status</div>
             <div class="dl-what-desc">Workfolder path, layout, room and crystal counts.</div>
           </div>
@@ -404,6 +409,8 @@ cargo install --path loci-cli</pre>
             <div class="dl-what-desc">Interactive setup. Writes <code>~/.config/loci/config.toml</code>.</div>
           </div>
         </div>
+        <p class="dl-footnote" style="margin-top:1rem"><code>loci overview</code> lists every command with an example.</p>
+        <p class="dl-footnote"><strong>Upgrading.</strong> Older workfolders marked by <code>WORKFOLDER.md</code>, <code>CLAUDE.md</code> or <code>AGENTS.md</code> still work through 2.x; <code>loci check</code> names them (<code>marker.legacy</code>). Move the contents into <code>PALACE.md</code> before 3.0.</p>
       </div>
 
     </div>
@@ -414,6 +421,7 @@ cargo install --path loci-cli</pre>
   <div class="site-footer-inner">
     <nav class="site-footer-nav" aria-label="Footer">
       <a class="site-footer-link" href="/about.html">About</a>
+      <a class="site-footer-link" href="/download.html">Download</a>
       <a class="site-footer-link" href="/scaffold.html">Field map</a>
       <a class="site-footer-link" href="/zoku/">Contribute</a>
     </nav>

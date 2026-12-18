@@ -90,6 +90,7 @@
       <a href="/start.html" data-page="start" class="site-link">Start</a>
       <a href="/design-primitives.html" data-page="primitives" class="site-link">Principles</a>
       <a href="/guide.html" data-page="guide" class="site-link">Guide</a>
+      <a href="/download.html" data-page="download" class="site-link">Download</a>
       <a href="/seed/" data-page="essays" class="site-link">Essays</a>
     </nav>
     <div class="site-tools">
@@ -149,7 +150,7 @@
 <section class="screen" data-step="p1">
 <div class="eyebrow">Part 1 of 7</div>
 <h2>Version snapshot</h2>
-<p>Find your local <code>Loci/</code> folder (the setup files, next to your workfolder). Look for <code>LOCI-CORE.md</code> or <code>PALACE-METHODOLOGY.md</code> and note the version string. If neither exists, check your README. Read-only, structure only, run from your <code>Loci/</code> folder:</p>
+<p>Find your local <code>Loci/</code> folder (the setup files, next to your workfolder). Look for <code>LOCI-CORE.md</code> or <code>PALACE-METHODOLOGY.md</code> and note the version string. If neither exists, check your README, or run <code>loci --version</code>. Read-only, structure only, run from your <code>Loci/</code> folder:</p>
 <details open><summary>show the one-liner (read-only, structure only)</summary><pre>grep -rhm1 &quot;loci-core version&quot; . --include=&quot;*.md&quot; 2&gt;/dev/null
 git log --oneline -5 2&gt;/dev/null</pre></details>
 <p class="prompt">If you cloned the repo: paste your <code>git log --oneline -5</code>.</p>
@@ -284,6 +285,7 @@ git log --oneline -5 2&gt;/dev/null</pre></details>
   <div class="site-footer-inner">
     <nav class="site-footer-nav" aria-label="Footer">
       <a class="site-footer-link" href="/about.html">About</a>
+      <a class="site-footer-link" href="/download.html">Download</a>
       <a class="site-footer-link" href="/scaffold.html">Field map</a>
       <a class="site-footer-link" href="/zoku/">Contribute</a>
     </nav>

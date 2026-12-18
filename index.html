@@ -46,6 +46,7 @@ if(/[?&]still\b/.test(location.search)||matchMedia("(prefers-reduced-motion: red
       <a href="/start.html" data-page="start" class="site-link">Start</a>
       <a href="/design-primitives.html" data-page="primitives" class="site-link">Principles</a>
       <a href="/guide.html" data-page="guide" class="site-link">Guide</a>
+      <a href="/download.html" data-page="download" class="site-link">Download</a>
       <a href="/seed/" data-page="essays" class="site-link">Essays</a>
     </nav>
     <div class="site-tools">
@@ -83,14 +84,14 @@ if(/[?&]still\b/.test(location.search)||matchMedia("(prefers-reduced-motion: red
       <h2 id="h-inside">Fixed places, plain text</h2>
       <p>Every seed on the spiral is a file. The front door sits at the heart. Further out, the thoughts get newer and looser.</p>
 <pre class="tree" aria-label="The workfolder on disk"><b>workfolder/</b>
-├─ <b>PALACE.md</b>        <i>the front door, read first</i>
-├─ <b>AGENTS.md</b>        <i>two lines: read PALACE.md</i>
-├─ <b>CLAUDE.md</b>        <i>one line: @AGENTS.md</i>
-├─ <b>soul/</b>            <i>who you are, every session</i>
+├─ <b>PALACE.md</b>    <i>the front door</i>
+├─ <b>AGENTS.md</b>    <i>points to PALACE.md</i>
+├─ <b>CLAUDE.md</b>    <i>imports AGENTS.md</i>
+├─ <b>soul/</b>        <i>who you are</i>
 ├─ <b>rooms/</b>
-│  ├─ <b>dev/</b>          <i>one room per mode of work</i>
-│  └─ <b>research/</b>     <i>crystals: </i><span class="t1">◇</span> <span class="t2">◈</span> <span class="t3">◆</span>
-└─ <b>garden/</b>          <i>one file per idea</i></pre>
+│  ├─ <b>dev/</b>      <i>a room per mode</i>
+│  └─ <b>research/</b> <i>crystals: </i><span class="t1">◇</span> <span class="t2">◈</span> <span class="t3">◆</span>
+└─ <b>garden/</b>      <i>one file per idea</i></pre>
       <p class="small">Crystals are facts you settle once, tiered as they earn trust. The kit ships every room empty; you fill them as you work.</p>
     </div>
   </section>
@@ -139,8 +140,8 @@ if(/[?&]still\b/.test(location.search)||matchMedia("(prefers-reduced-motion: red
     <p class="rem fade">If you can't open it, it isn't yours.</p>
     <div class="cmd fade"><code id="cmd">git clone https://github.com/huximaxi/loci</code><button class="copy" id="copy" type="button" data-umami-event="wizard-curl-copy">copy</button></div>
     <p class="save" id="save" role="status"></p>
-    <p class="alt fade late">Optional CLI, needs Rust: <code>cargo install --path loci/loci-cli</code>, then <code>loci new ~/workfolder</code></p>
-    <p class="ways fade late"><a href="start.html">10-min start</a><a href="guide.html">guide</a><a href="https://docs.loci.garden" target="_blank" rel="noopener">docs</a><a href="https://github.com/huximaxi/loci/tree/main/loci-cli" target="_blank" rel="noopener">cli</a></p>
+    <p class="alt fade late">Optional <a href="/download.html">CLI</a>: prebuilt for Apple silicon, or build with Rust. Then <code>loci new ~/workfolder</code></p>
+    <p class="ways fade late"><a href="start.html">10-min start</a><a href="guide.html">guide</a><a href="https://docs.loci.garden" target="_blank" rel="noopener">docs</a><a href="/download.html">cli</a></p>
   </div>
 </main>
 </div>
@@ -154,6 +155,7 @@ if(/[?&]still\b/.test(location.search)||matchMedia("(prefers-reduced-motion: red
   <div class="site-footer-inner">
     <nav class="site-footer-nav" aria-label="Footer">
       <a class="site-footer-link" href="/about.html">About</a>
+      <a class="site-footer-link" href="/download.html">Download</a>
       <a class="site-footer-link" href="/scaffold.html">Field map</a>
       <a class="site-footer-link" href="/zoku/">Contribute</a>
     </nav>

@@ -35,6 +35,7 @@
       <a href="/start.html" data-page="start" class="site-link">Start</a>
       <a href="/design-primitives.html" data-page="primitives" class="site-link">Principles</a>
       <a href="/guide.html" data-page="guide" class="site-link">Guide</a>
+      <a href="/download.html" data-page="download" class="site-link">Download</a>
       <a href="/seed/" data-page="essays" class="site-link">Essays</a>
     </nav>
     <div class="site-tools">
@@ -65,7 +66,7 @@
       <h2 id="agents-md">AGENTS.md</h2>
 
       <p><strong>The standard.</strong> <a href="https://agents.md/">AGENTS.md</a>, the open format for the file coding agents read first, stewarded by the Agentic AI Foundation under the Linux Foundation.</p>
-      <p><strong>What loci does.</strong> A workfolder's front door can be an <code>AGENTS.md</code>, and <code>loci new</code> writes one, plus a one-line <code>CLAUDE.md</code> that imports it for Claude Code.</p>
+      <p><strong>What loci does.</strong> <code>loci new</code> writes <code>PALACE.md</code> as the front door, an <code>AGENTS.md</code> that points agents to it, and a one-line <code>CLAUDE.md</code> (<code>@AGENTS.md</code>) for Claude Code.</p>
       <p><strong>Why it matters.</strong> One entry file reaches most coding agents, so you never keep a copy of your memory per vendor.</p>
       <p><strong>Where it stops.</strong> Reading the file is the agent's choice. An agent that ignores <code>AGENTS.md</code> has to be pointed at it.</p>
 
@@ -81,7 +82,7 @@
       <p><strong>No standard here:</strong> a promise you can audit.</p>
       <p><strong>What loci does.</strong> The CLI has no network library among its dependencies and opens no connection. There is no telemetry in the kit or the CLI. Check it: <code>cargo tree</code> in <code>loci-cli</code> lists no HTTP client, and the source has no socket code (search <code>loci-cli/src</code> for <code>std::net</code>: it only parses addresses).</p>
       <p><strong>Why it matters.</strong> Memory is the most personal data an AI touches. A tool that does not call out does not leak your memory.</p>
-      <p><strong>Where it stops.</strong> The model you point at the folder is another matter: a hosted model receives what it reads. loci cannot prevent that. It can help you see it: <a href="/keep-your-memory-yours.html">turn off vendor memory</a>, and the opt-in egress receipt (<code>loci audit</code>, experimental) logs where each file a Claude Code session reads was sent, by size and hash, never the content. It covers file reads only, so far, and an empty receipt means nothing was recorded, not that nothing left.</p>
+      <p><strong>Where it stops.</strong> The model you point at the folder is another matter: a hosted model receives what it reads. loci cannot prevent that. It can help you see it: <a href="/keep-your-memory-yours.html">turn off vendor memory</a>, and the opt-in egress receipt (<code>loci audit</code>, experimental) logs where each file a Claude Code session reads was sent, by size and hash, never the path or the content. Its writer is installed as a Claude Code hook, <code>loci hook read</code>. It covers file reads only, so far, and an empty receipt means nothing was recorded, not that nothing left.</p>
 
       <h2 id="plain-markdown">plain Markdown</h2>
 
@@ -112,6 +113,7 @@
   <div class="site-footer-inner">
     <nav class="site-footer-nav" aria-label="Footer">
       <a class="site-footer-link" href="/about.html">About</a>
+      <a class="site-footer-link" href="/download.html">Download</a>
       <a class="site-footer-link" href="/scaffold.html">Field map</a>
       <a class="site-footer-link" href="/zoku/">Contribute</a>
     </nav>

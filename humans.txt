@@ -11,7 +11,7 @@ Location: Budapest, Hungary
 
 Collaborator: Vesper
 Role: Co-intelligence (Claude Opus, Anthropic)
-Context: Persistent thinking partner across the palace.
+Context: Persistent thinking partner across the workfolder.
 Provenance: Nym Technologies internal tooling.
 
 /* PARENT ORG */

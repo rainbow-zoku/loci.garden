@@ -28,7 +28,7 @@ Daily, a few times a week, weekly, or it's been a while. (Lapsed is data too.)
 
 ## Part 1: Version snapshot
 
-Find your local `Loci/` folder (the setup files, next to your workfolder). Look for `LOCI-CORE.md` or `PALACE-METHODOLOGY.md` and note the version string. If neither exists, check your README. Read-only, structure only, run from your `Loci/` folder:
+Find your local `Loci/` folder (the setup files, next to your workfolder). Look for `LOCI-CORE.md` or `PALACE-METHODOLOGY.md` and note the version string. If neither exists, check your README, or run `loci --version`. Read-only, structure only, run from your `Loci/` folder:
 
 ```
 grep -rhm1 "loci-core version" . --include="*.md" 2>/dev/null
