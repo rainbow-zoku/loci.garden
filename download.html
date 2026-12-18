@@ -317,6 +317,7 @@
       <a href="/start.html" data-page="start" class="site-link">Start</a>
       <a href="/design-primitives.html" data-page="primitives" class="site-link">Principles</a>
       <a href="/guide.html" data-page="guide" class="site-link">Guide</a>
+      <a href="/download.html" data-page="download" class="site-link active">Download</a>
       <a href="/seed/" data-page="essays" class="site-link">Essays</a>
     </nav>
     <div class="site-tools">
@@ -351,34 +352,38 @@
         <div class="dl-crystal-tagline">Reads your workfolder · no network calls · no inference</div>
       </div>
 
-      <div class="dl-version">v2.4.0 · MIT &nbsp;<span style="display:inline-block;font-family:var(--mono);font-size:0.58rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);background:rgba(200,124,44,0.1);border:1px solid rgba(200,124,44,0.3);padding:0.1rem 0.4rem;vertical-align:middle;">stable</span></div>
+      <div class="dl-version">v2.5.0 · MIT &nbsp;<span style="display:inline-block;font-family:var(--mono);font-size:0.58rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);background:rgba(200,124,44,0.1);border:1px solid rgba(200,124,44,0.3);padding:0.1rem 0.4rem;vertical-align:middle;">stable</span></div>
 
       <div class="dl-install-block">
         <div class="dl-install-label">Prebuilt, macOS on Apple silicon</div>
-        <pre class="dl-install-cmd">curl -fL -o loci https://github.com/huximaxi/loci/releases/download/v2.4.0/loci-v2.4.0-macos-arm64
+        <pre class="dl-install-cmd">curl -fL -o loci https://github.com/huximaxi/loci/releases/download/v2.5.0/loci-v2.5.0-macos-arm64
 shasum -a 256 loci
 chmod +x loci</pre>
-        <div class="dl-install-note">The hash should read <code>e003a85e1b064405d8c53165cc201a0e0aebf8ea8e6b5985ee9b9333d83422f0</code>, as in the release's signed <code>SHA256SUMS</code>. Then put <code>loci</code> on your PATH. Signed ad hoc only, not notarized.</div>
+        <div class="dl-install-note">The hash should read <code>1ece8f6698cf1c9e41b15956c844012cb0f2e2fd9c109f705cdbd8dec5b25642</code>, as in the release's signed <code>SHA256SUMS</code>. Then put <code>loci</code> on your PATH. Signed ad hoc only, not notarized.</div>
       </div>
 
       <div class="dl-install-block">
         <div class="dl-install-label">Build from source, any platform</div>
-        <pre class="dl-install-cmd">git clone --branch v2.4.0 https://github.com/huximaxi/loci
+        <pre class="dl-install-cmd">git clone --branch v2.5.0 https://github.com/huximaxi/loci
 cd loci
 cargo install --path loci-cli</pre>
-        <div class="dl-install-note">Requires Rust (rustup.rs). <code>v2.4.0</code> is a signed tag.</div>
+        <div class="dl-install-note">Requires Rust (rustup.rs). <code>v2.5.0</code> is a signed tag.</div>
       </div>
 
       <div class="dl-source-row">
         <a href="https://github.com/huximaxi/loci" class="dl-source-link" data-umami-event="dl-source-click" data-umami-event-target="llmage-source">Source (huximaxi/loci)</a>
-        <a href="https://github.com/huximaxi/loci/releases/tag/v2.4.0" class="dl-source-link" data-umami-event="dl-source-click" data-umami-event-target="loci-release">v2.4.0 release (kit zip, signed sums)</a>
-        <a href="https://github.com/huximaxi/loci/tree/v2.4.0/loci-cli" class="dl-source-link" data-umami-event="dl-source-click" data-umami-event-target="llmage-tag">loci-cli source</a>
-        <a href="https://github.com/huximaxi/loci/blob/v2.4.0/README.md" class="dl-source-link" data-umami-event="dl-source-click" data-umami-event-target="llmage-readme">README</a>
+        <a href="https://github.com/huximaxi/loci/releases/tag/v2.5.0" class="dl-source-link" data-umami-event="dl-source-click" data-umami-event-target="loci-release">v2.5.0 release (kit zip, signed sums)</a>
+        <a href="https://github.com/huximaxi/loci/tree/v2.5.0/loci-cli" class="dl-source-link" data-umami-event="dl-source-click" data-umami-event-target="llmage-tag">loci-cli source</a>
+        <a href="https://github.com/huximaxi/loci/blob/v2.5.0/README.md" class="dl-source-link" data-umami-event="dl-source-click" data-umami-event-target="llmage-readme">README</a>
       </div>
 
       <div class="dl-what">
         <div class="dl-what-label">▸ Core commands</div>
         <div class="dl-what-grid">
+          <div class="dl-what-item">
+            <div class="dl-what-verb">loci new &lt;path&gt;</div>
+            <div class="dl-what-desc">Scaffold a starter workfolder: <code>PALACE.md</code>, a pointer <code>AGENTS.md</code>, a one-line <code>CLAUDE.md</code>, one room, <code>.staged/</code>.</div>
+          </div>
           <div class="dl-what-item">
             <div class="dl-what-verb">loci status</div>
             <div class="dl-what-desc">Workfolder path, layout, room and crystal counts.</div>
@@ -404,6 +409,8 @@ cargo install --path loci-cli</pre>
             <div class="dl-what-desc">Interactive setup. Writes <code>~/.config/loci/config.toml</code>.</div>
           </div>
         </div>
+        <p class="dl-footnote" style="margin-top:1rem"><code>loci overview</code> lists every command with an example.</p>
+        <p class="dl-footnote"><strong>Upgrading.</strong> Older workfolders marked by <code>WORKFOLDER.md</code>, <code>CLAUDE.md</code> or <code>AGENTS.md</code> still work through 2.x; <code>loci check</code> names them (<code>marker.legacy</code>). Move the contents into <code>PALACE.md</code> before 3.0.</p>
       </div>
 
     </div>
@@ -414,6 +421,7 @@ cargo install --path loci-cli</pre>
   <div class="site-footer-inner">
     <nav class="site-footer-nav" aria-label="Footer">
       <a class="site-footer-link" href="/about.html">About</a>
+      <a class="site-footer-link" href="/download.html">Download</a>
       <a class="site-footer-link" href="/scaffold.html">Field map</a>
       <a class="site-footer-link" href="/zoku/">Contribute</a>
     </nav>

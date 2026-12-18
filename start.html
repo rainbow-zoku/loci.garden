@@ -105,6 +105,7 @@
       <a href="/start.html" data-page="start" class="site-link active">Start</a>
       <a href="/design-primitives.html" data-page="primitives" class="site-link">Principles</a>
       <a href="/guide.html" data-page="guide" class="site-link">Guide</a>
+      <a href="/download.html" data-page="download" class="site-link">Download</a>
       <a href="/seed/" data-page="essays" class="site-link">Essays</a>
     </nav>
     <div class="site-tools">
@@ -138,7 +139,7 @@
         <div class="step-num">01</div>
         <div class="step-body">
           <h3>Create one room</h3>
-          <p>A room is a named context: a folder with one plain-text memory file, its <code>AGENTS.md</code>. Your AI reads it at the start of every session there.</p>
+          <p>A room is a named context: a folder with one plain-text memory file. A room file is <code>AGENTS.md</code> (a <code>CLAUDE.md</code> also works). Your AI reads it at the start of every session there.</p>
           <p>Two sentences will do: what is this room for, and what must never be forgotten here?</p>
           <pre><span class="accent"># Dev Room</span>
 This room holds the main product context.
@@ -194,6 +195,7 @@ become the wrong one?
           <p>Open a new conversation. Your AI should read the workfolder files before it speaks.</p>
           <p>Start your agent in the workfolder and it reads the entry file on its own: <code>AGENTS.md</code>, or for Claude Code a one-line <code>CLAUDE.md</code> that points to it. Elsewhere, paste the room file at the top of the conversation.</p>
           <p>At the end of every session, update the room: add crystals, water the garden. The workfolder only works if it grows.</p>
+          <p>After a compaction your agent can stage proposed lines in <code>.staged/</code>; keep each one you want by moving it into a room file.</p>
           <pre><span class="accent">## Session close ritual</span>
 1. Did anything become ground truth today? → Crystallise it
 2. Did any question deepen? → Water the plant
@@ -231,6 +233,7 @@ become the wrong one?
   <div class="site-footer-inner">
     <nav class="site-footer-nav" aria-label="Footer">
       <a class="site-footer-link" href="/about.html">About</a>
+      <a class="site-footer-link" href="/download.html">Download</a>
       <a class="site-footer-link" href="/scaffold.html">Field map</a>
       <a class="site-footer-link" href="/zoku/">Contribute</a>
     </nav>
