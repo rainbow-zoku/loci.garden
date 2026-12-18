@@ -88,6 +88,11 @@ dl.facts { display: grid; grid-template-columns: max-content 1fr; gap: 10px 24px
 dl.facts dt { font: 12px/1.9 var(--font-mono); color: var(--text-2); letter-spacing: .04em; text-transform: uppercase; }
 dl.facts dd { margin: 0; }
 .links { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; }
+/* Stamps: small claims, each a link to where it is explained and where it stops. Ink only. */
+ul.stamps { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; padding: 0; }
+ul.stamps a { display: inline-flex; align-items: center; min-height: 28px; padding: 0 10px; border: 1px solid var(--border-2); border-radius: var(--radius);
+  font: 11px/1 var(--font-mono); letter-spacing: .04em; color: var(--text-2); text-decoration: none; background: var(--bg); }
+ul.stamps a:hover, ul.stamps a:focus-visible { color: var(--text); border-color: var(--text-2); }
 
 /* ── The heart: the bottom of the descent ──────────────────────────────── */
 .heart { min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 18px; padding-block: 12vh; }
