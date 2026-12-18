@@ -64,6 +64,23 @@
     }
     .step-body code { color: var(--accent); }
     .start-wrap .soul-note { margin-top: var(--sp-6); }
+    .step-body .start-done { color: var(--text); margin-top: var(--sp-5); }
+    .loci-terms { margin: 0 0 var(--sp-5); }
+    .loci-terms dt {
+      font-family: var(--hero-serif);
+      font-size: 1.05rem;
+      color: var(--text);
+      margin: var(--sp-5) 0 var(--sp-1);
+    }
+    .loci-terms dt:first-child { margin-top: 0; }
+    .loci-terms dd {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: var(--text-2);
+    }
+    .loci-note a { color: var(--accent); }
     .start-wrap .section-rule { margin: var(--sp-7) 0 var(--sp-6); }
 
     /* ── CLOSE: one primary, one secondary, quiet links ── */
@@ -130,7 +147,7 @@
     <div class="start-wrap">
 
 
-      <h2 id="steps" class="start-title">Build your workfolder.</h2>
+      <h2 id="steps" class="start-title">Simple. Sovereign.</h2>
 
       <!-- Step 1 -->
       <div class="step">
@@ -171,7 +188,7 @@ valid_until: 2027-06-30
         <div class="step-num">03</div>
         <div class="step-body">
           <h3>Seed one garden plant</h3>
-          <p>A garden plant is an open question you grow toward across sessions, not a task.</p>
+          <p>A garden plant is an open question you grow toward across sessions, not a task. Seed one, and tomorrow's session picks up the question where you left it.</p>
           <p>Keep one file per plant in a <code>garden/</code> folder next to your rooms.</p>
           <pre><span class="accent"># Plant: The Right Abstraction</span>
 **Planted:** 2026-04-28
@@ -190,8 +207,8 @@ become the wrong one?
         <div class="step-num">04</div>
         <div class="step-body">
           <h3>Run your first session</h3>
-          <p>Open a new conversation. Your AI should read the workfolder files before it speaks.</p>
           <p>Start your agent in the workfolder and it reads the entry file on its own: <code>AGENTS.md</code>, or for Claude Code a one-line <code>CLAUDE.md</code> that points to it. Elsewhere, paste the room file at the top of the conversation.</p>
+          <p>Then open a new conversation. Your AI should read the workfolder files before it speaks.</p>
           <p>At the end of every session, update the room: add crystals, water the garden. The workfolder only works if it grows.</p>
           <p>After a compaction your agent can stage proposed lines in <code>.staged/</code>; keep each one you want by moving it into a room file.</p>
           <pre><span class="accent">## Session close ritual</span>
@@ -199,6 +216,7 @@ become the wrong one?
 2. Did any question deepen? → Water the plant
 3. Did the room context change? → Update the room file
 4. What does the next session need to know? → Handover</pre>
+          <p class="start-done">That's it. Your workfolder is ready; next session, walk back in.</p>
         </div>
       </div>
 
@@ -208,6 +226,20 @@ become the wrong one?
         <p>Setup asks a few questions about your work and what you're curious about, then your AI offers names for itself, shaped by your answers. Pick one; that is who it becomes.</p>
         <p><code>soul/SOUL.md</code> holds its character and what it has learned about you. The workfolder keeps facts. The soul keeps perspective.</p>
       </div>
+
+      <!-- Why loci -->
+      <aside class="soul-note loci-note" aria-labelledby="why-loci">
+        <h3 id="why-loci">Why loci</h3>
+        <dl class="loci-terms">
+          <dt><i lang="la">locus</i></dt>
+          <dd>Latin for a place. The plural is <i lang="la">loci</i>.</dd>
+          <dt>Memory palace</dt>
+          <dd>Put each thing you want to keep in a room, then walk the rooms to find it again. Cicero traces it to Simonides, who named the guests of a fallen banquet hall by where each had sat.</dd>
+          <dt><i lang="la">Genius loci</i></dt>
+          <dd>The spirit of a place: its own character, what it brings out in whoever works there. The Romans held that no place is without one. Béla Hamvas wrote of the geniuses of Hungarian places in <i lang="hu">Az öt géniusz</i> (1959).</dd>
+        </dl>
+        <p>loci is both. Rooms that hold what you know, and a place whose character your AI comes to know. <a href="seed/helyszellem.html">The long version →</a></p>
+      </aside>
 
       <hr class="section-rule">
 
