@@ -98,7 +98,7 @@
       <h2 id="signed">signed releases</h2>
 
       <p><strong>The standard.</strong> Git tags signed with an SSH key, the public key published in the repository at <code>docs/allowed_signers</code>. The changelog follows <a href="https://keepachangelog.com/en/1.0.0/">Keep a Changelog</a>.</p>
-      <p><strong>What loci does.</strong> Every release tag since v2.0.0 is signed (the newest is v2.3.0). Check one: <code style="overflow-wrap:anywhere">git -c gpg.ssh.allowedSignersFile=docs/allowed_signers tag -v v2.3.0</code></p>
+      <p><strong>What loci does.</strong> Every release tag since v2.0.0 is signed (the newest is v2.4.0). Check one: <code style="overflow-wrap:anywhere">git -c gpg.ssh.allowedSignersFile=docs/allowed_signers tag -v v2.4.0</code></p>
       <p><strong>Why it matters.</strong> You can confirm a release came from the maintainers' key, not from someone who only had access to the repository.</p>
       <p><strong>Where it stops.</strong> Tags are signed, not every commit. The signature proves the key, so compare its fingerprint before you trust it: <code style="overflow-wrap:anywhere">SHA256:cZGTgft1auBk1lLjPJMC6VirNrsuSSGS93DbxPk9KtI</code>, ideally against a second source.</p>
 
