@@ -811,30 +811,8 @@ nav.article-toc {
 
 .start-wrap {
   max-width: 640px;
-  /* Pull up 300px into the banner so GARDEN is visible at step-01 level */
-  margin: -300px auto 0;
-  padding: 0 1.5rem 5rem;
-  position: relative;
-  z-index: 3;
-}
-
-.start-wrap h1 {
-  font-family: var(--serif);
-  font-size: 1.6rem;
-  font-weight: normal;
-  color: var(--text);
-  margin: 0 0 0.5rem;
-  letter-spacing: -0.02em;
-  text-shadow: 0 0 40px var(--bg), 0 0 80px var(--bg);
-}
-
-.start-wrap .lead {
-  font-family: var(--serif);
-  font-size: 1rem;
-  color: var(--text-dim);
-  margin: 0 0 2.5rem;
-  line-height: 1.65;
-  text-shadow: 0 0 30px var(--bg);
+  margin: 0 auto;
+  padding: 0 var(--sp-5) 5rem;
 }
 
 .soul-note {
@@ -1354,77 +1332,13 @@ nav.article-toc {
 
 
 
-/* ── Page banner (start.html room illustration) ─────────────────────────── */
-
-.page-banner-section {
-  width: 100%;
-  padding: 2.5rem 0.75rem 0;
-}
-
-.page-banner-wrap {
-  /* Matches nav-container max-width */
-  width: min(800px, 100%);
-  margin: 0 auto;
-  height: 1000px;
-  overflow: hidden;
-  position: relative;
-}
-
-/* Bottom fade to bg — gentle so GARDEN stays visible */
-.page-banner-wrap::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to bottom,
-    transparent 73%,
-    var(--bg) 96%
-  );
-  pointer-events: none;
-  z-index: 2;
-}
-
-.page-banner-img {
-  /* 720px wide → natural height 960px.
-     RESEARCH ~576px (60%), GARDEN ~816px (85%) — both in the 1000px frame.
-     Radial mask: focuses on lit palace rooms, dims stone exterior/negative space,
-     and fades left+right edges smoothly — no hard cuts. */
-  position: absolute;
-  left: 50%;
-  top: 0;
-  transform: translateX(-50%);
-  width: 720px;
-  height: auto;
-  display: block;
-  filter: contrast(1.0) saturate(0.82) brightness(0.88);
-  -webkit-mask-image: radial-gradient(
-    ellipse 78% 80% at 50% 32%,
-    black 18%,
-    rgba(0,0,0,0.9) 40%,
-    rgba(0,0,0,0.45) 62%,
-    transparent 80%
-  );
-  mask-image: radial-gradient(
-    ellipse 78% 80% at 50% 32%,
-    black 18%,
-    rgba(0,0,0,0.9) 40%,
-    rgba(0,0,0,0.45) 62%,
-    transparent 80%
-  );
-}
-
 @media (max-width: 700px) {
-  .page-banner-wrap { height: 640px; }
-  .page-banner-img  { width: 92%; position: static; transform: none; margin: 0 auto; display: block; }
   .about-banner-img { width: 88%; }
 }
 
 /* ── Mobile optimisation ─────────────────────────────────────────────────── */
 
-/* Reduce start-wrap negative pull-up on mobile so GARDEN still shows
-   but content doesn't overlap too aggressively with image */
 @media (max-width: 640px) {
-  .start-wrap { margin-top: -160px; }
   .about-with-banner { margin-top: -100px; }
   .step { gap: 1rem; }
   .about-wrap, .seed-wrap { padding: 3rem 1rem 4rem; }
@@ -1433,11 +1347,7 @@ nav.article-toc {
 
 /* Small mobile — 480px and below */
 @media (max-width: 480px) {
-  /* Banner pull-up: gentler at small sizes */
-  .start-wrap { margin-top: -100px; }
   .about-with-banner { margin-top: -60px; }
-  .start-wrap h1 { font-size: 1.3rem; }
-  .page-banner-section { padding-top: calc(var(--nav-height) + 0.5rem); }
 
   /* Spacing */
   .concepts { padding: 0 1rem; gap: 1rem; }
