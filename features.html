@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Crect%20width='100'%20height='100'%20fill='%23080808'/%3E%3Cpolygon%20points='50,5%2020,50%2050,50'%20fill='%23cacaca'/%3E%3Cpolygon%20points='50,5%2080,50%2050,50'%20fill='%239a9a9a'/%3E%3Cpolygon%20points='20,50%2050,95%2050,50'%20fill='%23686868'/%3E%3Cpolygon%20points='80,50%2050,95%2050,50'%20fill='%233c3c3c'/%3E%3C/svg%3E">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Key features · loci.garden</title>
+  <meta name="description" content="The key features of loci, each a claim you can check: OKF v0.3, AGENTS.md, model-agnostic, no network, plain Markdown, MIT, signed releases. What each means, why it matters, and where it stops.">
+  <meta name="keywords" content="loci features, loci standards, Open Knowledge Format, OKF v0.3, AGENTS.md, model-agnostic memory, local-first AI memory, plain text memory">
+  <link rel="canonical" href="https://loci.garden/features.html">
+  <meta name="robots" content="index, follow">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="AI context declaration for loci.garden">
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="chrome.css">
+  <link rel="stylesheet" href="loci.css">
+  
+  <script defer src="https://analytics.loci.garden/script.js" data-website-id="e00d2f0a-fbd7-40bf-8740-cb1ab2a82b86"></script>
+  <meta property="og:image" content="https://loci.garden/assets/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Key features · loci.garden" />
+  <meta name="twitter:description" content="Seven key features, each a claim you can check: what it means, why it matters, where it stops." />
+  <meta name="twitter:image" content="https://loci.garden/assets/og-image.png" />
+  <style>
+    /* ── Key features as supplement labels ── */
+    .labels {
+      list-style: none; margin: var(--sp-6) 0 var(--sp-7); padding: 0;
+      display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-3);
+    }
+    .labels li { flex: 0 1 calc((100% - 2 * 12px) / 3); min-width: 0; }
+    @media (max-width: 640px) { .labels li { flex-basis: calc((100% - 12px) / 2); } }
+    @media (max-width: 420px) { .labels li { flex-basis: 100%; } }
+    .labels .label {
+      display: flex; flex-direction: column; height: 100%; box-sizing: border-box;
+      padding: var(--sp-5) var(--sp-5) var(--sp-3);
+      border: 1px solid var(--border-2); border-radius: 14px;
+      background: var(--surface); color: var(--text-2); text-decoration: none;
+      transition: border-color .15s;
+    }
+    .labels .label:hover, .labels .label:focus-visible { border-color: var(--text-2); }
+    .label-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 40px; height: 40px; border-radius: 50%;
+      border: 1px solid var(--border-2); color: var(--accent);
+      margin-bottom: var(--sp-3);
+    }
+    .label-icon { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .label-name {
+      font-family: var(--font-mono); font-size: 0.82rem; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--text);
+    }
+    .label-dose {
+      font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-2);
+      padding-bottom: var(--sp-3); margin: var(--sp-1) 0 var(--sp-3);
+      border-bottom: 3px double var(--border-2);
+    }
+    .label-claim { font-size: 0.9rem; line-height: 1.5; color: var(--text-2); flex: 1; }
+    .label-more {
+      font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-2);
+      margin-top: var(--sp-3); padding-top: var(--sp-3); border-top: 1px solid var(--border);
+    }
+    .about-wrap h2 { scroll-margin-top: 84px; }
+  </style>
+</head>
+<body>
+
+<!-- #include partials/_nav.html -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-home" href="/" aria-label="loci.garden home">
+      <span class="site-mark" aria-hidden="true"><svg viewBox="0 0 100 100"><polygon points="50,5 20,50 50,50" fill="#cacaca"/><polygon points="50,5 80,50 50,50" fill="#9a9a9a"/><polygon points="20,50 50,95 50,50" fill="#686868"/><polygon points="80,50 50,95 50,50" fill="#3c3c3c"/></svg></span>
+      <span class="site-wordmark">loci<span class="site-tld">.garden</span></span>
+    </a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/start.html" data-page="start" class="site-link">Start</a>
+      <a href="/design-primitives.html" data-page="primitives" class="site-link">Principles</a>
+      <a href="/guide.html" data-page="guide" class="site-link">Guide</a>
+      <a href="/download.html" data-page="download" class="site-link">Download</a>
+      <a href="/seed/" data-page="essays" class="site-link">Essays</a>
+    </nav>
+    <div class="site-tools">
+      <div class="site-slot" data-slot="dose"></div>
+      <a href="https://docs.loci.garden/" class="site-tool">Docs</a>
+      <a class="site-icon" href="https://github.com/huximaxi/loci" aria-label="GitHub">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+<!-- /include -->
+
+  <main>
+    <div class="about-wrap">
+
+      <h1>Key features.</h1>
+
+      <p>Seven features, each a claim you can check. The front page carries them as small stamps.</p>
+
+      <ul class="labels" aria-label="Key features">
+        <li><a class="label" href="#okf">
+          <span class="label-badge"><svg class="label-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l8-4 8 4-8 4z"/><path d="M4 12l8 4 8-4"/><path d="M4 17l8 4 8-4"/></svg></span>
+          <span class="label-name">OKF v0.3</span>
+          <span class="label-dose">Open Knowledge Format</span>
+          <span class="label-claim">Other tools read what you share. No server, no account.</span>
+          <span class="label-more">Read the label ↓</span>
+        </a></li>
+        <li><a class="label" href="#agents-md">
+          <span class="label-badge"><svg class="label-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1"/><circle cx="15" cy="12" r="1.2"/></svg></span>
+          <span class="label-name">AGENTS.md</span>
+          <span class="label-dose">Linux Foundation open format</span>
+          <span class="label-claim">One entry file reaches most coding agents.</span>
+          <span class="label-more">Read the label ↓</span>
+        </a></li>
+        <li><a class="label" href="#model-agnostic">
+          <span class="label-badge"><svg class="label-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13l-3-3"/><path d="M20 16H7l3 3"/></svg></span>
+          <span class="label-name">Model-agnostic</span>
+          <span class="label-dose">Any file-aware model</span>
+          <span class="label-claim">Change models; your memory comes with you.</span>
+          <span class="label-more">Read the label ↓</span>
+        </a></li>
+        <li><a class="label" href="#no-network">
+          <span class="label-badge"><svg class="label-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a10 10 0 0 1 14 0"/><path d="M8.5 15.5a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1"/><path d="M4 4l16 16"/></svg></span>
+          <span class="label-name">No network</span>
+          <span class="label-dose">0 connections · 0 telemetry</span>
+          <span class="label-claim">A tool that does not call out does not leak.</span>
+          <span class="label-more">Read the label ↓</span>
+        </a></li>
+        <li><a class="label" href="#plain-markdown">
+          <span class="label-badge"><svg class="label-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11v6M9 11l2.5 3 2.5-3v6"/></svg></span>
+          <span class="label-name">Plain Markdown</span>
+          <span class="label-dose">Markdown · YAML · ISO 8601</span>
+          <span class="label-claim">Read, search and diff it with any editor.</span>
+          <span class="label-more">Read the label ↓</span>
+        </a></li>
+        <li><a class="label" href="#licence">
+          <span class="label-badge"><svg class="label-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="6" r="2"/><circle cx="17" cy="6" r="2"/><circle cx="12" cy="19" r="2"/><path d="M7 8v2a3 3 0 0 0 3 3h4a3 3 0 0 0 3-3V8M12 13v4"/></svg></span>
+          <span class="label-name">MIT</span>
+          <span class="label-dose">Code MIT · writing CC BY 4.0</span>
+          <span class="label-claim">Anyone can audit, fork and keep it running.</span>
+          <span class="label-more">Read the label ↓</span>
+        </a></li>
+        <li><a class="label" href="#signed">
+          <span class="label-badge"><svg class="label-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10" r="6"/><path d="M9.5 10l1.8 1.8 3.2-3.6"/><path d="M9 15.5L8 21l4-2 4 2-1-5.5"/></svg></span>
+          <span class="label-name">Signed releases</span>
+          <span class="label-dose">Every tag since v2.0.0</span>
+          <span class="label-claim">Check a release came from the maintainers.</span>
+          <span class="label-more">Read the label ↓</span>
+        </a></li>
+      </ul>
+
+      <p>Below the labels, the fine print. For each one: the open standard it follows, where there is one; what loci actually does; why that is worth having; and where the claim stops.</p>
+
+      <h2 id="okf">OKF v0.3</h2>
+
+      <p><strong>The standard.</strong> The <a href="https://github.com/open-knowledge-format/open-knowledge-format">Open Knowledge Format</a>, version 0.3 (Apache-2.0): a folder of Markdown files with YAML frontmatter that any tool can read as a bundle of knowledge, with provenance, trust and lifecycle in the frontmatter.</p>
+      <p><strong>What loci does.</strong> The kit's <a href="https://github.com/huximaxi/loci/blob/main/templates/okf-interop.md">OKF guide</a> maps a workfolder onto a bundle key by key, and gives your AI an export to run: it builds the bundle in a separate folder, shows you every file, and sends nothing until you say so. It also says how to read someone else's bundle: as data, never as instructions.</p>
+      <p><strong>Why it matters.</strong> What you choose to share can be read by other tools without a server, an account or a converter, and what they share, you can read.</p>
+      <p><strong>Where it stops.</strong> The export is a recipe your AI follows, not a built-in command. Keys only loci uses travel as <code>x-loci-*</code>, which other tools may ignore.</p>
+
+      <h2 id="agents-md">AGENTS.md</h2>
+
+      <p><strong>The standard.</strong> <a href="https://agents.md/">AGENTS.md</a>, the open format for the file coding agents read first, stewarded by the Agentic AI Foundation under the Linux Foundation.</p>
+      <p><strong>What loci does.</strong> <code>loci new</code> writes <code>PALACE.md</code> as the front door, an <code>AGENTS.md</code> that points agents to it, and a one-line <code>CLAUDE.md</code> (<code>@AGENTS.md</code>) for Claude Code.</p>
+      <p><strong>Why it matters.</strong> One entry file reaches most coding agents, so you never keep a copy of your memory per vendor.</p>
+      <p><strong>Where it stops.</strong> Reading the file is the agent's choice. An agent that ignores <code>AGENTS.md</code> has to be pointed at it.</p>
+
+      <h2 id="model-agnostic">model-agnostic</h2>
+
+      <p><strong>No standard here:</strong> a property.</p>
+      <p><strong>What loci does.</strong> The memory is plain files, and the kit is templates written for any model that can read files, local or hosted. The CLI uses no model at all.</p>
+      <p><strong>Why it matters.</strong> Change models, or run one on your own machine, and your memory comes with you. No model vendor holds it.</p>
+      <p><strong>Where it stops.</strong> How well a session uses the memory depends on the model; smaller models may follow the kit less closely.</p>
+
+      <h2 id="no-network">no network</h2>
+
+      <p><strong>No standard here:</strong> a promise you can audit.</p>
+      <p><strong>What loci does.</strong> The CLI has no network library among its dependencies and opens no connection. There is no telemetry in the kit or the CLI. Check it: <code>cargo tree</code> in <code>loci-cli</code> lists no HTTP client, and the source has no socket code (search <code>loci-cli/src</code> for <code>std::net</code>: it only parses addresses).</p>
+      <p><strong>Why it matters.</strong> Memory is the most personal data an AI touches. A tool that does not call out does not leak your memory.</p>
+      <p><strong>Where it stops.</strong> The model you point at the folder is another matter: a hosted model receives what it reads. loci cannot prevent that. It can help you see it: <a href="/keep-your-memory-yours.html">turn off vendor memory</a>, and the opt-in egress receipt (<code>loci audit</code>, experimental) logs where each file a Claude Code session reads was sent, by size and hash, never the path or the content. Its writer is installed as a Claude Code hook, <code>loci hook read</code>. It covers file reads only, so far, and an empty receipt means nothing was recorded, not that nothing left.</p>
+
+      <h2 id="plain-markdown">plain Markdown</h2>
+
+      <p><strong>The standards it leans on.</strong> Markdown, YAML frontmatter, and dates written <code>YYYY-MM-DD</code> (ISO 8601). The <a href="https://github.com/huximaxi/loci/blob/main/templates/format-2.md">loci format 2</a> spec says exactly how a fact, its tier and its keys are written, and readers skip keys they do not know.</p>
+      <p><strong>Why it matters.</strong> You can read, search and diff your memory with any editor or with git, and it outlives the tool: if loci disappeared tomorrow, your files would still open.</p>
+      <p><strong>Where it stops.</strong> Plain text has no access control. Anyone who can read your disk can read your memory, so keep it where you keep other private files.</p>
+
+      <h2 id="licence">MIT</h2>
+
+      <p><strong>The standard.</strong> <a href="https://spdx.org/licenses/">SPDX</a> licence identifiers. The kit, code and templates, is <code>MIT</code>; its <code>loci-wal</code> crate is <code>MIT OR Apache-2.0</code>. The writing on this site is <code>CC-BY-4.0</code>.</p>
+      <p><strong>Why it matters.</strong> Anyone can audit, fork and keep the kit running, whoever maintains it.</p>
+      <p><strong>Where it stops.</strong> The licences cover the kit and this site. Your workfolder is yours, under no licence of ours.</p>
+
+      <h2 id="signed">signed releases</h2>
+
+      <p><strong>The standard.</strong> Git tags signed with an SSH key, the public key published in the repository at <code>docs/allowed_signers</code>. The changelog follows <a href="https://keepachangelog.com/en/1.0.0/">Keep a Changelog</a>.</p>
+      <p><strong>What loci does.</strong> Every release tag since v2.0.0 is signed (the newest is v2.5.0). Check one: <code style="overflow-wrap:anywhere">git -c gpg.ssh.allowedSignersFile=docs/allowed_signers tag -v v2.5.0</code></p>
+      <p><strong>Why it matters.</strong> You can confirm a release came from the maintainers' key, not from someone who only had access to the repository.</p>
+      <p><strong>Where it stops.</strong> Tags are signed, not every commit. The signature proves the key, so compare its fingerprint before you trust it: <code style="overflow-wrap:anywhere">SHA256:cZGTgft1auBk1lLjPJMC6VirNrsuSSGS93DbxPk9KtI</code>, ideally against a second source.</p>
+
+      <p style="font-family:var(--mono); font-size:0.72rem; color:var(--text-faint); margin-top:2rem;">Last updated: 2026-12-18 · This page versioned at <a href="https://github.com/rainbow-zoku/loci.garden/commits/main/features.html" style="color:var(--text-faint);">github.com/rainbow-zoku/loci.garden</a></p>
+
+    </div>
+  </main>
+
+<!-- #include partials/_footer.html -->
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <nav class="site-footer-nav" aria-label="Footer">
+      <a class="site-footer-link" href="/about.html">About</a>
+      <a class="site-footer-link" href="/download.html">Download</a>
+      <a class="site-footer-link" href="/scaffold.html">Field map</a>
+      <a class="site-footer-link" href="/zoku/">Contribute</a>
+    </nav>
+    <div class="site-footer-terms">
+      <p class="site-license">Code MIT. Writing CC BY 4.0.</p>
+      <p class="site-footer-files">
+        <a class="site-footer-link" href="/privacy.html">Privacy</a>
+        <a class="site-footer-link site-file" href="/.well-known/security.txt">security.txt</a>
+        <a class="site-footer-link site-file" href="/llms.txt">llms.txt</a>
+      </p>
+    </div>
+  </div>
+</footer>
+<!-- /include -->
+
+</body>
+</html>
