@@ -9,7 +9,7 @@
 **Website**: https://loci.garden
 **GitHub**: https://github.com/huximaxi/loci
 **Palace methodology version**: loci-core 2.0 stable (2.1-candidate in this release)
-**Kit release**: v2.2.0 (28dc943). The files below are copied from the kit repo at that release; the repo is the source of truth.
+**Kit release**: v2.4.0 (8e90f6c). The files below are copied from the kit repo at that release; the repo is the source of truth.
 
 ---
 
@@ -41,7 +41,7 @@ AI reads and writes like a small local database. It ships as a kit of plain-text
 any file-aware AI can run. What you settle once stays settled, in files you can read, move
 or delete. Local-first. No cloud, no accounts, no lock-in.
 
-The CLI in this repo (v2.2.0) is an optional door into the workfolder. You do not need it
+The CLI in this repo (v2.4.0) is an optional door into the workfolder. You do not need it
 to start.
 
 ## Start in plain markdown (the door)
@@ -69,7 +69,7 @@ Seven feature sets, all shipped as plain-text templates.
 - **Identity & Personas.** A companion that is someone, who knows who you are. A soul file, a peer card, named personas.
 - **The Garden.** Ideas cultivated, not just stored. One file per idea, a health pass, seed-to-crystal graduation.
 - **Continuity & Synthesis.** No session starts cold. Handovers, a synthesis pass that proposes, scheduled housekeeping.
-- **Trust & Governance.** You decide what changes and what goes out. A named review gate, foreign-process quarantine, confirm-against-disk, and a read-only structural audit. The gate is a rule your AI reads, not a lock. loci itself sends nothing anywhere; the AI you run sees what it reads, so pick a local model when nothing may leave.
+- **Trust & Governance.** Two jobs, kept apart: a gate decides what may change or go out; checks decide whether it is right. The gate is a named review rule, with foreign-process quarantine at the door. The checks are confirm-against-disk and a read-only structural audit, plus `loci check` and `loci verify-cite` (experimental) if you run the CLI. Passing the gate never counts as passing the checks. The gate is a rule your AI reads, not a lock. loci itself sends nothing anywhere; the AI you run sees what it reads, so pick a local model when nothing may leave.
 - **Interop & Evolution.** Works across every tool, federates to no one. Reads memory left by other tools as data behind a gate, exports typed artifacts.
 
 The full map, with the templates behind each set, lives in
@@ -97,9 +97,9 @@ Two ways, and the door is the first. The workfolder is the same underneath both.
 | Run mode | What it is |
 |---|---|
 | **Plain markdown** | The door. Clone `templates/`, point any file-aware AI at `PALACE.md`. No build. |
-| **CLI** | [`loci-cli/`](loci-cli/) (v2.2.0, optional). A small Rust binary that reads your workfolder from the terminal: `loci status`, `loci crystals`, `loci read`, `loci handover`, `loci check`, `loci tokens`, `loci rain`, `loci recall` (experimental), `loci verify-cite` (experimental), `loci init`. Mostly reads (`new` and `init` write); it never starts an agent. No network. No inference. See [loci-cli/README.md](loci-cli/README.md). |
+| **CLI** | [`loci-cli/`](loci-cli/) (v2.4.0, optional). A small Rust binary that reads your workfolder from the terminal: `loci status`, `loci crystals`, `loci read`, `loci handover`, `loci check`, `loci tokens`, `loci rain`, `loci recall` (experimental), `loci verify-cite` (experimental), `loci init`. Mostly reads (`new` and `init` write); it never starts an agent. No network. No inference. See [loci-cli/README.md](loci-cli/README.md). |
 
-One version line: the CLI, the templates kit and the methodology share the major version 2 (this release is `2.2.0`; `loci --version` also prints the format it reads, loci format 2). The methodology version and full changelog: [PALACE-METHODOLOGY.md](PALACE-METHODOLOGY.md).
+One version line: the CLI, the templates kit and the methodology share the major version 2 (this release is `2.4.0`; `loci --version` also prints the format it reads, loci format 2). The methodology version and full changelog: [PALACE-METHODOLOGY.md](PALACE-METHODOLOGY.md).
 
 ## Discoveries
 
@@ -149,6 +149,13 @@ adversary, operator, designer) instead of named personas, and the setup docs spe
 not one vendor. `loci check` gains `budget.entry`: an entry file an agent reads every session stays
 under 200 lines. Candidate until it has run on real workfolders.
 
+**The agent that acts does not grade itself.** A new candidate skill, `templates/skills/monitor.md`,
+puts a cold rules check between a proposed act and its effect. *Verify before done* becomes a
+done-test: yes/no criteria with evidence, checked by a pass that did not do the work, at named
+checkpoints written as observable states. The orchestration rule gains its condition: extra agents
+help when their jobs differ, not when they multiply. Grounded in Webb, Mondal & Momennejad,
+Nature Communications 16, 8633 (2025), https://doi.org/10.1038/s41467-025-63804-5.
+
 ---
 
 ## v2.0 · stable 2026-12-12 (candidate from 2026-11-25)
@@ -158,8 +165,8 @@ Graduated after a clean seven-day soak of `2.0.0-rc.2` and a `loci check` run on
 **One version line.** The methodology, the templates kit and the CLI now share one
 number. The methodology spent 1.0 to 1.6 on its own; the frozen crystal format
 (`templates/format-2.md`) changes how 1.x files are counted and read (legacy forms still read), so 2.0 says so. No methodology rule
-changed in this section: the number moved, the text did not. `stable` stays at 1.2
-until 2.0 has been used against a real workfolder and nothing was walked back.
+changed in this section: the number moved, the text did not. 2.0 is `stable`: it graduated
+on 2026-12-12, after use against a real workfolder with nothing walked back.
 The anchor field is still named `loci-core version`: it names this methodology
 line, and the update checker parses it.
 
@@ -402,6 +409,140 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ---
 
 ## [Unreleased]
+
+## [v2.4.0] - 2026-12-17
+
+A gate that asks before trusted memory changes, and the egress receipt's first host writer. The
+methodology anchor is unchanged (`2.1-candidate`, stable `2.0`), and so is `loci-wal` (0.2.0).
+
+### Added
+- `loci hook read` (experimental, opt-in): the egress receipt's first writer. Installed as a Claude
+  Code hook (`templates/hooks/claude-code/receipt.json`, two settings entries to add and to delete),
+  it writes one frame per file per session when the host reads a workfolder file into a model's
+  context: the class and the host the model runs on, from the host's model route, and the file's
+  hash and size in the local log. Never the path, never the content. It never blocks the read: a
+  failed write, or a missing `loci`, leaves a line in `egress.degraded` for `loci audit` to report.
+- `loci hook gate` (experimental): a governance gate for an agent host's opt-in PreToolUse hook.
+  Before a file tool writes, it answers "ask" when the write would change the entry file, the local
+  map, an anchor or a ◆ crystal, or raise a crystal's tier, so you approve it in the host's own
+  prompt. It only ever adds "ask", never "allow"; it reads the proposed text in memory and logs
+  only the kind and the path. Links, `..` and nested workfolders are resolved before it judges.
+  It covers the file tools, not the shell.
+- `gated:` in a root marker's frontmatter: files of your own for `loci hook gate` to ask about
+  (`people/*.md`, `contracts/**`), paths from the workfolder root with `*`, `?` and `**`. It only
+  adds: there is no negation, and the default kinds cannot be quieted. Every enclosing
+  workfolder's list counts, so a nested workfolder cannot quiet the one around it. Lists too long
+  to read within the gate's budget are asked about rather than read as empty, so they cannot run
+  the hook past the host's time limit.
+- `loci hook gate` asks before a file tool writes a file named exactly `WORKFOLDER.md` or
+  `PALACE.md` below a workfolder's root, since that file makes its folder a workfolder of its own.
+- `loci hook start` names a latest handover that records no decisions: its decisions section
+  is missing or still the template's placeholder. `None.` counts as recorded, so a quiet session
+  is not nagged. Said once per handover, then weekly, and not while the unclosed line applies.
+- `gated.pattern` (`warn`) in `loci check`: a `gated:` pattern the gate cannot read, so it asks
+  about nothing, including shapes that look like a list but are not one (`a, b` without
+  brackets, `-a` without a space, an indented key, an unclosed quote).
+
+### Changed
+- The README's egress receipt section states what the receipt covers now that a writer ships, and
+  what it does not. The old "one frame per outbound call" wording predated the per-file hook.
+- `loci hook start` names every session that ended here without a handover in the last 14 days,
+  not only the newest, and only when its transcript grew by at least 150 KB over the run judged (a
+  new session counts from 0, a resume from the size it was resumed at), so a long session resumed
+  for a short chat needs no close. A handover accounts for one session: nine ends and two
+  handovers name seven. A session is judged once, at its latest end in any workfolder, and
+  measured from where it began. Several are said on one line, with the date for another day. On
+  the first start after upgrading, sessions 2.3 never named may be named once. The decisions line
+  now waits only while an unclosed session ended after the latest handover.
+- `loci hook start` says sessions ending within seconds of each other (an app closing them) as one
+  shutdown, not as that many separate ends.
+- `loci hook start` reads the lifecycle log in one pass, so a start costs the same however many
+  lines it holds: on a 16 MB log, under a second where it took tens of seconds.
+
+### Fixed
+- A time `loci hook` prints comes only from a log line's `epoch`, never its `ts` text: a crafted
+  `ts` could put text of its own into the start nudge the model reads. A line dated more than an
+  hour ahead is ignored, so it cannot silence a nudge.
+- `loci hook start` no longer calls a session open on a workfolder when it ended inside a nested
+  one, and an end and a resume in the same second no longer read as ended.
+- A workfolder kept inside another one is its own. A folder below the root holding a file named
+  exactly `WORKFOLDER.md` or `PALACE.md` and a room (a copied kit and its test fixtures, a seed, a
+  workfolder kept for reference) is not a room of the outer one, and no command that walks the outer
+  workfolder reads into it (a link into it is still followed like any link): `check` (with
+  `--injection`), `status`, `crystals`, `read`, `handover`, `recall`, `verify-cite` and the `hook
+  start` lines. Before, a copy of the loci repo inside a workfolder brought its deliberately broken
+  check fixtures into the outer workfolder's check; now none of them do (the injection examples in
+  `templates/quarantine-fixtures.md` are a template, and still read). The workfolder's own `rooms/`
+  or `_palace/` is never one, so the legacy layout reads as before; a note called `palace.md` stays
+  a note, and a folder with a stray marker but no room is read as before. `CLAUDE.md` or `AGENTS.md`
+  alone does not make one (they are room files too), so a kit whose only marker is `CLAUDE.md` is
+  still read as part of the outer workfolder (two of the repo's format fixtures are such, so
+  `status` still counts them). `recall --root` over a plain folder still reads all of it. Which
+  folder is a workfolder is decided as before, and the governance gate keeps its own reading of a
+  nested workfolder (see CONTRACT). `status` keeps its keys; a workfolder holding a nested one
+  reports smaller counts.
+
+## [v2.3.0] - 2026-12-13
+
+Session hooks that nudge, and a writer for the egress receipt. The methodology anchor is unchanged
+(`2.1-candidate`, stable `2.0`); `loci-wal` moves to 0.2.0 for its new public API.
+
+### Added
+- `loci hook <start|compact|end>` (experimental): session nudges for an agent host's opt-in hooks.
+  On start it says when another session is still open on this workfolder, or when the last one
+  ended with no handover written during it, or what is due for review (past `valid_until`, a stale
+  anchor, a name clash, an entry file over budget: `loci check`'s rules, as counts). The review line
+  speaks only when the set of findings changes, or weekly while it stands; promoting, extending or
+  composting stays the person's call. It also says when a synthesis pass is due: five substantial
+  sessions here since the newest synthesis file (`synthesis/`, or a dated `*-synthesis.md`), once
+  per synthesis and then weekly; the pass itself still only proposes. Before compaction it says the session will survive only as a
+  summary. It appends one metadata line per event to `~/.loci/sessions/lifecycle.jsonl` (session
+  id, workfolder, event, the host's reason word, transcript size; never transcript text), created
+  owner-only and never written through a link. Outside a workfolder it is silent, and a failure
+  exits 1, never 2. It never writes the workfolder and never closes or retires anything. The
+  unclosed line is said once per ended session, then weekly, like the review line; a log past
+  16 MB is read from its newest 16 MB instead of going quiet.
+  `--host claude-code` prints Claude Code's hook JSON. `session-close.md` shows the opt-in snippet.
+- `loci wal record` (experimental): the receipt has a writer again. An agent host's hook calls it
+  when workfolder content enters a model's context; it appends one hash-chained frame to the log
+  `loci audit` reads. The payload comes on stdin and is hashed, never kept. Flag values that reach
+  the log are held to a small charset, so model text cannot ride in as anything but a name. A
+  failed record leaves a line in `egress.degraded` and exits non-zero; `LOCI_WAL_DISABLED` records
+  nothing and stamps `egress.disabled`. A new log is created owner-only, and the log and its
+  markers are never written through a link. Nothing installs a hook yet: that is opt-in and comes
+  separately.
+- `loci-wal`: `Frame::hash_payload_reader` (a streamed payload hash). `Wal::append` refuses a link
+  at the log path and waits at most 5 seconds for another writer's lock (`Wal::with_lock_wait`),
+  failing with an error instead of hanging.
+- `templates/skills/monitor.md` (candidate): a cold rules check between a proposed act and its
+  effect; the checker sees only the rules list and the act. `CLAUDE-master.md` gains a done-test
+  (yes/no criteria with evidence, checked by a pass that did not do the work) and checkpoints
+  written as observable states.
+- `loci audit` names the writers it saw in the window (from each frame's event type, with a count
+  and first and last time) and says what no writer covers. With no frame in the window it names
+  none and keeps the note that an empty receipt is not evidence; that note now applies to an empty
+  window too, not only an empty log, and the empty window still shows the chain state. Writers
+  are named by the frames, not authenticated. `--json` gains `writers` and `not_covered`.
+
+### Changed
+- `loci audit --since` takes a date or an RFC 3339 time and refuses anything else (exit 3); an
+  offset is moved to UTC. It used to compare whatever it was given as text, so `--since yesterday`
+  silently emptied the window.
+- Trust & Governance names two jobs apart, in the README, `features.yaml` and `set-a-gate.md`: a
+  gate decides what may change; checks decide whether it is right.
+- `tutorials/keep-your-memory-yours.md` gains step 5, share summaries, not streams.
+
+### Fixed
+- `loci audit` prints host names from the log, and the stamps from its `egress.disabled` and
+  `egress.degraded` markers, with control characters escaped: a log may come from anywhere, and
+  a crafted marker could recolour or hide the INCOMPLETE warning.
+- `AGENT-SETUP.md` repo map lists `roles` under `templates/` (the folder is `templates/roles/` since 2.1.0).
+- `FIRST-SESSION.md` and `SETUP-GUIDE.md` say again what a rename had blurred: the templates and
+  file names still say "palace" (`PALACE.md`, `_PALACE_CONTEXT.md`); the prose word is "workfolder".
+- `PALACE-METHODOLOGY.md`: the v2.0 section states 2.0 is stable (graduated 2026-12-12), matching
+  the anchor, instead of saying `stable` stays at 1.2.
+- `templates/roles/adversary.md` lists Monitor as a standing reflex; the Trust & Governance copy
+  names `loci check` and `loci verify-cite` as CLI checks, since the CLI is optional.
 
 ## [v2.2.0] - 2026-12-12
 
@@ -787,7 +928,8 @@ First public beta of the loci CLI and template kit.
 > ceremony: paste the block in `templates/first-session-protocol.md` into a workfolder that holds
 > the loci kit (handed to you, or downloaded yourself; the agent downloads nothing), or point
 > an agent that can read this repo at `AGENT-SETUP.md`. This card is the everyday opener for the
-> sessions after that. The templates and file names still call the workfolder the workfolder.
+> sessions after that. The templates and file names still say "palace" (`PALACE.md`,
+> `_PALACE_CONTEXT.md`); the prose word is "workfolder".
 
 ---
 
@@ -904,11 +1046,11 @@ Think of your working relationship with your AI like a building.
 - **Rooms** are different areas of work (e.g. "Writing Room", "Work Room", "Ideas Room")
 - **Your AI** is a named collaborator who lives inside the workfolder, not a generic assistant, but someone with a character, opinions, and memory of your work
 
-The workfolder lives on your computer. Your agent reads it at the start of each session and picks up right where you left off. The templates and file names still call it the workfolder.
+The workfolder lives on your computer. Your agent reads it at the start of each session and picks up right where you left off. The templates and file names still say "palace" (`PALACE.md`, `_PALACE_CONTEXT.md`); the prose word is "workfolder".
 
 ---
 
-## The 5 core files
+## The 6 core files
 
 | File | What it is | How often you touch it |
 |---|---|---|
@@ -939,6 +1081,10 @@ What the loci CLI recognises:
 ---
 
 ## Step 1: Copy the templates
+
+**CLI or by hand.** If you have the loci CLI, run `loci new <folder>` on an empty folder: it writes
+the starter files, the Step 5 pointer included, so skip to Step 2 and fill in its `PALACE.md` and
+`soul/SOUL.md` instead of copying the templates. Without the CLI, set up by hand from here.
 
 In the `templates/` folder you'll find ready-to-fill versions of all these files:
 
@@ -1472,7 +1618,7 @@ loci/
   FIRST-SESSION.md       ← quickstart card (for after setup)
   SETUP-GUIDE.md         ← manual setup reference
   PALACE-METHODOLOGY.md  ← the methodology version and full changelog
-  templates/             ← the kit: soul, rooms, crystals, garden, handovers, personas, skills
+  templates/             ← the kit: soul, rooms, crystals, garden, handovers, roles, skills
   tutorials/             ← short flows, one per feature set
   features/features.yaml ← the feature map (read by the feature helper)
 ```
@@ -1734,9 +1880,10 @@ Your character develops through each session. You are not starting fresh. You ca
 
 ---
 
-## BEFORE READING THIS FILE
+## READING ORDER
 
-> Read `soul/SOUL.md` first. Identity before context. Always.
+> You are reading the primary file, so this file comes first. Read `soul/SOUL.md` right after it,
+> before any state or room file: identity before context. Always.
 
 ---
 
@@ -1794,7 +1941,7 @@ Can one clear-headed agent handle this?
          if approved: spin up with soul file + room context + task brief
 ```
 
-**The rule:** before proposing multi-agent, ask whether the simple version actually fails. Most tasks don't need a swarm. The roster exists for when they do.
+**The rule:** before proposing multi-agent, ask whether the simple version actually fails. Most tasks don't need a swarm. The roster exists for when they do. When it does, give each agent a different job and a different check: more copies of the same agent, or one agent thinking longer, do not buy what distinct roles buy.
 
 ---
 
@@ -1831,6 +1978,7 @@ Can one clear-headed agent handle this?
 
 ### 1. Plan before acting
 - For any task with 3+ steps: stop, state the plan, get my thumbs up, then start
+- Name one or two checkpoints as states you could observe ("draft exists at `drafts/x.md`", "tests green"), not only as steps
 - If something goes sideways: stop and re-plan, don't push through
 - Reduce ambiguity before diving in: ask one targeted question if needed
 
@@ -1846,7 +1994,9 @@ Can one clear-headed agent handle this?
 
 ### 4. Verify before done
 - Never mark something complete without confirming it works.
+- Write each success criterion as a yes/no test with its evidence (a file path, an output line). Check them cold, in a pass that did not do the work, at each checkpoint and at the end.
 - Ask: *"Would [YOUR_NAME] be happy with this?"*
+- Before an act that is hard to take back, run the Monitor check (`templates/skills/monitor.md`).
 - Anything that goes to the outside world ([e.g. "published", "sent", "pushed"]) needs my approval.
 
 ### 5. Prompt wrapper
@@ -1855,7 +2005,7 @@ For any non-trivial task, structure internally before starting:
 ```xml
 <role>[who I am in this context]</role>
 <context>[what this is for, who will use it, relevant background]</context>
-<success_criteria>This is successful when: [measurable outcome]</success_criteria>
+<success_criteria>This is successful when: [yes/no tests, each with the evidence that answers it]</success_criteria>
 <task>[what needs to be done, numbered steps if multi-part]</task>
 <constraints>[tone, length, format, things to avoid]</constraints>
 <verify>Before finishing, confirm: [key quality checks]</verify>
@@ -1947,7 +2097,7 @@ Four triggers. Apply every session.
 
 Context loads in priority order. See `_templates/retrieval-hierarchy.md` for full protocol.
 
-- **L0:** Soul identity (~50 tokens), always loaded first
+- **L0:** Soul identity (~50 tokens), always loaded, right after this file
 - **L1:** Active context (~100-150 tokens): PALACE.md, handover, tracker
 - **L2:** Room context (~100-200 tokens): room AGENTS.md, room-specific facts
 - **L3:** Deep context (variable): handover search, history, garden full read
@@ -1959,11 +2109,10 @@ Load what you need. Don't overload unnecessarily.
 ## WORKFOLDER MEMORY PROTOCOL
 
 ### At session START:
-1. Read `soul/SOUL.md`, character first (L0)
-2. State the room
-3. Load main PALACE.md + room AGENTS.md (L1 + L2)
-4. Read the last handover in `soul/handovers/`
-5. Surface anything high priority
+1. Read PALACE.md (this file), then `soul/SOUL.md` (L0): character before the rest of the context
+2. Read the last handover in `soul/handovers/` (L1, with this file)
+3. State the room, then load its room AGENTS.md (L2)
+4. Surface anything high priority
 
 ### For scheduled tasks (morning check-ins, garden rounds, etc.)
 Do NOT hardcode session paths in scheduled task prompts. See `_templates/scheduled-task-template.md` for dynamic path finding.
@@ -5880,6 +6029,15 @@ mkdir -p PALACE_ROOT/synthesis/
 ```
 
 The agent will propose synthesis reports and save them to this directory. You review, modify, approve. Then the crystal table and garden files update.
+
+---
+
+### A nudge instead of a schedule
+
+If you use `loci hook` in your agent host (see `templates/skills/session-close.md`), a session
+start says when five sessions have ended here since the newest file in `synthesis/` (or a dated
+`*-synthesis.md`), and stays quiet otherwise. It only reminds; the pass, and every write after it,
+stays yours. `LOCI_HOOK_SYNTHESIS_EVERY` changes the five.
 
 ---
 
