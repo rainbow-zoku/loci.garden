@@ -17,36 +17,64 @@
   
   <script defer src="https://analytics.loci.garden/script.js" data-website-id="e00d2f0a-fbd7-40bf-8740-cb1ab2a82b86"></script>
   <style>
-    /* ── HOMECOMING SECTION ── */
+    /* ── HOMECOMING: one left edge, on the same 640px column as the steps ── */
     .homecoming {
       max-width: 640px;
-      margin: 0 auto 3.5rem;
-      padding: 3.5rem 2rem 2.5rem;
-      text-align: center;
-      border-bottom: 1px solid var(--border, #252530);
+      margin: 0 auto var(--sp-7);
+      padding: calc(var(--nav-h) + var(--sp-7)) var(--sp-5) var(--sp-7);
+      text-align: left;
+      border-bottom: 1px solid var(--border);
     }
     .homecoming-phrase {
-      font-size: clamp(1.6rem, 4vw, 2.4rem);
-      font-weight: 600;
-      letter-spacing: -0.04em;
-      line-height: 1.2;
-      color: var(--text, #e8e4dd);
-      margin-bottom: 1.25rem;
+      color: var(--text);
+      margin: 0 0 var(--sp-5);
     }
     .homecoming-body {
       font-size: 1.05rem;
       line-height: 1.8;
-      color: var(--text-2, #a09880);
-      max-width: 480px;
-      margin: 0 auto 1.75rem;
+      color: var(--text-2);
+      max-width: 520px;
+      margin: 0 0 var(--sp-6);
     }
     .homecoming-anchor {
       display: inline-block;
-      font-size: 0.85rem;
-      font-family: var(--mono, monospace);
-      color: var(--accent-light, #e8974a);
+      font: var(--fs-sm) var(--font-mono);
+      color: var(--accent);
       letter-spacing: 0.06em;
       text-transform: uppercase;
+      text-decoration: none;
+    }
+    .homecoming-anchor:hover { text-decoration: underline; text-underline-offset: 4px; }
+    @media (max-width: 640px) {
+      .homecoming { padding-top: var(--sp-5); }
+    }
+
+    /* ── STEPS: the banner is gone, so no pull-up and no glow ── */
+    .start-wrap { margin: 0 auto; padding: 0 var(--sp-5) 5rem; }
+    .start-wrap h2, .start-wrap h3 { text-shadow: none; }
+    .start-title {
+      font: italic var(--fw-regular) var(--fs-xl)/var(--lh-tight) var(--hero-serif);
+      color: var(--text);
+      margin: 0 0 var(--sp-6);
+      scroll-margin-top: calc(var(--nav-h) + var(--sp-5));
+    }
+    .step-body code { color: var(--accent); }
+    .start-wrap .soul-note { margin-top: var(--sp-6); }
+    .start-wrap .section-rule { margin: var(--sp-7) 0 var(--sp-6); }
+
+    /* ── CLOSE: one primary, one secondary, quiet links ── */
+    .start-close { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; }
+    .start-more {
+      display: flex; flex-wrap: wrap; gap: var(--sp-5);
+      margin-top: var(--sp-5);
+      font: var(--fs-sm) var(--font-mono);
+    }
+    .start-more a { color: var(--text-2); text-decoration: none; }
+    .start-more a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 4px; }
+    .start-note {
+      color: var(--text-2);
+      font: var(--fs-xs)/var(--lh-mono) var(--font-mono);
+      margin-top: var(--sp-5);
     }
   </style>
   <meta property="og:image" content="https://loci.garden/assets/og-image.png" />
@@ -87,24 +115,14 @@
     <div class="homecoming">
       <h1 class="homecoming-phrase">Make space for what you know.</h1>
       <p class="homecoming-body">In about ten minutes you'll have a workfolder: plain text any file-aware AI can read, in a folder you choose. What you figure out today, your AI picks up tomorrow.</p>
-      <span class="homecoming-anchor">Start here ↓</span>
+      <a class="homecoming-anchor" href="#steps">Start here ↓</a>
     </div>
 
-    <section class="page-banner-section">
-      <div class="page-banner-wrap">
-        <img src="assets/palace-map-v2.png" alt="Workfolder map, the rooms of a loci setup" class="page-banner-img"
-             onerror="this.closest('.page-banner-wrap').style.display='none'">
-      </div>
-    </section>
 
     <div class="start-wrap">
 
-      <!-- Top CTA -->
-      <div style="margin-bottom:2rem;">
-        <a href="https://github.com/huximaxi/loci" class="cta-primary" data-umami-event="start-cta" data-umami-event-target="scaffold-top">Get the kit →</a>
-      </div>
 
-      <h1>Build your workfolder.</h1>
+      <h2 id="steps" class="start-title">Build your workfolder.</h2>
 
       <!-- Step 1 -->
       <div class="step">
@@ -159,13 +177,6 @@ become the wrong one?
         </div>
       </div>
 
-      <!-- Soul callout -->
-      <div class="soul-note">
-        <h3>The soul layer</h3>
-        <p>Setup asks a few questions about your work and what you're curious about, then your AI offers names for itself, shaped by your answers. Pick one; that is who it becomes.</p>
-        <p><code>soul/SOUL.md</code> holds its character and what it has learned about you. The workfolder keeps facts. The soul keeps perspective.</p>
-      </div>
-
       <!-- Step 4 -->
       <div class="step">
         <div class="step-num">04</div>
@@ -182,19 +193,26 @@ become the wrong one?
         </div>
       </div>
 
-      <hr class="section-rule" style="margin: 2.5rem 0;">
-
-      <!-- Links -->
-      <div style="display:flex; gap:1rem; flex-wrap:wrap;">
-        <a href="download.html" class="cta-primary" data-umami-event="start-cta" data-umami-event-target="download">Run it from the terminal →</a>
-        <a href="https://github.com/huximaxi/loci" class="cta-secondary" data-umami-event="start-cta" data-umami-event-target="scaffold-bottom">Get the kit →</a>
-        <a href="seed/" class="cta-secondary" data-umami-event="start-cta" data-umami-event-target="seed">Read the essays</a>
-        <a href="about.html" class="cta-secondary" data-umami-event="start-cta" data-umami-event-target="about">About loci</a>
+      <!-- Soul callout -->
+      <div class="soul-note">
+        <h3>The soul layer</h3>
+        <p>Setup asks a few questions about your work and what you're curious about, then your AI offers names for itself, shaped by your answers. Pick one; that is who it becomes.</p>
+        <p><code>soul/SOUL.md</code> holds its character and what it has learned about you. The workfolder keeps facts. The soul keeps perspective.</p>
       </div>
 
-      <p style="font-family:var(--mono); font-size:0.72rem; color:var(--text-faint); margin-top:1.5rem;">
-        This page is the minimum; the repo has the rest.
+      <hr class="section-rule">
+
+      <!-- Close -->
+      <div class="start-close">
+        <a href="download.html" class="cta-primary" data-umami-event="start-cta" data-umami-event-target="download">Run it from the terminal →</a>
+        <a href="https://github.com/huximaxi/loci" class="cta-secondary" data-umami-event="start-cta" data-umami-event-target="scaffold-bottom">Browse the repo →</a>
+      </div>
+      <p class="start-more">
+        <a href="seed/" data-umami-event="start-cta" data-umami-event-target="seed">Read the essays</a>
+        <a href="about.html" data-umami-event="start-cta" data-umami-event-target="about">About loci</a>
       </p>
+
+      <p class="start-note">This page is the minimum; the repo has the rest.</p>
 
     </div>
   </main>
