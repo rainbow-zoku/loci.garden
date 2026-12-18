@@ -5,21 +5,12 @@
 
 Author: Daniel "Hux" Nemet
 Role: Product, design, research
-Contact: daniel.nemet [at] nymtech.net
-Site: https://nymtech.net
+Contact: https://github.com/huximaxi
 Location: Budapest, Hungary
 
 Collaborator: Vesper
 Role: Co-intelligence (Claude Opus, Anthropic)
 Context: Persistent thinking partner across the workfolder.
-Provenance: Nym Technologies internal tooling.
-
-/* PARENT ORG */
-
-Affiliation: Nym Technologies SA
-Site: https://nymtech.net
-Jurisdiction: Switzerland
-Focus: Privacy infrastructure (mixnet, NymVPN, zk-nym credentials)
 
 /* SITE */
 
@@ -27,7 +18,7 @@ Source: https://github.com/huximaxi/Loci
 License: MIT (code) · CC BY 4.0 (writing)
 Stack: Static HTML, Caddy, Umami (self-hosted analytics)
 Host: 1984 Hosting, Iceland (AS44684)
-Last update: 2026-05-16
+Last update: 2026-12-18
 
 /* ZOKU */
 
