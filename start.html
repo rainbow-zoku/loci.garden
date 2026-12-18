@@ -21,7 +21,8 @@
     .homecoming {
       max-width: 640px;
       margin: 0 auto var(--sp-7);
-      padding: calc(var(--nav-h) + var(--sp-7)) var(--sp-5) var(--sp-7);
+      padding: var(--sp-7) var(--sp-5);
+      margin-top: var(--nav-h);
       text-align: left;
       border-bottom: 1px solid var(--border);
     }
@@ -38,7 +39,8 @@
     }
     .homecoming-anchor {
       display: inline-block;
-      font: var(--fs-sm) var(--font-mono);
+      font-size: var(--fs-sm);
+      font-family: var(--font-mono);
       color: var(--accent);
       letter-spacing: 0.06em;
       text-transform: uppercase;
@@ -46,17 +48,21 @@
     }
     .homecoming-anchor:hover { text-decoration: underline; text-underline-offset: 4px; }
     @media (max-width: 640px) {
-      .homecoming { padding-top: var(--sp-5); }
+      .homecoming { margin-top: 0; padding-top: var(--sp-5); }
     }
 
     /* ── STEPS: the banner is gone, so no pull-up and no glow ── */
     .start-wrap { margin: 0 auto; padding: 0 var(--sp-5) 5rem; }
     .start-wrap h2, .start-wrap h3 { text-shadow: none; }
     .start-title {
-      font: italic var(--fw-regular) var(--fs-xl)/var(--lh-tight) var(--hero-serif);
+      font-family: var(--hero-serif);
+      font-style: italic;
+      font-weight: var(--fw-regular);
+      font-size: var(--fs-xl);
+      line-height: var(--lh-tight);
       color: var(--text);
       margin: 0 0 var(--sp-6);
-      scroll-margin-top: calc(var(--nav-h) + var(--sp-5));
+      scroll-margin-top: 84px; /* nav-h 60 + sp-5 24 */
     }
     .step-body code { color: var(--accent); }
     .start-wrap .soul-note { margin-top: var(--sp-6); }
@@ -67,13 +73,16 @@
     .start-more {
       display: flex; flex-wrap: wrap; gap: var(--sp-5);
       margin-top: var(--sp-5);
-      font: var(--fs-sm) var(--font-mono);
+      font-size: var(--fs-sm);
+      font-family: var(--font-mono);
     }
     .start-more a { color: var(--text-2); text-decoration: none; }
     .start-more a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 4px; }
     .start-note {
       color: var(--text-2);
-      font: var(--fs-xs)/var(--lh-mono) var(--font-mono);
+      font-size: var(--fs-xs);
+      line-height: var(--lh-mono);
+      font-family: var(--font-mono);
       margin-top: var(--sp-5);
     }
   </style>
