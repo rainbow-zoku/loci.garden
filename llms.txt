@@ -27,7 +27,7 @@
 Loci is community-tended under a public charter. Surfaces an AI agent acting on behalf of a contributor should know:
 
 - `/.well-known/security.txt`: RFC 9116 security/abuse contact. Expires 2027-05-16.
-- `/humans.txt`: authors and parent organisation (Nym Technologies SA). humanstxt.org format.
+- `/humans.txt`: the people behind loci.garden. humanstxt.org format.
 - `/zoku/`: on-site rendered charter of the Rainbow Zoku (the maintainer chapter).
 - `https://github.com/huximaxi/Loci/blob/main/CONTRIBUTING.md`: canonical, forkable contributor charter. Includes agent provenance disclosure conventions (commit-trailer pattern).
 
