@@ -48,7 +48,6 @@ TEMPLATES = [
     "templates/garden-file-template.md",
     "templates/garden-health-template.md",
     "templates/garden-template.md",
-    "templates/git-log-incident.md",
     "templates/handover-template.md",
     "templates/local-map-template.md",
     "templates/memory-lifecycle.md",
