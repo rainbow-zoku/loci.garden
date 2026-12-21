@@ -23,8 +23,8 @@
 <script>
 document.documentElement.classList.add("js");
 (function(){try{var t=localStorage.getItem("loci-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}
-/* ?still shows the reduced-motion drawing without changing the OS setting. */
-if(/[?&]still\b/.test(location.search)||matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("still-mode");})();
+/* ?still shows the reduced-motion drawing and ?motion plays the shell, neither touching the OS setting. */
+var q=location.search;if(/[?&]still\b/.test(q)||(!/[?&]motion\b/.test(q)&&matchMedia("(prefers-reduced-motion: reduce)").matches))document.documentElement.classList.add("still-mode");})();
 </script>
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="tokens.css">
