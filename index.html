@@ -268,6 +268,8 @@ if(/[?&]still\b/.test(location.search)||matchMedia("(prefers-reduced-motion: red
   var cv = document.getElementById('shell'), ctx = cv.getContext('2d');
   var yaw = -.6, pitch = .38, zoom = 1, active = -1, auto = true, drag = null;
   var yawDraw = yaw, mx = .5, my = .5, px = 0, py = 0, heart = document.getElementById('heart');
+  // Scroll turns the shell too: 77deg per lap, the old vortex's step, three laps and the heart.
+  var TURN = 77 * Math.PI / 180, turn = 0;
   addEventListener('pointermove', function (e) { if (e.pointerType !== 'mouse' || drag) return; mx = e.clientX / innerWidth; my = e.clientY / innerHeight; });
   var col = {};
   function readCol() {
@@ -315,7 +317,8 @@ if(/[?&]still\b/.test(location.search)||matchMedia("(prefers-reduced-motion: red
     var side = ease(Math.max(0, Math.min(1, scrollY / (H * .8))));
     CX = narrow ? W * .5 : lerp(lerp(W * .68, W * .3, side), W * .5, hv);
     CY = narrow ? lerp(lerp(H * .36, H * .3, e), H * .5, hv) : lerp(lerp(H * .44, H * .52, e), H * .52, hv);
-    yawDraw = yaw + px * .35;
+    turn += (-TURN * 4 * e - turn) * Math.min(1, dt * 4);
+    yawDraw = yaw + turn + px * .35;
 
     ctx.clearRect(0, 0, W, H);
     ctx.lineCap = 'round'; ctx.lineJoin = 'round';
