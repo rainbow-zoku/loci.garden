@@ -38,9 +38,15 @@
   </url>
   <url>
     <loc>https://loci.garden/scaffold.html</loc>
-    <lastmod>2026-11-01</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://loci.garden/tiers.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://loci.garden/keep-your-memory-yours.html</loc>

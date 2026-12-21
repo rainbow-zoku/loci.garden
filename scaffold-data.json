@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-09-07T00:00:00+00:00",
+  "generated_at": "2026-12-21T15:11:35+00:00",
   "scope": "public-safe",
   "title": "AI Memory Field",
   "subtitle": "an open comparison of memory layers for LLM agents",
@@ -26,8 +26,8 @@
     "hosted": 25,
     "self_hostable": 49,
     "mcp_capable": 29,
-    "stars_sum": 683873,
-    "with_stars": 47
+    "stars_sum": 768654,
+    "with_stars": 48
   },
   "by_model": {
     "graph": 12,
@@ -67,10 +67,10 @@
       "data_location": "local",
       "one_liner": "Official knowledge-graph MCP memory server; JSON-persisted",
       "confidence": "high",
-      "stars": 90125,
-      "pushed_at": "2026-09-03T01:42:26Z",
+      "stars": 93054,
+      "pushed_at": "2026-12-21T03:41:25Z",
       "forks": 11070,
-      "activity_days": 3,
+      "activity_days": 0,
       "activity_label": "this week",
       "enrichment": {
         "export": {
@@ -86,7 +86,9 @@
           "c": "high"
         },
         "op": "operational"
-      }
+      },
+      "tier": "A",
+      "tier_read": "No central point. You keep: local by default, open licence, you can leave with the data."
     },
     {
       "name": "Mem0",
@@ -104,10 +106,10 @@
       "data_location": "both",
       "one_liner": "Self-improving memory layer for LLM agents and assistants",
       "confidence": "high",
-      "stars": 64814,
-      "pushed_at": "2026-09-04T16:32:10Z",
+      "stars": 70776,
+      "pushed_at": "2026-12-16T11:30:24Z",
       "forks": 6868,
-      "activity_days": 2,
+      "activity_days": 5,
       "activity_label": "this week",
       "enrichment": {
         "export": {
@@ -125,7 +127,10 @@
           "c": "med"
         },
         "op": "operational"
-      }
+      },
+      "tier": "A",
+      "tier_read": "No central point. You keep: local or cloud, your choice, open licence, you can leave with the data.",
+      "tier_note": "Extraction calls a model provider by default; a local model works, so it stays A."
     },
     {
       "name": "CrewAI Memory",
@@ -143,8 +148,8 @@
       "data_location": "both",
       "one_liner": "Short/long-term/entity memory; a feature of CrewAI",
       "confidence": "high",
-      "stars": 58178,
-      "pushed_at": "2026-09-07T06:20:48Z",
+      "stars": 62098,
+      "pushed_at": "2026-12-21T09:23:08Z",
       "forks": 7606,
       "activity_days": 0,
       "activity_label": "this week",
@@ -162,7 +167,9 @@
           "c": "high"
         },
         "op": "operational"
-      }
+      },
+      "tier": "A",
+      "tier_read": "No central point. You keep: local or cloud, your choice, open licence, you can leave with the data."
     },
     {
       "name": "LlamaIndex Memory",
@@ -180,10 +187,10 @@
       "data_location": "both",
       "one_liner": "Short/long-term memory blocks; a feature of LlamaIndex",
       "confidence": "high",
-      "stars": 52049,
-      "pushed_at": "2026-09-05T04:39:33Z",
+      "stars": 53321,
+      "pushed_at": "2026-12-17T19:18:34Z",
       "forks": 7633,
-      "activity_days": 1,
+      "activity_days": 3,
       "activity_label": "this week",
       "enrichment": {
         "export": {
@@ -199,7 +206,9 @@
           "c": "med"
         },
         "op": "operational"
-      }
+      },
+      "tier": "A",
+      "tier_read": "No central point. You keep: local or cloud, your choice, open licence, you can leave with the data."
     },
     {
       "name": "Khoj",
@@ -217,11 +226,11 @@
       "data_location": "both",
       "one_liner": "Self-hostable AI second brain over your docs and the web",
       "confidence": "high",
-      "stars": 37164,
-      "pushed_at": "2026-08-02T01:55:40Z",
+      "stars": 38512,
+      "pushed_at": "2026-12-20T06:51:54Z",
       "forks": 2266,
-      "activity_days": 35,
-      "activity_label": "35d ago",
+      "activity_days": 1,
+      "activity_label": "this week",
       "enrichment": {
         "export": {
           "v": "api-export",
@@ -236,7 +245,9 @@
           "c": "low"
         },
         "op": "operational"
-      }
+      },
+      "tier": "A",
+      "tier_read": "No central point. You keep: local or cloud, your choice, open licence, you can leave with the data."
     },
     {
       "name": "Semantic Kernel",
@@ -254,10 +265,10 @@
       "data_location": "both",
       "one_liner": "Vector-store memory connectors; a feature of Semantic Kernel",
       "confidence": "high",
-      "stars": 28538,
-      "pushed_at": "2026-09-07T06:16:26Z",
+      "stars": 28900,
+      "pushed_at": "2026-12-18T19:39:13Z",
       "forks": 4662,
-      "activity_days": 0,
+      "activity_days": 2,
       "activity_label": "this week",
       "enrichment": {
         "export": {
@@ -273,7 +284,9 @@
           "c": "med"
         },
         "op": "mixed"
-      }
+      },
+      "tier": "B",
+      "tier_read": "No central point. You keep: local or cloud, your choice, open licence, you can leave with the data."
     },
     {
       "name": "Zep Cloud",
@@ -291,8 +304,8 @@
       "data_location": "both",
       "one_liner": "Temporal knowledge-graph memory API for agents",
       "confidence": "high",
-      "stars": 30650,
-      "pushed_at": "2026-09-06T12:29:05Z",
+      "stars": 33722,
+      "pushed_at": "2026-12-21T10:05:45Z",
       "forks": 2791,
       "activity_days": 0,
       "activity_label": "this week",
@@ -313,7 +326,9 @@
           "sr": true
         },
         "op": "operational"
-      }
+      },
+      "tier": "B",
+      "tier_read": "Central points: self-host is partial. You keep: local or cloud, your choice, open licence, you can leave with the data."
     },
     {
       "name": "Graphiti",
@@ -331,8 +346,8 @@
       "data_location": "local",
       "one_liner": "Temporal knowledge-graph engine powering Zep's memory platform",
       "confidence": "high",
-      "stars": 30650,
-      "pushed_at": "2026-09-06T12:29:05Z",
+      "stars": 33722,
+      "pushed_at": "2026-12-21T10:05:45Z",
       "forks": 2791,
       "activity_days": 0,
       "activity_label": "this week",
@@ -350,7 +365,9 @@
           "c": "high"
         },
         "op": "operational"
-      }
+      },
+      "tier": "S",
+      "tier_read": "No central point. You keep: local by default, open licence, you can leave with the data."
     },
     {
       "name": "Supermemory",
@@ -368,10 +385,10 @@
       "data_location": "both",
       "one_liner": "Universal memory API; hosted or local single binary",
       "confidence": "high",
-      "stars": 29247,
-      "pushed_at": "2026-09-02T21:51:31Z",
+      "stars": 32272,
+      "pushed_at": "2026-12-21T03:59:23Z",
       "forks": 2385,
-      "activity_days": 4,
+      "activity_days": 0,
       "activity_label": "this week",
       "enrichment": {
         "export": {
@@ -388,7 +405,9 @@
           "c": "med"
         },
         "op": "mixed"
-      }
+      },
+      "tier": "C",
+      "tier_read": "Central points: self-host is partial, no real export. You keep: local or cloud, your choice, open licence."
     },
     {
       "name": "Haystack",
@@ -406,8 +425,8 @@
       "data_location": "both",
       "one_liner": "Chat-message store and Mem0 integration; a Haystack feature",
       "confidence": "medium",
-      "stars": 26436,
-      "pushed_at": "2026-09-07T06:59:06Z",
+      "stars": 27292,
+      "pushed_at": "2026-12-21T08:55:51Z",
       "forks": 2883,
       "activity_days": 0,
       "activity_label": "this week",
@@ -425,7 +444,9 @@
           "c": "med"
         },
         "op": "mixed"
-      }
+      },
+      "tier": "B",
+      "tier_read": "Central points: no real export. You keep: local or cloud, your choice, open licence."
     },
     {
       "name": "Letta",
@@ -443,11 +464,11 @@
       "data_location": "both",
       "one_liner": "Stateful agent runtime with self-editing memory, formerly MemGPT",
       "confidence": "high",
-      "stars": 24638,
-      "pushed_at": "2026-08-23T19:05:43Z",
+      "stars": 25791,
+      "pushed_at": "2026-10-18T22:28:04Z",
       "forks": 2500,
-      "activity_days": 14,
-      "activity_label": "14d ago",
+      "activity_days": 63,
+      "activity_label": "63d ago",
       "enrichment": {
         "export": {
           "v": "json",
@@ -463,7 +484,10 @@
           "c": "med"
         },
         "op": "operational"
-      }
+      },
+      "tier": "A",
+      "tier_read": "No central point. You keep: local or cloud, your choice, open licence, you can leave with the data.",
+      "tier_note": "Runs as a local server with any model, and its agent files export whole."
     },
     {
       "name": "Cognee",
@@ -481,8 +505,8 @@
       "data_location": "both",
       "one_liner": "Knowledge-graph memory engine for AI agents and pipelines",
       "confidence": "high",
-      "stars": 30543,
-      "pushed_at": "2026-09-07T06:35:10Z",
+      "stars": 34113,
+      "pushed_at": "2026-12-21T09:48:27Z",
       "forks": 2140,
       "activity_days": 0,
       "activity_label": "this week",
@@ -502,7 +526,9 @@
           "sr": true
         },
         "op": "operational"
-      }
+      },
+      "tier": "A",
+      "tier_read": "No central point. You keep: local or cloud, your choice, open licence, you can leave with the data."
     },
     {
       "name": "Generative Agents",
@@ -520,10 +546,10 @@
       "data_location": "local",
       "one_liner": "Research: memory-stream agents simulating human behavior",
       "confidence": "high",
-      "stars": 22066,
+      "stars": 22498,
       "pushed_at": "2024-08-05T21:38:56Z",
       "forks": 3033,
-      "activity_days": 762,
+      "activity_days": 867,
       "activity_label": "cold",
       "enrichment": {
         "export": {
@@ -539,7 +565,10 @@
           "c": "med"
         },
         "op": "operational"
-      }
+      },
+      "tier": "B",
+      "tier_read": "No central point. You keep: local by default, open licence, you can leave with the data.",
+      "tier_note": "A research reference, not maintained; you would carry it alone."
     },
     {
       "name": "Memori",
@@ -557,11 +586,11 @@
       "data_location": "both",
       "one_liner": "SQL-native, portable memory engine for LLM agents",
       "confidence": "high",
-      "stars": 16465,
-      "pushed_at": "2026-09-03T20:05:01Z",
+      "stars": 18771,
+      "pushed_at": "2026-10-03T01:33:14Z",
       "forks": 2678,
-      "activity_days": 3,
-      "activity_label": "this week",
+      "activity_days": 79,
+      "activity_label": "79d ago",
       "enrichment": {
         "export": {
           "v": "sqlite",
@@ -579,7 +608,9 @@
           "sr": true
         },
         "op": "operational"
-      }
+      },
+      "tier": "A",
+      "tier_read": "No central point. You keep: local or cloud, your choice, open licence, you can leave with the data."
     },
     {
       "name": "MemU",
@@ -597,10 +628,10 @@
       "data_location": "both",
       "one_liner": "Data-to-memory engine for AI companions and agents",
       "confidence": "high",
-      "stars": 14385,
-      "pushed_at": "2026-09-04T07:35:15Z",
+      "stars": 14683,
+      "pushed_at": "2026-12-21T05:21:06Z",
       "forks": 1034,
-      "activity_days": 2,
+      "activity_days": 0,
       "activity_label": "this week",
       "enrichment": {
         "export": {
@@ -617,7 +648,9 @@
           "c": "med"
         },
         "op": "operational"
-      }
+      },
+      "tier": "B",
+      "tier_read": "No central point. You keep: local or cloud, your choice, open licence, you can leave with the data."
     },
     {
       "name": "txtai",
@@ -635,10 +668,10 @@
       "data_location": "both",
       "one_liner": "Embeddings database and AI framework, usable as agent memory",
       "confidence": "high",
-      "stars": 12931,
-      "pushed_at": "2026-09-04T20:54:58Z",
+      "stars": 13858,
+      "pushed_at": "2026-12-20T15:53:49Z",
       "forks": 835,
-      "activity_days": 2,
+      "activity_days": 0,
       "activity_label": "this week",
       "enrichment": {
         "export": {
@@ -654,7 +687,9 @@
           "c": "med"
         },
         "op": "operational"
-      }
+      },
+      "tier": "B",
+      "tier_read": "No central point. You keep: local or cloud, your choice, open licence, you can leave with the data."
     },
     {
       "name": "MemOS",
@@ -672,10 +707,10 @@
       "data_location": "both",
       "one_liner": "Self-evolving memory OS for LLMs with hybrid retrieval",
       "confidence": "high",
-      "stars": 11210,
-      "pushed_at": "2026-09-03T12:30:14Z",
+      "stars": 12681,
+      "pushed_at": "2026-12-21T09:52:29Z",
       "forks": 912,
-      "activity_days": 3,
+      "activity_days": 0,
       "activity_label": "this week",
       "enrichment": {
         "export": {
@@ -693,7 +728,9 @@
           "c": "low"
         },
         "op": "mixed"
-      }
+      },
+      "tier": "A",
+      "tier_read": "No central point. You keep: local or cloud, your choice, open licence, you can leave with the data."
     },
     {
       "name": "Reor",
@@ -711,10 +748,10 @@
       "data_location": "local",
       "one_liner": "Private local AI note-app with auto-linking and semantic search",
       "confidence": "high",
-      "stars": 8565,
+      "stars": 8520,
       "pushed_at": "2025-05-13T21:28:59Z",
       "forks": 527,
-      "activity_days": 481,
+      "activity_days": 586,
       "activity_label": "cold",
       "enrichment": {
         "export": {
@@ -733,7 +770,9 @@
       },
       "archived": true,
       "status": "archived",
-      "status_note": "repository archived on GitHub (seen 2026-08-16); stars remain public, activity frozen"
+      "status_note": "repository archived on GitHub (seen 2026-08-16); stars remain public, activity frozen",
+      "tier": "A",
+      "tier_read": "No central point. You keep: local by default, open licence, you can leave with the data."
     },
     {
       "name": "Honcho",
@@ -751,10 +790,10 @@
       "data_location": "both",
       "one_liner": "Builds stateful agents that model people over time",
       "confidence": "high",
-      "stars": 7043,
-      "pushed_at": "2026-09-05T20:34:19Z",
+      "stars": 8578,
+      "pushed_at": "2026-12-18T21:54:50Z",
       "forks": 659,
-      "activity_days": 1,
+      "activity_days": 2,
       "activity_label": "this week",
       "enrichment": {
         "export": {
@@ -770,7 +809,9 @@
           "c": "med"
         },
         "op": "operational"
-      }
+      },
+      "tier": "B",
+      "tier_read": "No central point. You keep: local or cloud, your choice, open licence, you can leave with the data."
     },
     {
       "name": "Smart Connections",
@@ -788,10 +829,10 @@
       "data_location": "local",
       "one_liner": "Obsidian plugin surfacing related notes via local embeddings",
       "confidence": "high",
-      "stars": 5436,
-      "pushed_at": "2026-09-04T17:34:49Z",
+      "stars": 5619,
+      "pushed_at": "2026-12-17T17:29:56Z",
       "forks": 326,
-      "activity_days": 2,
+      "activity_days": 3,
       "activity_label": "this week",
       "enrichment": {
         "export": {
@@ -807,7 +848,9 @@
           "c": "med"
         },
         "op": "operational"
-      }
+      },
+      "tier": "B",
+      "tier_read": "Central points: licence limits reuse. You keep: local by default, you can leave with the data."
     },
     {
       "name": "ByteRover",
@@ -825,11 +868,11 @@
       "data_location": "both",
       "one_liner": "Local-first coding-agent memory, formerly named Cipher",
       "confidence": "high",
-      "stars": 4956,
+      "stars": 4944,
       "pushed_at": "2026-06-25T17:00:57Z",
       "forks": 453,
-      "activity_days": 73,
-      "activity_label": "73d ago",
+      "activity_days": 178,
+      "activity_label": "cold",
       "enrichment": {
         "export": {
           "v": "graph-export",
@@ -847,7 +890,9 @@
           "sr": true
         },
         "op": "operational"
-      }
+      },
+      "tier": "B",
+      "tier_read": "Central points: licence limits reuse. You keep: local or cloud, your choice, source-available licence, you can leave with the data."
     },
     {
       "name": "AutoGen / AG2",
@@ -865,8 +910,8 @@
       "data_location": "local",
       "one_liner": "Teachable-agent ChromaDB memory; a feature of AutoGen/AG2",
       "confidence": "medium",
-      "stars": 4908,
-      "pushed_at": "2026-09-07T05:29:18Z",
+      "stars": 5138,
+      "pushed_at": "2026-12-21T04:33:35Z",
       "forks": 659,
       "activity_days": 0,
       "activity_label": "this week",
@@ -884,7 +929,9 @@
           "c": "med"
         },
         "op": "operational"
-      }
+      },
+      "tier": "A",
+      "tier_read": "No central point. You keep: local by default, open licence, you can leave with the data."
     },
     {
       "name": "OpenMemory",
@@ -902,10 +949,10 @@
       "data_location": "local",
       "one_liner": "Local-first persistent memory store for LLM applications",
       "confidence": "high",
-      "stars": 4485,
-      "pushed_at": "2026-08-31T16:18:42Z",
+      "stars": 4649,
+      "pushed_at": "2026-12-20T03:11:34Z",
       "forks": 484,
-      "activity_days": 6,
+      "activity_days": 1,
       "activity_label": "this week",
       "enrichment": {
         "export": {
@@ -923,7 +970,9 @@
           "c": "med"
         },
         "op": "mixed"
-      }
+      },
+      "tier": "S",
+      "tier_read": "No central point. You keep: local by default, open licence, you can leave with the data."
     },
     {
       "name": "HippoRAG",
@@ -941,11 +990,11 @@
       "data_location": "local",
       "one_liner": "Knowledge-graph RAG with personalized PageRank for multi-hop recall",
       "confidence": "high",
-      "stars": 3983,
-      "pushed_at": "2026-09-03T12:15:39Z",
+      "stars": 4200,
+      "pushed_at": "2026-10-06T21:03:49Z",
       "forks": 402,
-      "activity_days": 3,
-      "activity_label": "this week",
+      "activity_days": 75,
+      "activity_label": "75d ago",
       "enrichment": {
         "export": {
           "v": "none-documented",
@@ -960,7 +1009,9 @@
           "c": "med"
         },
         "op": "operational"
-      }
+      },
+      "tier": "B",
+      "tier_read": "Central points: no real export. You keep: local by default, open licence."
     },
     {
       "name": "Basic Memory",
@@ -978,10 +1029,10 @@
       "data_location": "both",
       "one_liner": "Local Markdown knowledge-graph memory over MCP",
       "confidence": "high",
-      "stars": 3876,
-      "pushed_at": "2026-09-06T17:43:01Z",
+      "stars": 5042,
+      "pushed_at": "2026-12-18T18:58:40Z",
       "forks": 216,
-      "activity_days": 0,
+      "activity_days": 2,
       "activity_label": "this week",
       "enrichment": {
         "export": {
@@ -997,7 +1048,9 @@
           "c": "med"
         },
         "op": "operational"
-      }
+      },
+      "tier": "A",
+      "tier_read": "No central point. You keep: local or cloud, your choice, open licence, you can leave with the data."
     },
     {
       "name": "ReMe",
@@ -1015,8 +1068,8 @@
       "data_location": "local",
       "one_liner": "Alibaba/ModelScope agent memory kit, formerly MemoryScope",
       "confidence": "high",
-      "stars": 3421,
-      "pushed_at": "2026-09-07T06:31:49Z",
+      "stars": 3943,
+      "pushed_at": "2026-12-21T09:03:45Z",
       "forks": 263,
       "activity_days": 0,
       "activity_label": "this week",
@@ -1034,7 +1087,9 @@
           "c": "med"
         },
         "op": "operational"
-      }
+      },
+      "tier": "S",
+      "tier_read": "No central point. You keep: local by default, open licence, you can leave with the data."
     },
     {
       "name": "Memobase",
@@ -1052,10 +1107,10 @@
       "data_location": "both",
       "one_liner": "User-profile-based long-term memory for LLM apps",
       "confidence": "high",
-      "stars": 2889,
+      "stars": 2981,
       "pushed_at": "2026-01-11T03:51:40Z",
       "forks": 220,
-      "activity_days": 238,
+      "activity_days": 344,
       "activity_label": "cold",
       "enrichment": {
         "export": {
@@ -1072,7 +1127,9 @@
           "c": "med"
         },
         "op": "operational"
-      }
+      },
+      "tier": "B",
+      "tier_read": "No central point. You keep: local or cloud, your choice, open licence, you can leave with the data."
     },
     {
       "name": "Memary",
@@ -1090,10 +1147,10 @@
       "data_location": "local",
       "one_liner": "Open-source memory layer for autonomous agents",
       "confidence": "high",
-      "stars": 2644,
+      "stars": 2666,
       "pushed_at": "2024-10-22T00:46:00Z",
       "forks": 199,
-      "activity_days": 684,
+      "activity_days": 790,
       "activity_label": "cold",
       "enrichment": {
         "export": {
@@ -1109,7 +1166,9 @@
           "c": "med"
         },
         "op": "aspirational"
-      }
+      },
+      "tier": "A",
+      "tier_read": "No central point. You keep: local by default, open licence, you can leave with the data."
     },
     {
       "name": "LangMem",
@@ -1127,10 +1186,10 @@
       "data_location": "both",
       "one_liner": "LangChain SDK for long-term agent memory management",
       "confidence": "high",
-      "stars": 1646,
-      "pushed_at": "2026-09-04T05:36:04Z",
+      "stars": 1826,
+      "pushed_at": "2026-12-14T21:19:31Z",
       "forks": 173,
-      "activity_days": 2,
+      "activity_days": 6,
       "activity_label": "this week",
       "enrichment": {
         "export": {
@@ -1146,7 +1205,9 @@
           "c": "med"
         },
         "op": "mixed"
-      }
+      },
+      "tier": "B",
+      "tier_read": "No central point. You keep: local or cloud, your choice, open licence, you can leave with the data."
     },
     {
       "name": "MemoryOS",
@@ -1164,11 +1225,11 @@
       "data_location": "local",
       "one_liner": "Hierarchical short/mid/long-term memory OS for agents",
       "confidence": "high",
-      "stars": 1569,
+      "stars": 1639,
       "pushed_at": "2026-07-07T12:32:18Z",
       "forks": 143,
-      "activity_days": 61,
-      "activity_label": "61d ago",
+      "activity_days": 167,
+      "activity_label": "cold",
       "enrichment": {
         "export": {
           "v": "json",
@@ -1183,7 +1244,9 @@
           "c": "med"
         },
         "op": "operational"
-      }
+      },
+      "tier": "A",
+      "tier_read": "No central point. You keep: local by default, open licence, you can leave with the data."
     },
     {
       "name": "A-MEM",
@@ -1201,10 +1264,10 @@
       "data_location": "local",
       "one_liner": "Agentic memory with self-organizing Zettelkasten-style linked notes",
       "confidence": "high",
-      "stars": 1167,
+      "stars": 1244,
       "pushed_at": "2025-12-12T21:15:29Z",
       "forks": 114,
-      "activity_days": 268,
+      "activity_days": 373,
       "activity_label": "cold",
       "enrichment": {
         "export": {
@@ -1220,7 +1283,9 @@
           "c": "med"
         },
         "op": "aspirational"
-      }
+      },
+      "tier": "B",
+      "tier_read": "Central points: no real export. You keep: local by default, open licence."
     },
     {
       "name": "Memind",
@@ -1238,11 +1303,11 @@
       "data_location": "both",
       "one_liner": "Java cognitive memory engine building insight trees and graphs",
       "confidence": "high",
-      "stars": 898,
+      "stars": 908,
       "pushed_at": "2026-08-13T08:41:16Z",
       "forks": 86,
-      "activity_days": 24,
-      "activity_label": "24d ago",
+      "activity_days": 130,
+      "activity_label": "cold",
       "enrichment": {
         "export": {
           "v": "api-export",
@@ -1259,7 +1324,9 @@
           "c": "med"
         },
         "op": "mixed"
-      }
+      },
+      "tier": "A",
+      "tier_read": "No central point. You keep: local or cloud, your choice, open licence, you can leave with the data."
     },
     {
       "name": "mcp-knowledge-graph",
@@ -1277,10 +1344,10 @@
       "data_location": "local",
       "one_liner": "Local knowledge-graph MCP memory server",
       "confidence": "high",
-      "stars": 889,
+      "stars": 887,
       "pushed_at": "2026-05-29T12:57:51Z",
       "forks": 103,
-      "activity_days": 100,
+      "activity_days": 206,
       "activity_label": "cold",
       "enrichment": {
         "export": {
@@ -1297,7 +1364,9 @@
           "c": "med"
         },
         "op": "operational"
-      }
+      },
+      "tier": "A",
+      "tier_read": "No central point. You keep: local by default, open licence, you can leave with the data."
     },
     {
       "name": "MemoryBank",
@@ -1315,10 +1384,10 @@
       "data_location": "local",
       "one_liner": "Research: long-term memory using the Ebbinghaus forgetting curve",
       "confidence": "high",
-      "stars": 449,
+      "stars": 456,
       "pushed_at": "2023-05-24T03:19:27Z",
       "forks": 60,
-      "activity_days": 1201,
+      "activity_days": 1307,
       "activity_label": "cold",
       "enrichment": {
         "export": {
@@ -1334,7 +1403,10 @@
           "c": "med"
         },
         "op": "mixed"
-      }
+      },
+      "tier": "B",
+      "tier_read": "No central point. You keep: local by default, open licence, you can leave with the data.",
+      "tier_note": "A research reference, not maintained; you would carry it alone."
     },
     {
       "name": "MemoryMesh",
@@ -1352,11 +1424,11 @@
       "data_location": "local",
       "one_liner": "Schema-driven knowledge-graph MCP server for narrative persistence",
       "confidence": "high",
-      "stars": 353,
-      "pushed_at": "2026-03-01T22:27:33Z",
+      "stars": 358,
+      "pushed_at": "2026-12-16T23:19:41Z",
       "forks": 50,
-      "activity_days": 189,
-      "activity_label": "cold",
+      "activity_days": 4,
+      "activity_label": "this week",
       "enrichment": {
         "export": {
           "v": "json",
@@ -1374,7 +1446,9 @@
           "sr": true
         },
         "op": "mixed"
-      }
+      },
+      "tier": "A",
+      "tier_read": "No central point. You keep: local by default, open licence, you can leave with the data."
     },
     {
       "name": "Redis Agent Memory Server",
@@ -1392,11 +1466,11 @@
       "data_location": "local",
       "one_liner": "Redis-backed working and long-term memory server for agents",
       "confidence": "high",
-      "stars": 313,
-      "pushed_at": "2026-09-03T23:59:29Z",
+      "stars": 331,
+      "pushed_at": "2026-11-17T20:18:05Z",
       "forks": 55,
-      "activity_days": 3,
-      "activity_label": "this week",
+      "activity_days": 33,
+      "activity_label": "33d ago",
       "enrichment": {
         "export": {
           "v": "api-export",
@@ -1411,7 +1485,9 @@
           "c": "med"
         },
         "op": "operational"
-      }
+      },
+      "tier": "S",
+      "tier_read": "No central point. You keep: local by default, open licence, you can leave with the data."
     },
     {
       "name": "OpenLore",
@@ -1429,12 +1505,14 @@
       "data_location": "local",
       "one_liner": "Code-structure memory for AI coding agents: deterministic call-graph + OpenSpec living-specs over MCP (adjacent to user-memory tools, not a Mem0 peer)",
       "confidence": "high",
-      "stars": 298,
-      "pushed_at": "2026-09-07T05:02:58Z",
+      "stars": 376,
+      "pushed_at": "2026-12-21T10:03:24Z",
       "forks": 25,
       "activity_days": 0,
       "activity_label": "this week",
-      "enrichment": null
+      "enrichment": null,
+      "tier": "B",
+      "tier_read": "Central points: no real export. You keep: local by default, open licence."
     },
     {
       "name": "Remembrall",
@@ -1455,7 +1533,7 @@
       "stars": 170,
       "pushed_at": "2026-04-10T14:56:07Z",
       "forks": 20,
-      "activity_days": 149,
+      "activity_days": 255,
       "activity_label": "cold",
       "enrichment": {
         "export": {
@@ -1471,7 +1549,9 @@
           "c": "med"
         },
         "op": "aspirational"
-      }
+      },
+      "tier": "C",
+      "tier_read": "Central points: hosted only, data lives in the vendor cloud, closed licence, no real export. You keep little of your own."
     },
     {
       "name": "memory-mcp-server",
@@ -1489,10 +1569,10 @@
       "data_location": "local",
       "one_liner": "Go reimplementation of the reference knowledge-graph MCP server",
       "confidence": "medium",
-      "stars": 106,
+      "stars": 104,
       "pushed_at": "2025-04-16T01:54:28Z",
       "forks": 10,
-      "activity_days": 508,
+      "activity_days": 614,
       "activity_label": "cold",
       "enrichment": {
         "export": {
@@ -1511,7 +1591,9 @@
           "sr": true
         },
         "op": "operational"
-      }
+      },
+      "tier": "A",
+      "tier_read": "No central point. You keep: local by default, open licence, you can leave with the data."
     },
     {
       "name": "remnic",
@@ -1529,8 +1611,8 @@
       "data_location": "local",
       "one_liner": "Local markdown-backed agent memory with provenance and governance",
       "confidence": "medium",
-      "stars": 193,
-      "pushed_at": "2026-09-06T12:48:08Z",
+      "stars": 252,
+      "pushed_at": "2026-12-21T10:06:59Z",
       "forks": 15,
       "activity_days": 0,
       "activity_label": "this week",
@@ -1551,7 +1633,9 @@
           "sr": true
         },
         "op": "operational"
-      }
+      },
+      "tier": "S",
+      "tier_read": "No central point. You keep: local by default, open licence, you can leave with the data."
     },
     {
       "name": "Keel",
@@ -1569,11 +1653,11 @@
       "data_location": "local",
       "one_liner": "Local-first Mac AI assistant over a plain-markdown workspace",
       "confidence": "high",
-      "stars": 43,
+      "stars": 52,
       "pushed_at": "2026-07-22T05:57:41Z",
       "forks": 6,
-      "activity_days": 46,
-      "activity_label": "46d ago",
+      "activity_days": 152,
+      "activity_label": "cold",
       "enrichment": {
         "export": {
           "v": "markdown",
@@ -1589,7 +1673,9 @@
           "c": "med"
         },
         "op": "mixed"
-      }
+      },
+      "tier": "B",
+      "tier_read": "No central point. You keep: local by default, open licence, you can leave with the data."
     },
     {
       "name": "pgmnemo",
@@ -1607,11 +1693,11 @@
       "data_location": "local",
       "one_liner": "PostgreSQL extension for provenance-gated hybrid-vector memory",
       "confidence": "medium",
-      "stars": 6,
-      "pushed_at": "2026-08-31T09:27:18Z",
+      "stars": 8,
+      "pushed_at": "2026-10-29T20:00:16Z",
       "forks": 1,
-      "activity_days": 6,
-      "activity_label": "this week",
+      "activity_days": 52,
+      "activity_label": "52d ago",
       "enrichment": {
         "export": {
           "v": "sqlite",
@@ -1629,7 +1715,9 @@
           "sr": true
         },
         "op": "operational"
-      }
+      },
+      "tier": "S",
+      "tier_read": "No central point. You keep: local by default, open licence, you can leave with the data."
     },
     {
       "name": "Llongterm",
@@ -1666,7 +1754,9 @@
           "c": "low"
         },
         "op": "aspirational"
-      }
+      },
+      "tier": "C",
+      "tier_read": "Central points: hosted only, data lives in the vendor cloud, closed licence, no real export. You keep little of your own."
     },
     {
       "name": "Pieces",
@@ -1706,7 +1796,9 @@
           "sr": true
         },
         "op": "operational"
-      }
+      },
+      "tier": "C",
+      "tier_read": "Central points: self-host is partial, closed licence. You keep: local or cloud, your choice, you can leave with the data."
     },
     {
       "name": "Pinecone Assistant",
@@ -1746,7 +1838,9 @@
           "sr": true
         },
         "op": "operational"
-      }
+      },
+      "tier": "C",
+      "tier_read": "Central points: hosted only, data lives in the vendor cloud, closed licence. You keep little of your own."
     },
     {
       "name": "OpenAI Conversations",
@@ -1785,7 +1879,9 @@
           "c": "med"
         },
         "op": "operational"
-      }
+      },
+      "tier": "C",
+      "tier_read": "Central points: hosted only, data lives in the vendor cloud, closed licence. You keep little of your own."
     },
     {
       "name": "Claude memory tool",
@@ -1825,7 +1921,10 @@
           "sr": true
         },
         "op": "operational"
-      }
+      },
+      "tier": "C",
+      "tier_read": "Central points: self-host is partial, closed licence. You keep: local or cloud, your choice, you can leave with the data.",
+      "tier_note": "Files stay on your side, but the tool only works with one vendor's model: stays C."
     },
     {
       "name": "mcp-memory-service",
@@ -1844,8 +1943,8 @@
       "one_liner": "Semantic-search MCP memory server; multiple vector backends",
       "confidence": "high",
       "status_note": "doobidoo GitHub account 404'd 2026-06-25 (dark interlude); repo restored and live again as of 2026-09-07. Forks also mirror under other owners (e.g. 27b-io/mcp-memory-service).",
-      "stars": 1929,
-      "pushed_at": "2026-09-07T06:28:34Z",
+      "stars": 2217,
+      "pushed_at": "2026-12-21T10:04:55Z",
       "forks": 299,
       "repo_gone": false,
       "activity_days": 0,
@@ -1867,7 +1966,9 @@
           "sr": true
         },
         "op": "operational"
-      }
+      },
+      "tier": "A",
+      "tier_read": "No central point. You keep: local or cloud, your choice, open licence, you can leave with the data."
     },
     {
       "name": "bourdon",
@@ -1888,8 +1989,8 @@
       "stars": 0,
       "pushed_at": "2026-07-02T16:36:28Z",
       "forks": 0,
-      "activity_days": 66,
-      "activity_label": "66d ago",
+      "activity_days": 171,
+      "activity_label": "cold",
       "enrichment": {
         "export": {
           "v": "json",
@@ -1907,7 +2008,9 @@
           "sr": true
         },
         "op": "aspirational"
-      }
+      },
+      "tier": "B",
+      "tier_read": "Central points: licence limits reuse. You keep: local by default, source-available licence, you can leave with the data."
     },
     {
       "name": "egregore",
@@ -1925,11 +2028,11 @@
       "data_location": "both",
       "one_liner": "Multi-agent shared-cognition layer for Claude Code / Codex; graph memory + session hooks",
       "confidence": "high",
-      "stars": 282,
-      "pushed_at": "2026-09-03T17:03:58Z",
+      "stars": 292,
+      "pushed_at": "2026-11-07T17:06:03Z",
       "forks": 11,
-      "activity_days": 3,
-      "activity_label": "this week",
+      "activity_days": 43,
+      "activity_label": "43d ago",
       "enrichment": {
         "export": {
           "v": "markdown",
@@ -1944,7 +2047,9 @@
           "c": "high"
         },
         "op": "operational"
-      }
+      },
+      "tier": "B",
+      "tier_read": "No central point. You keep: local or cloud, your choice, open licence, you can leave with the data."
     },
     {
       "name": "CORE",
@@ -1962,11 +2067,11 @@
       "data_location": "both",
       "one_liner": "Portable memory graph ('Personal AI OS') shareable across AI apps",
       "confidence": "med",
-      "stars": 1963,
-      "pushed_at": "2026-09-06T23:58:53Z",
+      "stars": 2042,
+      "pushed_at": "2026-12-06T05:36:09Z",
       "forks": 181,
-      "activity_days": 0,
-      "activity_label": "this week",
+      "activity_days": 15,
+      "activity_label": "15d ago",
       "enrichment": {
         "export": {
           "v": "graph-export",
@@ -1981,7 +2086,9 @@
           "c": "low"
         },
         "op": "operational"
-      }
+      },
+      "tier": "B",
+      "tier_read": "Central points: licence limits reuse. You keep: local or cloud, your choice, you can leave with the data."
     },
     {
       "name": "Hindsight",
@@ -1999,8 +2106,8 @@
       "data_location": "both",
       "one_liner": "Self-hostable memory server for agents: stores facts with when they happened and when they were said, recalled by hybrid search",
       "confidence": "high",
-      "stars": 62298,
-      "pushed_at": "2026-11-20T21:45:59Z",
+      "stars": 75531,
+      "pushed_at": "2026-12-21T10:05:36Z",
       "forks": 7393,
       "activity_days": 0,
       "activity_label": "this week",
@@ -2018,7 +2125,9 @@
           "c": "med"
         },
         "op": "operational"
-      }
+      },
+      "tier": "A",
+      "tier_read": "No central point. You keep: local or cloud, your choice, open licence, you can leave with the data."
     },
     {
       "name": "Reef",
@@ -2036,8 +2145,8 @@
       "data_location": "both",
       "one_liner": "Adjacent, not a memory store: a loop that records agent traces, evolves rules and skills, and keeps versioned snapshots",
       "confidence": "high",
-      "stars": 7656,
-      "pushed_at": "2026-11-21T02:17:14Z",
+      "stars": 7617,
+      "pushed_at": "2026-12-21T09:56:28Z",
       "forks": 731,
       "activity_days": 0,
       "activity_label": "this week",
@@ -2055,17 +2164,45 @@
           "c": "med"
         },
         "op": "operational"
-      }
+      },
+      "tier": "A",
+      "tier_read": "No central point. You keep: local or cloud, your choice, open licence, you can leave with the data."
     }
   ],
   "notes": [
     "Stars and last-activity come from the GitHub API at each refresh (the date above; rows added later say so below); SaaS-only products without a public repo show no stars.",
-    "Neutral resource: rows are not ranked editorially; default sort is GitHub stars (a popularity proxy, not a quality judgment).",
+    "One editorial read per row: the tier, our view of who holds the keys (how we tier: tiers.html). Everything else is counted, not judged; stars are a popularity proxy, not a quality judgment.",
     "memory_model is a simplified primary tag; many tools are hybrid. Licenses/pricing verified at curation date and can drift.",
     "Framework-native entries (LangMem, LlamaIndex, CrewAI, Semantic Kernel, Haystack) and the MCP reference server show stars for the parent project/monorepo, not the memory feature in isolation. Zep Cloud shows the stars of Graphiti, its open-source engine; the star total counts that repo once.",
     "Cells are tagged by evidence class: FACT (verifiable from repo, license, docs) and CLAIM (vendor self-reported, caveated).",
     "Benchmark figures are self-reported and not cross-comparable across tools; the full-context baseline (~73% on LoCoMo) often beats memory tools and is shown as the honest control.",
     "FACT axes export / temporal / governance were verified per-product from docs + repos (recon pass, 2026-06-14; Hindsight on 2026-11-18, Reef on 2026-11-19); 'self-reported' marks an axis confirmable only from the vendor's own docs.",
-    "Hindsight and Reef were added on 2026-11-21; their stars and activity are from that day, not the date above."
-  ]
+    "Hindsight and Reef joined the field on 2026-11-21; since the 2026-12-21 refresh every row's stars and activity are read on the date above."
+  ],
+  "tiers": {
+    "as_of": "2026-12-21",
+    "page": "tiers.html",
+    "bands": [
+      {
+        "id": "S",
+        "label": "Sovereign",
+        "meaning": "You keep the data, the model choice and the exit, with nothing central in the way."
+      },
+      {
+        "id": "A",
+        "label": "Strong",
+        "meaning": "Nothing central in the way and you can leave with the data; less local or less mature than S."
+      },
+      {
+        "id": "B",
+        "label": "Mixed",
+        "meaning": "Usable on your own terms, with one central point or a thin exit."
+      },
+      {
+        "id": "C",
+        "label": "Central",
+        "meaning": "Hosted, closed, or hard to leave: someone else holds a key."
+      }
+    ]
+  }
 }
