@@ -366,7 +366,7 @@
           <svg viewBox="0 0 580 260" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:580px;display:block;margin:0 auto;">
             <!-- Central hub -->
             <rect x="220" y="100" width="140" height="60" rx="3" fill="none" style="stroke:var(--d2)" stroke-width="1.5"/>
-            <text x="290" y="126" font-family="ui-monospace, Menlo, monospace" font-size="10" style="fill:var(--text)" text-anchor="middle">Great Hall</text>
+            <text x="290" y="126" font-family="ui-monospace, Menlo, monospace" font-size="10" style="fill:var(--text)" text-anchor="middle">Main hall</text>
             <text x="290" y="142" font-family="ui-monospace, Menlo, monospace" font-size="8" style="fill:var(--text-2)" text-anchor="middle">shared context</text>
 
             <!-- Room: Dev -->
@@ -639,7 +639,7 @@ valid_until: 2027-06-30</code></pre>
       <!-- Section 9 -->
       <section class="guide-section" id="words">
         <h2>09 · The words</h2>
-        <p>The kit needs nine words. Here they are in one place.</p>
+        <p>The words you meet most, in one place. Rooms, crystals and the garden are the three primitives from 01.</p>
 
         <dl class="words">
           <dt>Workfolder</dt>
@@ -649,7 +649,7 @@ valid_until: 2027-06-30</code></pre>
           <dt>Soul</dt>
           <dd><code>soul/SOUL.md</code>: your companion's character and what it has learned about you.</dd>
           <dt>Main hall</dt>
-          <dd>The room a new workfolder starts with.</dd>
+          <dd>The first room. It holds everything until a kind of work asks for its own room. <code>loci new</code> writes it for you; working by hand, you make your own.</dd>
           <dt>Room</dt>
           <dd>One area of work, loaded when you enter it. Its <code>AGENTS.md</code> says what it is for.</dd>
           <dt>Crystal</dt>
@@ -659,10 +659,8 @@ valid_until: 2027-06-30</code></pre>
           <dt>Garden</dt>
           <dd>Ideas worth growing, one per file.</dd>
           <dt>Gate</dt>
-          <dd>Nothing ships, sends or deletes outside the folder without your yes.</dd>
+          <dd>Your yes, asked before your agent changes a file that matters. With the optional hooks, <code>loci hook gate</code> asks for it (see 08).</dd>
         </dl>
-
-        <p>If a word is not on this list, the kit does not need it yet.</p>
 
         <div class="guide-pagination">
           <a href="#pitfalls" class="pg-link pg-prev">← 08 · Tips &amp; pitfalls</a>
