@@ -2066,6 +2066,6 @@
     "Cells are tagged by evidence class: FACT (verifiable from repo, license, docs) and CLAIM (vendor self-reported, caveated).",
     "Benchmark figures are self-reported and not cross-comparable across tools; the full-context baseline (~73% on LoCoMo) often beats memory tools and is shown as the honest control.",
     "FACT axes export / temporal / governance were verified per-product from docs + repos (recon pass, 2026-06-14; Hindsight on 2026-11-18, Reef on 2026-11-19); 'self-reported' marks an axis confirmable only from the vendor's own docs.",
-    "Hindsight and Reef were added on 2026-11-21; their stars and activity are from that day, not the date above."
+    "Hindsight and Reef joined the field on 2026-11-21; since the 2026-12-21 refresh every row's stars and activity are read on the date above."
   ]
 }
