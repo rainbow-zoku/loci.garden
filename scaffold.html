@@ -66,7 +66,8 @@ tr.row.t-S td{background:var(--tier-s)}
 tr.row.t-A td{background:var(--tier-a)}
 tr.row.t-B td{background:var(--tier-b)}
 tr.row.t-S td.p{box-shadow:inset 2px 0 0 var(--tier-line)}
-tr.row.t-S:hover td,tr.row.t-A:hover td,tr.row.t-B:hover td,tr.row.t-C:hover td{background:var(--bg-2)}
+tr.row.t-S:hover td,tr.row.t-A:hover td,tr.row.t-B:hover td,tr.row.t-C:hover td,
+tr.row.t-S[aria-expanded="true"] td,tr.row.t-A[aria-expanded="true"] td,tr.row.t-B[aria-expanded="true"] td{background:var(--bg-2)}
 .tchip{display:inline-block;min-width:18px;height:18px;line-height:16px;text-align:center;box-sizing:border-box;border:1px solid var(--border-2);border-radius:var(--radius);font-size:11px;font-weight:var(--fw-semibold);color:var(--text);margin-right:var(--sp-2);vertical-align:1px;font-variant-numeric:tabular-nums}
 .tchip.t-S{border-color:var(--tier-line);background:var(--tier-s)}
 .tierbar{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);margin:0 0 var(--sp-3)}
