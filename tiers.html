@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Crect%20width='100'%20height='100'%20fill='%23080808'/%3E%3Cpolygon%20points='50,5%2020,50%2050,50'%20fill='%23cacaca'/%3E%3Cpolygon%20points='50,5%2080,50%2050,50'%20fill='%239a9a9a'/%3E%3Cpolygon%20points='20,50%2050,95%2050,50'%20fill='%23686868'/%3E%3Cpolygon%20points='80,50%2050,95%2050,50'%20fill='%233c3c3c'/%3E%3C/svg%3E">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How we tier · loci.garden</title>
+  <meta name="description" content="How the field map tiers memory layers for AI agents: S, A, B, C, read from who holds the keys. The rubric, the thresholds, and how to contest a tier.">
+  <link rel="canonical" href="https://loci.garden/tiers.html">
+  <meta name="robots" content="index, follow">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="AI context declaration for loci.garden">
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="chrome.css">
+  <link rel="stylesheet" href="loci.css">
+  
+  <script defer src="https://analytics.loci.garden/script.js" data-website-id="e00d2f0a-fbd7-40bf-8740-cb1ab2a82b86"></script>
+  <meta property="og:image" content="https://loci.garden/assets/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="How we tier · loci.garden" />
+  <meta name="twitter:description" content="S, A, B, C: our read of who holds the keys in each AI memory layer, and how to contest it." />
+  <meta name="twitter:image" content="https://loci.garden/assets/og-image.png" />
+  <style>
+    .bands { list-style: none; margin: var(--sp-5) 0 var(--sp-6); padding: 0; display: grid; gap: var(--sp-2); }
+    .bands li { display: grid; grid-template-columns: 44px 1fr; gap: var(--sp-3); align-items: start;
+      padding: var(--sp-4); border: 1px solid var(--border-2); border-radius: var(--radius); }
+    .bands .t-S { background: rgba(145,127,215,.20); }
+    .bands .t-A { background: rgba(145,127,215,.11); }
+    .bands .t-B { background: rgba(145,127,215,.05); }
+    :root[data-theme="light"] .bands .t-S { background: rgba(94,120,52,.20); }
+    :root[data-theme="light"] .bands .t-A { background: rgba(94,120,52,.11); }
+    :root[data-theme="light"] .bands .t-B { background: rgba(94,120,52,.05); }
+    .bands .letter { font-family: var(--font-mono); font-size: 1.4rem; font-weight: 700; color: var(--text); line-height: 1; }
+    .bands .name { font-weight: 600; color: var(--text); }
+    .bands .rule { color: var(--text-2); font-size: 0.92rem; margin: var(--sp-1) 0 0; }
+    .about-wrap h2 { scroll-margin-top: 84px; }
+  </style>
+</head>
+<body>
+
+<!-- #include partials/_nav.html -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-home" href="/" aria-label="loci.garden home">
+      <span class="site-mark" aria-hidden="true"><svg viewBox="0 0 100 100"><polygon points="50,5 20,50 50,50" fill="#cacaca"/><polygon points="50,5 80,50 50,50" fill="#9a9a9a"/><polygon points="20,50 50,95 50,50" fill="#686868"/><polygon points="80,50 50,95 50,50" fill="#3c3c3c"/></svg></span>
+      <span class="site-wordmark">loci<span class="site-tld">.garden</span></span>
+    </a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/start.html" data-page="start" class="site-link">Start</a>
+      <a href="/design-primitives.html" data-page="primitives" class="site-link">Principles</a>
+      <a href="/guide.html" data-page="guide" class="site-link">Guide</a>
+      <a href="/download.html" data-page="download" class="site-link">Download</a>
+      <a href="/seed/" data-page="essays" class="site-link">Essays</a>
+    </nav>
+    <div class="site-tools">
+      <div class="site-slot" data-slot="dose"></div>
+      <a href="https://docs.loci.garden/" class="site-tool">Docs</a>
+      <a class="site-icon" href="https://github.com/huximaxi/loci" aria-label="GitHub">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+<!-- /include -->
+
+  <main>
+    <div class="about-wrap">
+
+      <h1>How we tier.</h1>
+
+      <p>The <a href="/scaffold.html">field map</a> counts 53 memory layers for AI agents. Everything on it is counted from repos, licences and docs, except one column: the tier. The tier is our read, and this page shows how we reach it, so you can check it or argue with it.</p>
+
+      <p><strong>The question a tier answers:</strong> when you put your memory in this tool, who holds the keys? A high tier means you do: the data, the choice of model, and the way out. It says nothing about recall quality or speed. For those, read the vendor's benchmarks, and the caveats on the map.</p>
+
+      <h2 id="bands">The four tiers</h2>
+
+      <ul class="bands" aria-label="Tiers">
+        <li class="t-S" id="s"><span class="letter">S</span><div><span class="name">Sovereign.</span> You keep the data, the model choice and the exit, with nothing central in the way.<p class="rule">You can leave with the data, no central point, an open licence, local by default, an active repo, and memory that evolves or shows its sources.</p></div></li>
+        <li class="t-A" id="a"><span class="letter">A</span><div><span class="name">Strong.</span> Nothing central in the way, and you can leave with the data.<p class="rule">You can leave with the data, no central point, and four rungs of the scaffold (or three, if it is local by default).</p></div></li>
+        <li class="t-B" id="b"><span class="letter">B</span><div><span class="name">Mixed.</span> Usable on your own terms, with one central point or a thin exit.<p class="rule">Everything that is not S, A or C.</p></div></li>
+        <li class="t-C" id="c"><span class="letter">C</span><div><span class="name">Central.</span> Hosted, closed, or hard to leave: someone else holds a key.<p class="rule">Hosted only, or two or more central points, or no real export and no open licence.</p></div></li>
+      </ul>
+
+      <h2 id="rungs">What we read</h2>
+
+      <p><strong>The rungs.</strong> Five facts per tool, the same ones the map shows. Persist: it stores beyond the context window. Recall: it has a retrieval structure (vector, graph, hybrid, episodic). Evolve: memory changes over time on its own (versioned, or decays and consolidates). Govern: it records where a memory came from, or gates what gets written. Own: it runs on your machine and exports to a real format.</p>
+
+      <p><strong>Central points.</strong> Each place a user cannot route around counts once: hosted only; self-hosting only in part; data kept in the vendor's cloud; a closed licence; a licence that limits reuse (source-available); no real export. Fewer is better. Zero is the bar for S and A.</p>
+
+      <p><strong>What you keep.</strong> Local by default, an open licence (MIT, Apache 2.0, AGPL), and a way to leave with your data.</p>
+
+      <h2 id="editorial">The one judgment</h2>
+
+      <p>The rules above set a tier from the facts. Then we allow one editorial step, one tier up or down at most, and only with a reason written next to it on the map. Today there are three: two unmaintained research references move down (you would maintain them alone), and one tool that runs locally with any model moves up.</p>
+
+      <h2 id="moves">What moves a tier</h2>
+
+      <p>A tier moves when a fact moves: a licence change, a self-host option, an export format, a repo going quiet. The map's metrics refresh every week and the tiers are re-read with them; each read carries its date on the map.</p>
+
+      <h2 id="interest">Our interest</h2>
+
+      <p>We build <a href="https://github.com/huximaxi/loci">loci</a>, a memory kit for agents, and our view of sovereignty is the same one this rubric encodes. That is why loci is not on the map: we do not tier ourselves. Read the tiers with that in mind.</p>
+
+      <h2 id="contest">Contest a tier</h2>
+
+      <p>If a fact is wrong, or you read a tool differently, <a href="https://github.com/huximaxi/loci/issues">open an issue</a> with the product name and the fact. A corrected fact changes the tier on the next refresh; a different reading gets a reply.</p>
+
+      <p style="font-family:var(--mono); font-size:0.72rem; color:var(--text-faint); margin-top:2rem;">Tiers read: 2026-12-21</p>
+
+    </div>
+  </main>
+
+<!-- #include partials/_footer.html -->
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <nav class="site-footer-nav" aria-label="Footer">
+      <a class="site-footer-link" href="/about.html">About</a>
+      <a class="site-footer-link" href="/download.html">Download</a>
+      <a class="site-footer-link" href="/scaffold.html">Field map</a>
+      <a class="site-footer-link" href="/zoku/">Contribute</a>
+    </nav>
+    <div class="site-footer-terms">
+      <p class="site-license">Code MIT. Writing CC BY 4.0.</p>
+      <p class="site-footer-files">
+        <a class="site-footer-link" href="/privacy.html">Privacy</a>
+        <a class="site-footer-link site-file" href="/.well-known/security.txt">security.txt</a>
+        <a class="site-footer-link site-file" href="/llms.txt">llms.txt</a>
+      </p>
+    </div>
+  </div>
+</footer>
+<!-- /include -->
+
+</body>
+</html>
