@@ -238,6 +238,19 @@
     }
 
     .pg-link:hover { color: var(--accent); }
+
+    .words { margin: 1rem 0 1.4rem; }
+    .words dt {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--text);
+      margin-top: 0.9rem;
+    }
+    .words dd {
+      margin: 0.2rem 0 0;
+      color: var(--text-2);
+      line-height: 1.6;
+    }
     .pg-next { text-align: right; }
   </style>
 </head>
@@ -286,6 +299,7 @@
           <li><a href="#multi-room">Multi-room thinking</a></li>
           <li><a href="#morning">The morning rhythm</a></li>
           <li><a href="#pitfalls">Tips &amp; pitfalls</a></li>
+          <li><a href="#words">The words</a></li>
         </ol>
       </div>
 
@@ -352,7 +366,7 @@
           <svg viewBox="0 0 580 260" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:580px;display:block;margin:0 auto;">
             <!-- Central hub -->
             <rect x="220" y="100" width="140" height="60" rx="3" fill="none" style="stroke:var(--d2)" stroke-width="1.5"/>
-            <text x="290" y="126" font-family="ui-monospace, Menlo, monospace" font-size="10" style="fill:var(--text)" text-anchor="middle">Great Hall</text>
+            <text x="290" y="126" font-family="ui-monospace, Menlo, monospace" font-size="10" style="fill:var(--text)" text-anchor="middle">Main hall</text>
             <text x="290" y="142" font-family="ui-monospace, Menlo, monospace" font-size="8" style="fill:var(--text-2)" text-anchor="middle">shared context</text>
 
             <!-- Room: Dev -->
@@ -616,6 +630,40 @@ valid_until: 2027-06-30</code></pre>
 
         <div class="guide-pagination">
           <a href="#morning" class="pg-link pg-prev">← 07 · The morning rhythm</a>
+          <a href="#words" class="pg-link pg-next">09 · The words →</a>
+        </div>
+      </section>
+
+      <hr class="guide-rule">
+
+      <!-- Section 9 -->
+      <section class="guide-section" id="words">
+        <h2>09 · The words</h2>
+        <p>The words you meet most, in one place. Rooms, crystals and the garden are the three primitives from 01.</p>
+
+        <dl class="words">
+          <dt>Workfolder</dt>
+          <dd>The one folder your AI reads and writes. <code>PALACE.md</code> at its root is its map.</dd>
+          <dt>Companion</dt>
+          <dd>The AI you work with, as its soul describes it.</dd>
+          <dt>Soul</dt>
+          <dd><code>soul/SOUL.md</code>: your companion's character and what it has learned about you.</dd>
+          <dt>Main hall</dt>
+          <dd>The first room. It holds everything until a kind of work asks for its own room. <code>loci new</code> writes it for you; working by hand, you make your own.</dd>
+          <dt>Room</dt>
+          <dd>One area of work, loaded when you enter it. Its <code>AGENTS.md</code> says what it is for.</dd>
+          <dt>Crystal</dt>
+          <dd>A fact established once, on one line, in a tier: ◆ confirmed, ◈ contextual (true for now), ◇ exploratory (a hunch).</dd>
+          <dt>Handover</dt>
+          <dd>Where the last session left off, and the next session's first move.</dd>
+          <dt>Garden</dt>
+          <dd>Ideas worth growing, one per file.</dd>
+          <dt>Gate</dt>
+          <dd>A rule in <code>PALACE.md</code>: your agent asks before anything ships, sends or deletes outside the folder. The optional <code>loci hook gate</code> adds a check for some file writes (see 08).</dd>
+        </dl>
+
+        <div class="guide-pagination">
+          <a href="#pitfalls" class="pg-link pg-prev">← 08 · Tips &amp; pitfalls</a>
           <span></span>
         </div>
       </section>
