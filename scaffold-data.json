@@ -86,7 +86,9 @@
           "c": "high"
         },
         "op": "operational"
-      }
+      },
+      "tier": "A",
+      "tier_read": "No central point. You keep: local by default, open licence, you can leave with the data."
     },
     {
       "name": "Mem0",
@@ -125,7 +127,10 @@
           "c": "med"
         },
         "op": "operational"
-      }
+      },
+      "tier": "A",
+      "tier_read": "No central point. You keep: local or cloud, your choice, open licence, you can leave with the data.",
+      "tier_note": "Extraction calls a model provider by default; a local model works, so it stays A."
     },
     {
       "name": "CrewAI Memory",
@@ -162,7 +167,9 @@
           "c": "high"
         },
         "op": "operational"
-      }
+      },
+      "tier": "A",
+      "tier_read": "No central point. You keep: local or cloud, your choice, open licence, you can leave with the data."
     },
     {
       "name": "LlamaIndex Memory",
@@ -199,7 +206,9 @@
           "c": "med"
         },
         "op": "operational"
-      }
+      },
+      "tier": "A",
+      "tier_read": "No central point. You keep: local or cloud, your choice, open licence, you can leave with the data."
     },
     {
       "name": "Khoj",
@@ -236,7 +245,9 @@
           "c": "low"
         },
         "op": "operational"
-      }
+      },
+      "tier": "A",
+      "tier_read": "No central point. You keep: local or cloud, your choice, open licence, you can leave with the data."
     },
     {
       "name": "Semantic Kernel",
@@ -273,7 +284,9 @@
           "c": "med"
         },
         "op": "mixed"
-      }
+      },
+      "tier": "B",
+      "tier_read": "No central point. You keep: local or cloud, your choice, open licence, you can leave with the data."
     },
     {
       "name": "Zep Cloud",
@@ -313,7 +326,9 @@
           "sr": true
         },
         "op": "operational"
-      }
+      },
+      "tier": "B",
+      "tier_read": "Central points: self-host is partial. You keep: local or cloud, your choice, open licence, you can leave with the data."
     },
     {
       "name": "Graphiti",
@@ -350,7 +365,9 @@
           "c": "high"
         },
         "op": "operational"
-      }
+      },
+      "tier": "S",
+      "tier_read": "No central point. You keep: local by default, open licence, you can leave with the data."
     },
     {
       "name": "Supermemory",
@@ -388,7 +405,9 @@
           "c": "med"
         },
         "op": "mixed"
-      }
+      },
+      "tier": "C",
+      "tier_read": "Central points: self-host is partial, no real export. You keep: local or cloud, your choice, open licence."
     },
     {
       "name": "Haystack",
@@ -425,7 +444,9 @@
           "c": "med"
         },
         "op": "mixed"
-      }
+      },
+      "tier": "B",
+      "tier_read": "Central points: no real export. You keep: local or cloud, your choice, open licence."
     },
     {
       "name": "Letta",
@@ -463,7 +484,10 @@
           "c": "med"
         },
         "op": "operational"
-      }
+      },
+      "tier": "A",
+      "tier_read": "No central point. You keep: local or cloud, your choice, open licence, you can leave with the data.",
+      "tier_note": "Runs as a local server with any model, and its agent files export whole."
     },
     {
       "name": "Cognee",
@@ -502,7 +526,9 @@
           "sr": true
         },
         "op": "operational"
-      }
+      },
+      "tier": "A",
+      "tier_read": "No central point. You keep: local or cloud, your choice, open licence, you can leave with the data."
     },
     {
       "name": "Generative Agents",
@@ -539,7 +565,10 @@
           "c": "med"
         },
         "op": "operational"
-      }
+      },
+      "tier": "B",
+      "tier_read": "No central point. You keep: local by default, open licence, you can leave with the data.",
+      "tier_note": "A research reference, not maintained; you would carry it alone."
     },
     {
       "name": "Memori",
@@ -579,7 +608,9 @@
           "sr": true
         },
         "op": "operational"
-      }
+      },
+      "tier": "A",
+      "tier_read": "No central point. You keep: local or cloud, your choice, open licence, you can leave with the data."
     },
     {
       "name": "MemU",
@@ -617,7 +648,9 @@
           "c": "med"
         },
         "op": "operational"
-      }
+      },
+      "tier": "B",
+      "tier_read": "No central point. You keep: local or cloud, your choice, open licence, you can leave with the data."
     },
     {
       "name": "txtai",
@@ -654,7 +687,9 @@
           "c": "med"
         },
         "op": "operational"
-      }
+      },
+      "tier": "B",
+      "tier_read": "No central point. You keep: local or cloud, your choice, open licence, you can leave with the data."
     },
     {
       "name": "MemOS",
@@ -693,7 +728,9 @@
           "c": "low"
         },
         "op": "mixed"
-      }
+      },
+      "tier": "A",
+      "tier_read": "No central point. You keep: local or cloud, your choice, open licence, you can leave with the data."
     },
     {
       "name": "Reor",
@@ -733,7 +770,9 @@
       },
       "archived": true,
       "status": "archived",
-      "status_note": "repository archived on GitHub (seen 2026-08-16); stars remain public, activity frozen"
+      "status_note": "repository archived on GitHub (seen 2026-08-16); stars remain public, activity frozen",
+      "tier": "A",
+      "tier_read": "No central point. You keep: local by default, open licence, you can leave with the data."
     },
     {
       "name": "Honcho",
@@ -770,7 +809,9 @@
           "c": "med"
         },
         "op": "operational"
-      }
+      },
+      "tier": "B",
+      "tier_read": "No central point. You keep: local or cloud, your choice, open licence, you can leave with the data."
     },
     {
       "name": "Smart Connections",
@@ -807,7 +848,9 @@
           "c": "med"
         },
         "op": "operational"
-      }
+      },
+      "tier": "B",
+      "tier_read": "Central points: licence limits reuse. You keep: local by default, you can leave with the data."
     },
     {
       "name": "ByteRover",
@@ -847,7 +890,9 @@
           "sr": true
         },
         "op": "operational"
-      }
+      },
+      "tier": "B",
+      "tier_read": "Central points: licence limits reuse. You keep: local or cloud, your choice, source-available licence, you can leave with the data."
     },
     {
       "name": "AutoGen / AG2",
@@ -884,7 +929,9 @@
           "c": "med"
         },
         "op": "operational"
-      }
+      },
+      "tier": "A",
+      "tier_read": "No central point. You keep: local by default, open licence, you can leave with the data."
     },
     {
       "name": "OpenMemory",
@@ -923,7 +970,9 @@
           "c": "med"
         },
         "op": "mixed"
-      }
+      },
+      "tier": "S",
+      "tier_read": "No central point. You keep: local by default, open licence, you can leave with the data."
     },
     {
       "name": "HippoRAG",
@@ -960,7 +1009,9 @@
           "c": "med"
         },
         "op": "operational"
-      }
+      },
+      "tier": "B",
+      "tier_read": "Central points: no real export. You keep: local by default, open licence."
     },
     {
       "name": "Basic Memory",
@@ -997,7 +1048,9 @@
           "c": "med"
         },
         "op": "operational"
-      }
+      },
+      "tier": "A",
+      "tier_read": "No central point. You keep: local or cloud, your choice, open licence, you can leave with the data."
     },
     {
       "name": "ReMe",
@@ -1034,7 +1087,9 @@
           "c": "med"
         },
         "op": "operational"
-      }
+      },
+      "tier": "S",
+      "tier_read": "No central point. You keep: local by default, open licence, you can leave with the data."
     },
     {
       "name": "Memobase",
@@ -1072,7 +1127,9 @@
           "c": "med"
         },
         "op": "operational"
-      }
+      },
+      "tier": "B",
+      "tier_read": "No central point. You keep: local or cloud, your choice, open licence, you can leave with the data."
     },
     {
       "name": "Memary",
@@ -1109,7 +1166,9 @@
           "c": "med"
         },
         "op": "aspirational"
-      }
+      },
+      "tier": "A",
+      "tier_read": "No central point. You keep: local by default, open licence, you can leave with the data."
     },
     {
       "name": "LangMem",
@@ -1146,7 +1205,9 @@
           "c": "med"
         },
         "op": "mixed"
-      }
+      },
+      "tier": "B",
+      "tier_read": "No central point. You keep: local or cloud, your choice, open licence, you can leave with the data."
     },
     {
       "name": "MemoryOS",
@@ -1183,7 +1244,9 @@
           "c": "med"
         },
         "op": "operational"
-      }
+      },
+      "tier": "A",
+      "tier_read": "No central point. You keep: local by default, open licence, you can leave with the data."
     },
     {
       "name": "A-MEM",
@@ -1220,7 +1283,9 @@
           "c": "med"
         },
         "op": "aspirational"
-      }
+      },
+      "tier": "B",
+      "tier_read": "Central points: no real export. You keep: local by default, open licence."
     },
     {
       "name": "Memind",
@@ -1259,7 +1324,9 @@
           "c": "med"
         },
         "op": "mixed"
-      }
+      },
+      "tier": "A",
+      "tier_read": "No central point. You keep: local or cloud, your choice, open licence, you can leave with the data."
     },
     {
       "name": "mcp-knowledge-graph",
@@ -1297,7 +1364,9 @@
           "c": "med"
         },
         "op": "operational"
-      }
+      },
+      "tier": "A",
+      "tier_read": "No central point. You keep: local by default, open licence, you can leave with the data."
     },
     {
       "name": "MemoryBank",
@@ -1334,7 +1403,10 @@
           "c": "med"
         },
         "op": "mixed"
-      }
+      },
+      "tier": "B",
+      "tier_read": "No central point. You keep: local by default, open licence, you can leave with the data.",
+      "tier_note": "A research reference, not maintained; you would carry it alone."
     },
     {
       "name": "MemoryMesh",
@@ -1374,7 +1446,9 @@
           "sr": true
         },
         "op": "mixed"
-      }
+      },
+      "tier": "A",
+      "tier_read": "No central point. You keep: local by default, open licence, you can leave with the data."
     },
     {
       "name": "Redis Agent Memory Server",
@@ -1411,7 +1485,9 @@
           "c": "med"
         },
         "op": "operational"
-      }
+      },
+      "tier": "S",
+      "tier_read": "No central point. You keep: local by default, open licence, you can leave with the data."
     },
     {
       "name": "OpenLore",
@@ -1434,7 +1510,9 @@
       "forks": 25,
       "activity_days": 0,
       "activity_label": "this week",
-      "enrichment": null
+      "enrichment": null,
+      "tier": "B",
+      "tier_read": "Central points: no real export. You keep: local by default, open licence."
     },
     {
       "name": "Remembrall",
@@ -1471,7 +1549,9 @@
           "c": "med"
         },
         "op": "aspirational"
-      }
+      },
+      "tier": "C",
+      "tier_read": "Central points: hosted only, data lives in the vendor cloud, closed licence, no real export. You keep little of your own."
     },
     {
       "name": "memory-mcp-server",
@@ -1511,7 +1591,9 @@
           "sr": true
         },
         "op": "operational"
-      }
+      },
+      "tier": "A",
+      "tier_read": "No central point. You keep: local by default, open licence, you can leave with the data."
     },
     {
       "name": "remnic",
@@ -1551,7 +1633,9 @@
           "sr": true
         },
         "op": "operational"
-      }
+      },
+      "tier": "S",
+      "tier_read": "No central point. You keep: local by default, open licence, you can leave with the data."
     },
     {
       "name": "Keel",
@@ -1589,7 +1673,9 @@
           "c": "med"
         },
         "op": "mixed"
-      }
+      },
+      "tier": "B",
+      "tier_read": "No central point. You keep: local by default, open licence, you can leave with the data."
     },
     {
       "name": "pgmnemo",
@@ -1629,7 +1715,9 @@
           "sr": true
         },
         "op": "operational"
-      }
+      },
+      "tier": "S",
+      "tier_read": "No central point. You keep: local by default, open licence, you can leave with the data."
     },
     {
       "name": "Llongterm",
@@ -1666,7 +1754,9 @@
           "c": "low"
         },
         "op": "aspirational"
-      }
+      },
+      "tier": "C",
+      "tier_read": "Central points: hosted only, data lives in the vendor cloud, closed licence, no real export. You keep little of your own."
     },
     {
       "name": "Pieces",
@@ -1706,7 +1796,9 @@
           "sr": true
         },
         "op": "operational"
-      }
+      },
+      "tier": "C",
+      "tier_read": "Central points: self-host is partial, closed licence. You keep: local or cloud, your choice, you can leave with the data."
     },
     {
       "name": "Pinecone Assistant",
@@ -1746,7 +1838,9 @@
           "sr": true
         },
         "op": "operational"
-      }
+      },
+      "tier": "C",
+      "tier_read": "Central points: hosted only, data lives in the vendor cloud, closed licence. You keep little of your own."
     },
     {
       "name": "OpenAI Conversations",
@@ -1785,7 +1879,9 @@
           "c": "med"
         },
         "op": "operational"
-      }
+      },
+      "tier": "C",
+      "tier_read": "Central points: hosted only, data lives in the vendor cloud, closed licence. You keep little of your own."
     },
     {
       "name": "Claude memory tool",
@@ -1825,7 +1921,10 @@
           "sr": true
         },
         "op": "operational"
-      }
+      },
+      "tier": "C",
+      "tier_read": "Central points: self-host is partial, closed licence. You keep: local or cloud, your choice, you can leave with the data.",
+      "tier_note": "Files stay on your side, but the tool only works with one vendor's model: stays C."
     },
     {
       "name": "mcp-memory-service",
@@ -1867,7 +1966,9 @@
           "sr": true
         },
         "op": "operational"
-      }
+      },
+      "tier": "A",
+      "tier_read": "No central point. You keep: local or cloud, your choice, open licence, you can leave with the data."
     },
     {
       "name": "bourdon",
@@ -1907,7 +2008,9 @@
           "sr": true
         },
         "op": "aspirational"
-      }
+      },
+      "tier": "B",
+      "tier_read": "Central points: licence limits reuse. You keep: local by default, source-available licence, you can leave with the data."
     },
     {
       "name": "egregore",
@@ -1944,7 +2047,9 @@
           "c": "high"
         },
         "op": "operational"
-      }
+      },
+      "tier": "B",
+      "tier_read": "No central point. You keep: local or cloud, your choice, open licence, you can leave with the data."
     },
     {
       "name": "CORE",
@@ -1981,7 +2086,9 @@
           "c": "low"
         },
         "op": "operational"
-      }
+      },
+      "tier": "B",
+      "tier_read": "Central points: licence limits reuse. You keep: local or cloud, your choice, you can leave with the data."
     },
     {
       "name": "Hindsight",
@@ -2018,7 +2125,9 @@
           "c": "med"
         },
         "op": "operational"
-      }
+      },
+      "tier": "A",
+      "tier_read": "No central point. You keep: local or cloud, your choice, open licence, you can leave with the data."
     },
     {
       "name": "Reef",
@@ -2055,17 +2164,45 @@
           "c": "med"
         },
         "op": "operational"
-      }
+      },
+      "tier": "A",
+      "tier_read": "No central point. You keep: local or cloud, your choice, open licence, you can leave with the data."
     }
   ],
   "notes": [
     "Stars and last-activity come from the GitHub API at each refresh (the date above; rows added later say so below); SaaS-only products without a public repo show no stars.",
-    "Neutral resource: rows are not ranked editorially; default sort is GitHub stars (a popularity proxy, not a quality judgment).",
+    "One editorial read per row: the tier, our view of who holds the keys (how we tier: tiers.html). Everything else is counted, not judged; stars are a popularity proxy, not a quality judgment.",
     "memory_model is a simplified primary tag; many tools are hybrid. Licenses/pricing verified at curation date and can drift.",
     "Framework-native entries (LangMem, LlamaIndex, CrewAI, Semantic Kernel, Haystack) and the MCP reference server show stars for the parent project/monorepo, not the memory feature in isolation. Zep Cloud shows the stars of Graphiti, its open-source engine; the star total counts that repo once.",
     "Cells are tagged by evidence class: FACT (verifiable from repo, license, docs) and CLAIM (vendor self-reported, caveated).",
     "Benchmark figures are self-reported and not cross-comparable across tools; the full-context baseline (~73% on LoCoMo) often beats memory tools and is shown as the honest control.",
     "FACT axes export / temporal / governance were verified per-product from docs + repos (recon pass, 2026-06-14; Hindsight on 2026-11-18, Reef on 2026-11-19); 'self-reported' marks an axis confirmable only from the vendor's own docs.",
     "Hindsight and Reef joined the field on 2026-11-21; since the 2026-12-21 refresh every row's stars and activity are read on the date above."
-  ]
+  ],
+  "tiers": {
+    "as_of": "2026-12-21",
+    "page": "tiers.html",
+    "bands": [
+      {
+        "id": "S",
+        "label": "Sovereign",
+        "meaning": "You keep the data, the model choice and the exit, with nothing central in the way."
+      },
+      {
+        "id": "A",
+        "label": "Strong",
+        "meaning": "Nothing central in the way and you can leave with the data; less local or less mature than S."
+      },
+      {
+        "id": "B",
+        "label": "Mixed",
+        "meaning": "Usable on your own terms, with one central point or a thin exit."
+      },
+      {
+        "id": "C",
+        "label": "Central",
+        "meaning": "Hosted, closed, or hard to leave: someone else holds a key."
+      }
+    ]
+  }
 }

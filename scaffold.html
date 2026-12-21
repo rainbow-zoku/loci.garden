@@ -59,6 +59,27 @@ tr.row{cursor:pointer;transition:opacity 220ms var(--ease)}
 tr.row:hover td,tr.row[aria-expanded="true"] td{background:var(--bg-2)}
 tr.row:focus-visible{outline:2px solid var(--accent-light);outline-offset:-2px}
 .pname{font-weight:var(--fw-medium);color:var(--text)}
+/* ── Tiers: our read, shaded by depth. Text never takes a hue. ───────── */
+:root{--tier-s:rgba(145,127,215,.20);--tier-a:rgba(145,127,215,.11);--tier-b:rgba(145,127,215,.05);--tier-line:rgba(145,127,215,.55)}
+:root[data-theme="light"]{--tier-s:rgba(94,120,52,.20);--tier-a:rgba(94,120,52,.11);--tier-b:rgba(94,120,52,.05);--tier-line:rgba(94,120,52,.6)}
+tr.row.t-S td{background:var(--tier-s)}
+tr.row.t-A td{background:var(--tier-a)}
+tr.row.t-B td{background:var(--tier-b)}
+tr.row.t-S td.p{box-shadow:inset 2px 0 0 var(--tier-line)}
+tr.row.t-S:hover td,tr.row.t-A:hover td,tr.row.t-B:hover td,tr.row.t-C:hover td,
+tr.row.t-S[aria-expanded="true"] td,tr.row.t-A[aria-expanded="true"] td,tr.row.t-B[aria-expanded="true"] td{background:var(--bg-2)}
+.tchip{display:inline-block;min-width:18px;height:18px;line-height:16px;text-align:center;box-sizing:border-box;border:1px solid var(--border-2);border-radius:var(--radius);font-size:11px;font-weight:var(--fw-semibold);color:var(--text);margin-right:var(--sp-2);vertical-align:1px;font-variant-numeric:tabular-nums}
+.tchip.t-S{border-color:var(--tier-line);background:var(--tier-s)}
+.tierbar{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);margin:0 0 var(--sp-3)}
+.tierbar .tlabel{font-size:var(--fs-xs);color:var(--text-2);margin-right:var(--sp-1)}
+.tpill{appearance:none;-webkit-appearance:none;background:none;border:1px solid var(--border-2);border-radius:999px;color:var(--text-2);font-family:inherit;font-size:var(--fs-xs);height:32px;padding:0 var(--sp-3);cursor:pointer;font-variant-numeric:tabular-nums}
+.tpill b{font-weight:var(--fw-semibold);color:var(--text);margin-right:var(--sp-1)}
+.tpill.t-S{background:var(--tier-s)}.tpill.t-A{background:var(--tier-a)}.tpill.t-B{background:var(--tier-b)}
+.tpill[aria-pressed="true"]{border-color:var(--text);color:var(--text)}
+.tpill:hover{border-color:var(--text-2)}
+.tierbar .tnote{font-size:var(--fs-xs);color:var(--text-2);margin-left:auto}
+.dtier{margin:0 0 var(--sp-3);font-size:var(--fs-sm)}
+.dtier .tchip{margin-right:var(--sp-2)}
 .aka{font-weight:var(--fw-regular);color:var(--text-2);font-size:var(--fs-xs)}
 .one{color:var(--text-2);font-size:var(--fs-xs);line-height:1.45;margin-top:2px}
 .sub-m{display:none;color:var(--text-2);font-size:var(--fs-xs);margin-top:2px}
@@ -118,6 +139,7 @@ details.how ul{margin:0;padding:0 0 0 var(--sp-4);color:var(--text-2);font-size:
   .sortsel{display:block}
   .search{max-width:none}
   .detail{padding:var(--sp-4)}
+  .tierbar .tnote{margin-left:0;flex-basis:100%}
 }
 
 @media (prefers-reduced-motion: reduce){
@@ -236,8 +258,14 @@ details.how ul{margin:0;padding:0 0 0 var(--sp-4);color:var(--text-2);font-size:
       <option value="stars">Sort: stars</option>
       <option value="pushed">Sort: last push</option>
       <option value="category">Sort: kind</option>
+      <option value="tier">Sort: tier</option>
     </select>
     <span class="count" id="count" aria-live="polite"></span>
+  </div>
+  <div class="tierbar" id="tierbar" role="group" aria-label="Filter by tier" hidden>
+    <span class="tlabel">Tier</span>
+    <span id="tpills"></span>
+    <a class="tnote" href="/tiers.html">Tiers are our read, not a benchmark. How we tier</a>
   </div>
 
   <table class="tbl">
@@ -354,7 +382,7 @@ function renderHead(){
   let s=`Counted <span class="age">${fmtDay(F.snap)}</span>, <span class="age">${age}</span> days ago.`;
   if(F.added) s+=` ${esc(F.added.names)} added <span class="age">${fmtDay(F.added.date)}</span>, their stars read that day.`;
   else if(F.later.size) s+=` ${F.later.size} ${F.later.size>1?'rows were':'row was'} read after that.`;
-  s+=` Rows are not ranked; stars measure popularity, not quality.`;
+  s+=F.S.tiers?` Tiers are our read of who holds the keys, dated <span class="age">${fmtDay(new Date(F.S.tiers.as_of+'T00:00:00Z'))}</span>; stars measure popularity, not quality.`:` Rows are not ranked; stars measure popularity, not quality.`;
   $('#dateline').innerHTML=s;
   const how=$('#how-list');
   if(how) how.innerHTML=(F.S.method?`<li>${esc(F.S.method)}</li>`:'')+(F.S.notes||[]).map(t=>`<li>${esc(t)}</li>`).join('');
@@ -363,14 +391,16 @@ function renderHead(){
 function openGateRows(){ showAllRows(); F.P.filter(p=>(ax(p,'governance')||{}).v==='provenance+review-gate').forEach((p,i,a)=>{ if(!T.open.has(p._id)) toggleRow(p._id); }); const first=F.P.slice().filter(p=>(ax(p,'governance')||{}).v==='provenance+review-gate').map(p=>document.getElementById(p._id)).filter(Boolean).sort((a,b)=>a.getBoundingClientRect().top-b.getBoundingClientRect().top)[0]; if(first) openRow(first.id); }
 
 /* ── Table ──────────────────────────────────────────────────────────── */
-const T={sort:{key:'name',dir:1},q:'',open:new Set(),filter:null /* fn(p)->bool, set by the sieve */,outsideLabel:null};
+const T={sort:{key:'name',dir:1},q:'',tier:null /* 'S'|'A'|'B'|'C' from the pills */,open:new Set(),filter:null /* fn(p)->bool, set by the sieve */,outsideLabel:null};
+const TIER_ORDER=['S','A','B','C'];
 const SORTS={
   name:p=>p.name.toLowerCase(),
   category:p=>p.category,
   memory_model:p=>p.memory_model,
   governance:p=>(ax(p,'governance')||{}).v||'~',
   stars:p=>p.stars,
-  pushed:p=>p.pushed_at?Date.parse(p.pushed_at):null
+  pushed:p=>p.pushed_at?Date.parse(p.pushed_at):null,
+  tier:p=>p.tier?TIER_ORDER.indexOf(p.tier):null
 };
 function cmp(a,b){
   const k=T.sort.key, f=SORTS[k];
@@ -399,8 +429,9 @@ function rowHTML(p,dim){
   const aka=p.aka?` <span class="aka">${esc(p.aka)}</span>`:'';
   const arch=(p.archived||p.status==='archived')?`<span class="word-arch">archived</span>`:'';
   const open=T.open.has(p._id);
-  return `<tr class="row" id="${p._id}" tabindex="0" aria-expanded="${open}" aria-controls="${p._id}-d" data-id="${p._id}" style="${dim?'opacity:.35':''}">
-    <td class="p"><div class="pname">${esc(p.name)}${aka}${arch}</div><div class="one">${esc(p.one_liner)}</div><div class="sub-m">${esc(p.category)} · ${esc(p.memory_model)}</div></td>
+  const tchip=p.tier?`<span class="tchip t-${esc(p.tier)}" title="Tier ${esc(p.tier)}: our read, see How we tier">${esc(p.tier)}</span>`:'';
+  return `<tr class="row${p.tier?' t-'+esc(p.tier):''}" id="${p._id}" tabindex="0" aria-expanded="${open}" aria-controls="${p._id}-d" data-id="${p._id}" style="${dim?'opacity:.35':''}">
+    <td class="p"><div class="pname">${tchip}${esc(p.name)}${aka}${arch}</div><div class="one">${esc(p.one_liner)}</div><div class="sub-m">${esc(p.category)} · ${esc(p.memory_model)}</div></td>
     <td class="k w2">${esc(p.category)}</td>
     <td class="m w2">${esc(p.memory_model)}</td>
     <td class="g">${govCell(p)}</td>
@@ -425,7 +456,10 @@ function detailHTML(p){
   const claim=bench?`<p class="claim"><span class="w">claim</span>${esc(bench)}<span class="cav">${esc(F.benchNote)}</span></p>`:'';
   const pushed=p.pushed_at?`${fmtDay(new Date(p.pushed_at))} (${STATUS_WORD[p._st]})`:'no public repo';
   const links=[p.url?`<a href="${esc(p.url)}" rel="noopener">Site</a>`:'',p.github?`<a href="https://github.com/${esc(p.github)}" rel="noopener">github.com/${esc(p.github)}</a>`:''].join('');
+  const band=p.tier&&F.S.tiers?(F.S.tiers.bands||[]).find(b=>b.id===p.tier):null;
+  const tierLine=band?`<p class="dtier"><span class="tchip t-${esc(p.tier)}">${esc(p.tier)}</span><b>${esc(band.label)}.</b> ${esc(p.tier_read||band.meaning)}${p.tier_note?` <span class="w2">${esc(p.tier_note)}</span>`:''} <a href="/tiers.html#${esc(p.tier.toLowerCase())}">How we tier</a></p>`:'';
   return `<div class="detail">
+    ${tierLine}
     <dl class="facts">
       <div><dt>Kind</dt><dd>${esc(p.category)}: ${esc(F.S.categories[p.category]||'')}</dd></div>
       <div><dt>Memory</dt><dd>${esc(p.memory_model)}</dd></div>
@@ -447,7 +481,7 @@ function detailHTML(p){
 }
 
 // a search can hide a row a chip names: show the whole field before opening it
-function showAllRows(){ if(T.q){ $('#q').value=''; T.q=''; renderTable(); } }
+function showAllRows(){ if(T.q||T.tier){ $('#q').value=''; T.q=''; setTier(null,true); renderTable(); } }
 function toggleRow(id){
   const tr=document.getElementById(id), d=document.getElementById(id+'-d');
   if(!tr||!d) return;
@@ -459,6 +493,7 @@ function toggleRow(id){
 }
 function openRow(id){ if(!document.getElementById(id)) showAllRows(); if(!T.open.has(id)) toggleRow(id); const tr=document.getElementById(id); if(tr){tr.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});tr.focus({preventScroll:true});} }
 
+function matchTier(p){ return !T.tier||p.tier===T.tier; }
 function matchQ(p){
   if(!T.q) return true;
   return (p.name+' '+(p.aka||'')+' '+p.one_liner+' '+p.category+' '+p.memory_model).toLowerCase().includes(T.q);
@@ -466,12 +501,12 @@ function matchQ(p){
 
 function renderTable(){
   const body=$('#tbody');
-  const rows=F.P.filter(matchQ).sort(cmp);
+  const rows=F.P.filter(p=>matchQ(p)&&matchTier(p)).sort(cmp);
   document.querySelectorAll('.tbl th[data-k]').forEach(th=>{
     if(th.dataset.k===T.sort.key) th.setAttribute('aria-sort',T.sort.dir>0?'ascending':'descending'); else th.removeAttribute('aria-sort');
   });
   if(!rows.length){
-    body.innerHTML=`<tr><td colspan="6" class="empty">Nothing in the field matches “${esc(T.q)}”. <button class="textbtn" id="clearq">Clear the search</button></td></tr>`;
+    body.innerHTML=`<tr><td colspan="6" class="empty">Nothing in the field matches “${esc(T.q)}”${T.tier?` in tier ${esc(T.tier)}`:''}. <button class="textbtn" id="clearq">Clear the search</button></td></tr>`;
     $('#clearq').onclick=()=>{$('#q').value='';T.q='';renderTable();$('#q').focus();};
     $('#count').textContent=`0 of ${F.n}`; return;
   }
@@ -480,15 +515,37 @@ function renderTable(){
     const inn=rows.filter(T.filter), out=rows.filter(p=>!T.filter(p));
     html=inn.map(p=>rowHTML(p,false)).join('');
     if(out.length) html+=`<tr class="divider"><td colspan="6" class="w2" style="font-size:12px;padding-top:24px">${esc(T.outsideLabel?T.outsideLabel(out.length):`Outside your line · ${out.length}`)}</td></tr>`+out.map(p=>rowHTML(p,true)).join('');
-    $('#count').textContent=T.q?`${rows.length} of ${F.n} match`:'';
+    $('#count').textContent=(T.q||T.tier)?`${rows.length} of ${F.n} match`:'';
   } else {
     html=rows.map(p=>rowHTML(p,false)).join('');
-    $('#count').textContent=T.q?`${rows.length} of ${F.n} match`:`${F.n} in the field`;
+    $('#count').textContent=(T.q||T.tier)?`${rows.length} of ${F.n} match`:`${F.n} in the field`;
   }
   body.innerHTML=html;
 }
 
+/* Tier pills: one tier at a time, or all. The choice lives in the address
+   (#tier=S) so a filtered view can be shared. */
+function renderTiers(){
+  const bar=$('#tierbar'); if(!F.S.tiers){bar.hidden=true;return;}
+  const n=t=>F.P.filter(p=>p.tier===t).length;
+  const pill=(t,label,count)=>`<button type="button" class="tpill${t?' t-'+t:''}" data-t="${t||''}" aria-pressed="${(T.tier||'')===(t||'')}">${t?`<b>${t}</b>`:''}${esc(label)} ${count}</button>`;
+  $('#tpills').innerHTML=pill(null,'All',F.n)+' '+TIER_ORDER.map(t=>{const b=(F.S.tiers.bands||[]).find(x=>x.id===t);return pill(t,b?b.label:t,n(t));}).join(' ');
+  bar.hidden=false;
+}
+function setTier(t,quiet){
+  T.tier=TIER_ORDER.includes(t)?t:null;
+  const want=T.tier?'#tier='+T.tier:'';
+  if(location.hash!==want) history.replaceState(null,'',location.pathname+location.search+want);
+  document.querySelectorAll('.tpill').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.t||'')===(T.tier||''))));
+  if(!quiet) renderTable();
+}
+function tierFromHash(){ const m=/^#tier=([SABC])$/i.exec(location.hash); return m?m[1].toUpperCase():null; }
+
 function wireTable(){
+  renderTiers();
+  $('#tpills').addEventListener('click',e=>{const b=e.target.closest('.tpill'); if(b) setTier(b.dataset.t||null);});
+  window.addEventListener('hashchange',()=>{const t=tierFromHash(); if(t!==T.tier) setTier(t);});
+  { const t=tierFromHash(); if(t) setTier(t,true); }
   $('#q').addEventListener('input',e=>{T.q=e.target.value.trim().toLowerCase();renderTable();});
   document.querySelectorAll('.tbl th[data-k] button').forEach(b=>b.addEventListener('click',()=>setSort(b.parentElement.dataset.k)));
   const sel=$('#sortsel'); if(sel) sel.addEventListener('change',e=>{T.sort.key=e.target.value;T.sort.dir=(e.target.value==='stars'||e.target.value==='pushed')?-1:1;renderTable();});
