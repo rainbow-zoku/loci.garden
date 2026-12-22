@@ -151,10 +151,10 @@ The file-based workfolder remains the core and always works without any app.
 - Wizard - clone the kit, open FIRST-SESSION.md, your AI walks the ritual with you
 - LLMAGE - templates, primitives and CLI source, read and run from the terminal
 
-**Methodology (loci-core 2.0 stable, 2.1-candidate in the kit)**
+**Methodology (loci-core 2.0 stable, 2.7.0 candidate in the kit)**
 Plain-text templates your AI reads: AGENTS.md room files, soul files, garden, session handovers.
 loci-core v1.0 added: garden health process, crystal pin (pinned: true / pinned_until: DATE), session strategy as room attribute (always-load / on-demand / per-session), observation scope in soul files, synthesis automation (auto_apply: false - proposes, human confirms), peer cards (_USER.md - human-authored, not auto-extracted).
-Version tracker (2.0 stable, 2.1-candidate, and what each release added): https://github.com/huximaxi/loci/blob/main/PALACE-METHODOLOGY.md
+Version tracker (2.0 stable, 2.7.0 candidate, and what each release added): https://github.com/huximaxi/loci/blob/main/PALACE-METHODOLOGY.md
 GitHub: https://github.com/huximaxi/loci/tree/main/templates
 
 **Monorepo:** https://github.com/huximaxi/loci
