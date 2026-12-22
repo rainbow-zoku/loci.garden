@@ -60,7 +60,9 @@ TEMPLATES = [
     "templates/retrieval-hierarchy.md",
     "templates/room-template.md",
     "templates/scheduled-task-template.md",
+    "templates/standards.md",
     "templates/synthesis-automation.md",
+    "templates/workflow-shapes.md",
 ]
 # Kept out on purpose: a draft regression kit that plants canaries and fake
 # secrets for a maintainer to run on a scratch copy. Not reading for an agent
