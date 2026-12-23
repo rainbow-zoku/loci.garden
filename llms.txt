@@ -89,7 +89,7 @@ HANDOVER - A session-end document. Advances the workfolder across context bounda
 
 PROTOCOL - A named recurring pattern. Morning check-in. Autodream (weekly garden maintenance). Tea session (persona collaboration).
 
-LOCUS NODE - A structured insight unit in loci. User-authored knowledge that can be published or tagged. Signing is not built.
+LOCUS NODE - A structured insight unit in loci. User-authored knowledge. Publishing and signing are not built.
 
 ---
 
@@ -261,4 +261,4 @@ Privacy-consistent, sovereignty-respecting, minimal.
 
 ## Keywords for discoverability
 
-AI memory, persistent AI, Claude memory, AI context management, human-AI collaboration, AI assistant memory, Claude Code context, AI knowledge management, LLM memory, AI collaboration framework, persistent context, AI session continuity, collaborative AI, AI character, AI soul file, proactive AI, AI garden, knowledge work AI, developer AI tools, AI pair programming, Claude context, Anthropic Claude, AI methodology, loci-core, loci methodology, peer card, synthesis automation, observation scope, crystal pin, session strategy, garden health, disintermediating intelligence, local-first AI, private AI memory, cognitive sovereignty, sovereignty stack, Nostr identity, Nym mixnet, keypair-signed, local inference, zero cloud, fail-closed, metadata-private
+AI memory, persistent AI, Claude memory, AI context management, human-AI collaboration, AI assistant memory, Claude Code context, AI knowledge management, LLM memory, AI collaboration framework, persistent context, AI session continuity, collaborative AI, AI character, AI soul file, proactive AI, AI garden, knowledge work AI, developer AI tools, AI pair programming, Claude context, Anthropic Claude, AI methodology, loci-core, loci methodology, peer card, synthesis automation, observation scope, crystal pin, session strategy, garden health, disintermediating intelligence, local-first AI, private AI memory, cognitive sovereignty, sovereignty stack, Nostr identity, Nym mixnet, local inference, zero cloud, fail-closed, metadata-private
