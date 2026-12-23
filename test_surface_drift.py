@@ -16,13 +16,20 @@ GOOD = {
     "release.json": json.dumps({"tag_name": "v4.5.6", "assets": [
         {"name": "loci-v4.5.6-macos-arm64", "digest": "sha256:" + BINARY},
         {"name": "kit.zip", "digest": "sha256:" + KIT_ZIP}]}),
-    "site/download.html": f"<p>v4.5.6</p><code>{BINARY}</code><code>{KIT_ZIP}</code>",
-    "site/features.html": "as of v4.5.6, was v4.4.0",
+    "site/download.html": f"<p>v4.5.6</p>curl /v4.5.6/loci-v4.5.6-macos-arm64<code>{BINARY}</code><code>{KIT_ZIP}</code>",
+    "site/features.html": "Every tag since v2.0.0 is signed (the newest is v4.5.6)",
+    "site/llms.txt": "(loci-core 2.0 stable, 4.5.6 candidate in the kit)",
     "site/llms-full.txt": "## [v4.5.6]\n## [v4.4.0]\n",
-    "docs/docs/index.md": "v4.5.6",
+    "docs/docs/index.md": '<meta content="VitePress v1.6.4"> v4.5.6',
     "docs/docs/reference/cli.md": "as of v4.5.6",
     "docs/docs/changelog.md": "## v4.5.6\n## v4.4.0\n",
-    "docs/docs/getting-started/llmage.md": "loci-v4.5.6-macos-arm64 from v4.5.6",
+    "docs/docs/architecture.md": "Since v2.0.0 one line. The release is v4.5.6. Current: 4.5.6, a candidate",
+    "docs/docs/faq.md": "v4.5.6. The app was archived in v0.7.0-beta",
+    "docs/docs/contributing.md": "CLI, v4.5.6. The log format (0.2.0)",
+    "docs/docs/concepts/index.md": "v4.5.6, before v5.0.0-rc.1",
+    "docs/docs/rooms/index.md": "(v4.5.6)",
+    "docs/docs/extension/index.md": "(v4.5.6)",
+    "docs/docs/getting-started/llmage.md": "v4.5.6\nloci --version   # loci 4.5.6 (loci format 2)",
     "docs/docs/getting-started/scholar.md": "v4.5.6",
     "kit/README.md": "share one version line (4.5.6, format 2)",
     "kit/loci-cli/Cargo.toml": '[package]\nversion = "4.5.6"\n',
@@ -49,12 +56,12 @@ class Drift(unittest.TestCase):
         line = next(l for l in out.splitlines() if l.startswith("DRIFT"))
         for s in says:
             self.assertIn(s, line)
-        self.assertIn("10 pages, 1 drifted, 0 unread", out)
+        self.assertIn("17 pages, 1 drifted, 0 unread", out)
 
     def test_pages_that_agree_pass(self):
         code, out = self.run_with()
         self.assertEqual(code, 0, out)
-        self.assertIn("10 pages, 0 drifted, 0 unread", out)
+        self.assertIn("17 pages, 0 drifted, 0 unread", out)
 
     def test_every_page_left_at_the_old_version_is_named(self):
         for name in GOOD:
@@ -64,13 +71,29 @@ class Drift(unittest.TestCase):
                     self.drifts(name, GOOD[name].replace("4.5.6", "4.4.0"), f"{where} {page}:", "4.4.0")
 
     def test_a_page_ahead_of_the_release_or_with_no_version(self):
-        self.drifts("site/features.html", "as of v4.6.0", "newest version named is 4.6.0")
+        self.drifts("site/features.html", "as of v4.6.0", "names 4.6.0; does not name the release")
+        self.drifts("site/llms-full.txt", "## [v4.6.0]", "newest version named is 4.6.0")
         self.drifts("docs/docs/index.md", "no number here", "names no version")
         self.drifts("kit/README.md", "no number here", "states no version")
 
+    def test_one_stale_mention_beside_a_right_one(self):
+        for name, stale in (("site/features.html", "the newest is v4.4.0"), ("docs/docs/index.md", "v4.4.0"),
+                            ("docs/docs/index.md", "loci-v4.4.0-macos-arm64"),
+                            ("docs/docs/getting-started/llmage.md", "# loci 4.4.0 (loci format 2)"),
+                            ("docs/docs/architecture.md", "Current: 4.4.0, a candidate"),
+                            ("site/llms.txt", "4.4.0 candidate")):
+            with self.subTest(stale):
+                self.drifts(name, f"{GOOD[name]} {stale}", "names 4.4.0")
+
+    def test_the_version_of_vitepress_is_not_ours(self):
+        for v in ("4.5.6", "4.4.0", "9.0.0"):
+            self.drifts("docs/docs/index.md", f"VitePress v{v}", "names no version")
+            code, out = self.run_with(files={"docs/docs/index.md": f"VitePress v{v} and v4.5.6"})
+            self.assertEqual(code, 0, out)
+
     def test_the_download_page(self):
         page = "site/download.html"
-        self.drifts(page, GOOD[page] + "v4.4.0", "still names 4.4.0")
+        self.drifts(page, GOOD[page].replace("loci-v4.5.6-macos", "loci-v4.4.0-macos"), "names 4.4.0")
         self.drifts(page, GOOD[page].replace(BINARY, ""), "binary's checksum is not on the page")
         self.drifts(page, GOOD[page].replace(KIT_ZIP, OTHER), "c3c3c3c3c3c3... belongs to no file")
         self.drifts(page, GOOD[page].replace(BINARY, BINARY[:-1] + "2"), "not on the page", "belongs to no file")
@@ -79,6 +102,11 @@ class Drift(unittest.TestCase):
         code, out = self.run_with(files={"kit/README.md": "share one version line (4.6.0,",
                                          "kit/loci-cli/Cargo.toml": 'version = "4.6.0-rc.1"\n'})
         self.assertEqual(code, 0, out)
+
+    def test_a_release_that_is_not_a_plain_version_is_said_plainly(self):
+        code, out = self.run_with(files={"release.json": GOOD["release.json"].replace("v4.5.6\"", "v5.0.0-rc.1\"", 1)})
+        self.assertEqual(code, 2, out)
+        self.assertIn("v5.0.0-rc.1 is not a plain vX.Y.Z release", out)
 
     def test_what_cannot_be_read_is_not_a_pass(self):
         for name, line in (("site/features.html", "UNREAD  site features.html"),

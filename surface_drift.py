@@ -7,7 +7,8 @@
 
 Truth is the kit's latest GitHub release: its version and the checksums of its files.
 Public reads only, no login, writes nothing. Run it by hand after a release or a deploy.
-It checks version numbers and checksums. It cannot judge wording.
+It checks version numbers and checksums on the pages listed below, not every page, and it cannot
+judge wording. A page that names a version newer than the release, even as a plan, is reported.
 
 Exit 0: all agree. 1: something drifted. 2: something could not be read.
 Tests: python3 test_surface_drift.py
@@ -22,11 +23,17 @@ from pathlib import Path
 
 RELEASE = "https://api.github.com/repos/huximaxi/loci/releases/latest"
 REPO = "https://raw.githubusercontent.com/huximaxi/loci/main/"
-SITE = ["download.html", "features.html", "llms-full.txt"]
+SITE = ["download.html", "features.html", "llms.txt", "llms-full.txt"]
 DOCS = {
     "index.md": "",
     "reference/cli.md": "reference/cli",
     "changelog.md": "changelog",
+    "architecture.md": "architecture",
+    "faq.md": "faq",
+    "contributing.md": "contributing",
+    "concepts/index.md": "concepts/",
+    "rooms/index.md": "rooms/",
+    "extension/index.md": "extension/",
     "getting-started/llmage.md": "getting-started/llmage",
     "getting-started/scholar.md": "getting-started/scholar",
 }
@@ -35,7 +42,15 @@ KIT = {
     "README.md": re.compile(r"share one version line \((\d+)\.(\d+)\.(\d+)"),
     "loci-cli/Cargo.toml": re.compile(r'^version = "(\d+)\.(\d+)\.(\d+)', re.M),
 }
-VTAG = re.compile(r"(?<![\w.])v(\d+)\.(\d+)\.(\d+)(?!-?\w)")
+# These two list old releases on purpose, so only their newest version counts.
+HISTORY = {"llms-full.txt", "changelog.md"}
+NUM = r"(\d+)\.(\d+)\.(\d+)(?!\w|\.\d|-(?:alpha|beta|rc))"
+# v1.2.3 anywhere (also inside loci-v1.2.3-macos-arm64), but not "since v1.2.3", which is history
+VTAG = re.compile(r"(?<![\w.])(?<!since )(?<!Since )v" + NUM)
+# the same without the v, where a page states the current version that way
+BARE = re.compile(r"(?:\bloci |\bCurrent: )" + NUM + r"|(?<![\w.])(\d+)\.(\d+)\.(\d+)(?= candidate)")
+# VitePress writes its own version into every docs page
+VITEPRESS = re.compile(r"VitePress v\d+\.\d+\.\d+")
 SHA = re.compile(r"(?<![0-9a-f])[0-9a-f]{64}(?![0-9a-f])")
 
 
@@ -54,7 +69,10 @@ def show(v):
 def read_release(text):
     """The released version, the checksum of the macOS binary, and every checksum."""
     rel = json.loads(text)
-    want = tuple(map(int, re.fullmatch(r"v(\d+)\.(\d+)\.(\d+)", rel["tag_name"]).groups()))
+    tag = re.fullmatch(r"v(\d+)\.(\d+)\.(\d+)", rel["tag_name"])
+    if not tag:
+        raise ValueError(f"{rel['tag_name']} is not a plain vX.Y.Z release")
+    want = tuple(map(int, tag.groups()))
     sums = {a["name"]: a["digest"].removeprefix("sha256:") for a in rel["assets"]}
     binary = next(d for n, d in sums.items() if n.endswith("macos-arm64"))
     return want, binary, set(sums.values())
@@ -68,20 +86,25 @@ def judge(name, text, want, binary, sums):
         if got and got >= want:
             return []
         return [f"version is {show(got)}, older than the release" if got else "states no version"]
-    tags = {tuple(map(int, m)) for m in VTAG.findall(text)}
+    text = VITEPRESS.sub("", text)
+    found = {tuple(int(n) for n in m if n) for m in VTAG.findall(text) + BARE.findall(text)}
     out = []
-    if not tags:
+    if not found:
         out.append("names no version")
-    elif max(tags) != want:
-        out.append(f"newest version named is {show(max(tags))}")
+    elif name in HISTORY:
+        if max(found) != want:
+            out.append(f"newest version named is {show(max(found))}")
+    else:
+        off = sorted(found - {want})
+        if off:
+            out.append(f"names {', '.join(map(show, off))}")
+        if want not in found:
+            out.append("does not name the release")
     if name == "download.html":
-        old = sorted(t for t in tags if t < want)
-        if old:
-            out.append("still names " + ", ".join(map(show, old)))
-        found = set(SHA.findall(text))
-        if binary not in found:
+        on_page = set(SHA.findall(text))
+        if binary not in on_page:
             out.append("the released binary's checksum is not on the page")
-        out += [f"checksum {h[:12]}... belongs to no file in this release" for h in sorted(found - sums)]
+        out += [f"checksum {h[:12]}... belongs to no file in this release" for h in sorted(on_page - sums)]
     return out
 
 

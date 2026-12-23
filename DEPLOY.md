@@ -7,7 +7,7 @@
 - **Repo**: https://github.com/rainbow-zoku/loci.garden
 - **Build**: none needed to deploy; the site is static files. Sync shared partials locally with `python3 build.py` before committing.
 - **Agent text**: `llms-full.txt` is a copy of the kit's latest release. After each kit release tag, run `python3 llms_full.py ../loci` (add `--check` to see whether it is stale) and commit the result.
-- **Drift check**: `python3 surface_drift.py` compares the version numbers and checksums on the live site and docs with the kit's latest release. Run it after a release or a deploy; it writes nothing.
+- **Drift check**: `python3 surface_drift.py` compares the version numbers and checksums on the main live pages (listed in the script) with the kit's latest release. Run it after a release or a deploy; it writes nothing.
 
 Keep drafts, audits, backups and one-off scripts out of the repo (`.gitignore` refuses the common shapes).
 
