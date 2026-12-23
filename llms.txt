@@ -75,7 +75,7 @@ The result: your AI feels like a colleague after a dozen sessions, not a strange
 
 ## Core concepts
 
-WORKFOLDER - The whole setup: one nested folder of fixed places (rooms, soul, garden, protocols). Belongs to a human–AI pair. A workfolder is the folder with PALACE.md at its root. A few file names still say PALACE (PALACE.md, PALACE-METHODOLOGY.md) until 3.0; the prose word is workfolder.
+WORKFOLDER - The whole setup: one nested folder of fixed places (rooms, soul, garden, skills). Belongs to a human–AI pair. A workfolder is the folder with PALACE.md at its root. A few file names still say PALACE (PALACE.md, PALACE-METHODOLOGY.md); the prose word is workfolder.
 
 ROOM - A named context space. Has an AGENTS.md (its room file; CLAUDE.md also counts), crystals, and purpose. "Dev Room" feels different from "Research Room."
 
@@ -89,7 +89,7 @@ HANDOVER - A session-end document. Advances the workfolder across context bounda
 
 PROTOCOL - A named recurring pattern. Morning check-in. Autodream (weekly garden maintenance). Tea session (persona collaboration).
 
-LOCUS NODE - A structured insight unit in loci. User-authored knowledge that can be published, tagged, or signed with a Nostr keypair.
+LOCUS NODE - A structured insight unit in loci. User-authored knowledge that can be published or tagged. Signing is not built.
 
 ---
 
@@ -113,14 +113,14 @@ workfolder/
 ├── AGENTS.md           # Pointer to PALACE.md, read by Codex, opencode, Goose
 ├── CLAUDE.md           # One line, @AGENTS.md, so Claude Code reads the same pointer
 ├── soul/
-│   └── SOUL.md         # AI character, principles, perspective
+│   ├── SOUL.md         # AI character, principles, perspective
+│   └── handovers/      # Session-end documents
 ├── rooms/
 │   ├── dev/AGENTS.md   # Dev room context + crystals
 │   └── research/AGENTS.md
 ├── garden/
 │   └── plants/         # Named inquiries growing over time
-├── handovers/          # Session-end documents
-└── protocols/          # Recurring patterns (check-in, autodream)
+└── skills/             # Recurring procedures (session close, maintenance)
 ```
 
 Works with: Claude Code, Codex, opencode, Goose, Cursor, any AI that can read files. Agent-native. No dependencies.
