@@ -85,6 +85,9 @@ class Drift(unittest.TestCase):
                 self.drifts(name, GOOD[name].replace(old, old.replace("4.5.6", "4.4.0")),
                             "calls 4.4.0 the current release")
 
+    def test_a_history_page_without_the_new_release(self):
+        self.drifts("docs/docs/changelog.md", "## v4.5.5\n## v4.4.0\n", "newest version named is 4.5.5")
+
     def test_a_page_that_cannot_be_read_outranks_a_drifted_one(self):
         code, out = self.run_with(files={"site/llms.txt": None, "docs/docs/faq.md": "v4.4.0"})
         self.assertEqual(code, 2, out)
