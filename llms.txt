@@ -133,7 +133,7 @@ Storage: plain markdown in a folder you choose. Local-first by architecture.
 
 **Design primitives (non-negotiable; status 2026-11-01, full list at /design-primitives.html):**
 - Works today: plain text, local first (the CLI makes no network calls of its own, no telemetry), yours to carry (MIT), free to own. Sovereignty is never paywalled; auth is a feature, not a gate.
-- In progress: signed by you (the open code verifies signed records; key creation and signing are not built), stops instead of leaking (three silent fallbacks remain in the CLI), local models (Ollama setup exists, inference does not; when it ships, an offline local model never means a silent call to an external API).
+- In progress: signed by you (the open code verifies signed records; key creation and signing are not built), stops instead of leaking (three silent fallbacks remain in the CLI), local models (the CLI runs none yet; when it ships, an offline local model never means a silent call to an external API).
 - Not built yet: private on the wire. When sync ships it must fail closed: if private routing fails, sync pauses and never falls back to cleartext.
 - Sign-in, when it comes, keeps the private key outside loci's code (the NIP-07 path).
 
