@@ -7,8 +7,9 @@
 
 Truth is the kit's latest GitHub release: its version and the checksums of its files.
 Public reads only, no login, writes nothing. Run it by hand after a release or a deploy.
-It checks version numbers and checksums on the pages listed below, not every page, and it cannot
-judge wording. A page that names a version newer than the release, even as a plan, is reported.
+It checks version numbers on the pages listed below, not every page, and checksums only on
+download.html. It cannot judge wording, and it skips alpha, beta and rc versions. A page that
+names a full version newer than the release, even as a plan, is reported.
 
 Exit 0: all agree. 1: something drifted. 2: something could not be read.
 Tests: python3 test_surface_drift.py
@@ -42,13 +43,15 @@ KIT = {
     "README.md": re.compile(r"share one version line \((\d+)\.(\d+)\.(\d+)"),
     "loci-cli/Cargo.toml": re.compile(r'^version = "(\d+)\.(\d+)\.(\d+)', re.M),
 }
-# These two list old releases on purpose, so only their newest version counts.
+# These two list old releases on purpose: only their newest version counts, and any sentence
+# that says which release is the current one.
 HISTORY = {"llms-full.txt", "changelog.md"}
 NUM = r"(\d+)\.(\d+)\.(\d+)(?!\w|\.\d|-(?:alpha|beta|rc))"
 # v1.2.3 anywhere (also inside loci-v1.2.3-macos-arm64), but not "since v1.2.3", which is history
 VTAG = re.compile(r"(?<![\w.])(?<!since )(?<!Since )v" + NUM)
 # the same without the v, where a page states the current version that way
 BARE = re.compile(r"(?:\bloci |\bCurrent: )" + NUM + r"|(?<![\w.])(\d+)\.(\d+)\.(\d+)(?= candidate)")
+CURRENT = re.compile(r"(?:current release is|\*\*Kit release\*\*:) \**v?" + NUM)
 # VitePress writes its own version into every docs page
 VITEPRESS = re.compile(r"VitePress v\d+\.\d+\.\d+")
 SHA = re.compile(r"(?<![0-9a-f])[0-9a-f]{64}(?![0-9a-f])")
@@ -74,7 +77,7 @@ def read_release(text):
         raise ValueError(f"{rel['tag_name']} is not a plain vX.Y.Z release")
     want = tuple(map(int, tag.groups()))
     sums = {a["name"]: a["digest"].removeprefix("sha256:") for a in rel["assets"]}
-    binary = next(d for n, d in sums.items() if n.endswith("macos-arm64"))
+    binary = sums[f"loci-{rel['tag_name']}-macos-arm64"]
     return want, binary, set(sums.values())
 
 
@@ -94,6 +97,8 @@ def judge(name, text, want, binary, sums):
     elif name in HISTORY:
         if max(found) != want:
             out.append(f"newest version named is {show(max(found))}")
+        said = {tuple(map(int, m)) for m in CURRENT.findall(text)}
+        out += [f"calls {show(v)} the current release" for v in sorted(said - {want})]
     else:
         off = sorted(found - {want})
         if off:

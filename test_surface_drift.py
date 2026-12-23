@@ -3,26 +3,32 @@
 
     python3 test_surface_drift.py      # no network
 """
+import contextlib
+import io
 import json
 import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
+
+import surface_drift
 
 TOOL = Path(__file__).resolve().parent / "surface_drift.py"
 BINARY, KIT_ZIP, OTHER = "a1" * 32, "b2" * 32, "c3" * 32
 GOOD = {
     "release.json": json.dumps({"tag_name": "v4.5.6", "assets": [
+        {"name": "loci-other-v4.5.6-macos-arm64", "digest": "sha256:" + KIT_ZIP},
         {"name": "loci-v4.5.6-macos-arm64", "digest": "sha256:" + BINARY},
         {"name": "kit.zip", "digest": "sha256:" + KIT_ZIP}]}),
     "site/download.html": f"<p>v4.5.6</p>curl /v4.5.6/loci-v4.5.6-macos-arm64<code>{BINARY}</code><code>{KIT_ZIP}</code>",
     "site/features.html": "Every tag since v2.0.0 is signed (the newest is v4.5.6)",
     "site/llms.txt": "(loci-core 2.0 stable, 4.5.6 candidate in the kit)",
-    "site/llms-full.txt": "## [v4.5.6]\n## [v4.4.0]\n",
+    "site/llms-full.txt": "**Kit release**: v4.5.6 (abc)\n## [v4.5.6]\n## [v4.4.0]\n",
     "docs/docs/index.md": '<meta content="VitePress v1.6.4"> v4.5.6',
     "docs/docs/reference/cli.md": "as of v4.5.6",
-    "docs/docs/changelog.md": "## v4.5.6\n## v4.4.0\n",
+    "docs/docs/changelog.md": "## v4.5.6\n## v4.4.0\nThe current release is v4.5.6;",
     "docs/docs/architecture.md": "Since v2.0.0 one line. The release is v4.5.6. Current: 4.5.6, a candidate",
     "docs/docs/faq.md": "v4.5.6. The app was archived in v0.7.0-beta",
     "docs/docs/contributing.md": "CLI, v4.5.6. The log format (0.2.0)",
@@ -63,12 +69,42 @@ class Drift(unittest.TestCase):
         self.assertEqual(code, 0, out)
         self.assertIn("17 pages, 0 drifted, 0 unread", out)
 
-    def test_every_page_left_at_the_old_version_is_named(self):
+    def test_every_page_left_at_an_old_version_is_named(self):
         for name in GOOD:
-            if name != "release.json":
-                with self.subTest(name):
-                    where, page = name.replace("docs/docs/", "docs/").split("/", 1)
-                    self.drifts(name, GOOD[name].replace("4.5.6", "4.4.0"), f"{where} {page}:", "4.4.0")
+            for old in ("4.4.0", "4.5.5"):
+                if name != "release.json":
+                    with self.subTest(name, old=old):
+                        where, page = name.replace("docs/docs/", "docs/").split("/", 1)
+                        text = GOOD[name].replace("4.4.0", "4.3.0").replace("4.5.6", old)
+                        self.drifts(name, text, f"{where} {page}:", old)
+
+    def test_a_history_page_that_calls_an_old_release_current(self):
+        for name, old in (("docs/docs/changelog.md", "current release is v4.5.6"),
+                          ("site/llms-full.txt", "**Kit release**: v4.5.6")):
+            with self.subTest(name):
+                self.drifts(name, GOOD[name].replace(old, old.replace("4.5.6", "4.4.0")),
+                            "calls 4.4.0 the current release")
+
+    def test_a_page_that_cannot_be_read_outranks_a_drifted_one(self):
+        code, out = self.run_with(files={"site/llms.txt": None, "docs/docs/faq.md": "v4.4.0"})
+        self.assertEqual(code, 2, out)
+        self.assertIn("17 pages, 1 drifted, 1 unread", out)
+
+    def test_the_addresses_it_reads_live(self):
+        asked = []
+        def get(where):
+            asked.append(where)
+            return GOOD["release.json"]
+        with mock.patch.object(surface_drift, "get", get), mock.patch.object(sys, "argv", ["x"]), \
+                contextlib.redirect_stdout(io.StringIO()):
+            surface_drift.main()
+        docs = [n.removeprefix("docs/docs/").removesuffix(".md").removesuffix("index")
+                for n in GOOD if n.startswith("docs/")]
+        self.assertEqual(sorted(asked), sorted(
+            ["https://api.github.com/repos/huximaxi/loci/releases/latest"]
+            + ["https://loci.garden/" + n[5:] for n in GOOD if n.startswith("site/")]
+            + ["https://docs.loci.garden/" + n for n in docs]
+            + ["https://raw.githubusercontent.com/huximaxi/loci/main/" + n[4:] for n in GOOD if n.startswith("kit/")]))
 
     def test_a_page_ahead_of_the_release_or_with_no_version(self):
         self.drifts("site/features.html", "as of v4.6.0", "names 4.6.0; does not name the release")
